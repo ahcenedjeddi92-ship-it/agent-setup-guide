@@ -8,7 +8,7 @@ Prioritize a working Claude Code prototype over breadth. Status is explicit so p
 
 | # | Milestone | Status |
 | --- | --- | --- |
-| ASG-01 | Documentation foundation (README, ADR, roadmap, contributing) | In progress |
+| ASG-01 | Documentation foundation (README, ADR, roadmap, contributing) | Completed |
 | 2 | Claude Code prototype for **Inspect** | Planned |
 | 3 | **Blueprint** for Claude Code | Planned |
 | 4 | **Reassess** for Claude Code | Planned |
