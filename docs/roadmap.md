@@ -1,0 +1,26 @@
+# Roadmap
+
+## Why
+
+Prioritize a working Claude Code prototype over breadth. Status is explicit so planned work is not mistaken for existing functionality.
+
+## Milestones
+
+| # | Milestone | Status |
+| --- | --- | --- |
+| ASG-01 | Documentation foundation (README, ADR, roadmap, contributing) | In progress |
+| 2 | Claude Code prototype for **Inspect** | Planned |
+| 3 | **Blueprint** for Claude Code | Planned |
+| 4 | **Reassess** for Claude Code | Planned |
+| 5 | Evaluate Codex and GitHub Copilot integrations | Not scheduled |
+| 6 | Optional HTML visualization of roadmaps | Not scheduled |
+
+Scope and order of planned items may change after feedback from the prototype.
+
+## How
+
+Each milestone is tracked as a GitHub issue and delivered by a reviewed Pull Request (see [CONTRIBUTING.md](../CONTRIBUTING.md)). Design constraints come from [ADR 0001](adr/0001-native-first-guided-setup.md).
+
+## Verify
+
+A milestone is done only when its issue's acceptance criteria are met and a human has reviewed and merged the Pull Request.
