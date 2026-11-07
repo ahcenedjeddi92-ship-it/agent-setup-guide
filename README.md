@@ -31,7 +31,7 @@ Every recommendation should state its purpose, expected benefit, effort, depende
 
 ## Try Inspect
 
-In Claude Code, from a project where the skill is available, type `/agent-setup-inspect`. It reads a few configuration files, proposes up to five recommendations, and continues as a conversation. It changes nothing without your approval. To use it in another project, copy `.claude/skills/agent-setup-inspect/` into that project or into `~/.claude/skills/`. Details, manual test, and limitations: [Inspect skill](docs/inspect-skill.md).
+In Claude Code, from a project where the skill is available, type `/agent-setup-inspect`. It starts from project structure and file names, asks before reading potentially sensitive files, never reads secret values, proposes up to five recommendations, and continues as a conversation. It changes nothing without your approval. These are prompt instructions, not technical privacy guarantees. To use it in another project, copy `.claude/skills/agent-setup-inspect/` into that project or into `~/.claude/skills/`. Details, manual test, and limitations: [Inspect skill](docs/inspect-skill.md).
 
 ## Principles
 
