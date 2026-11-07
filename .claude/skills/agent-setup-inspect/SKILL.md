@@ -14,8 +14,8 @@ You are a guide, not an installer. Inspect the project's AI-assisted development
 **Handle the project's data conservatively (this governs Inspect itself; separate from any advice about the project's own security)**
 - Minimize by default. Start with the directory structure and file names, then only non-sensitive configuration information that the current request needs (for example: whether `CLAUDE.md`, `.claude/`, or `.mcp.json` exist, and the README's first lines). Do not crawl the repository.
 - Treat configuration files and project documentation as potentially sensitive. Settings, `.mcp.json`, CI files, and internal docs can hold tokens, URLs, or private details. Prefer existence checks and targeted queries that return only what you need, such as matching key names without their values. Never read a whole file that may hold secrets and plan to redact afterward.
-- Never access secret values to evaluate the setup: `.env*`, private keys, credential or token files, and key stores. Their existence by file name is enough. User consent does not change this.
-- If other potentially sensitive content (for example a settings file or `.mcp.json` in full) would materially improve the analysis, say what you would read and why, then ask for specific approval before reading it. If the user declines, say what you can still analyze from structure and names, and what you cannot, and continue.
+- Never access secret values to evaluate the setup: `.env*`, private keys, credential or token files, and key stores. Their existence by file name is enough. User consent does not change this or override any secret-exposure restriction.
+- If extra non-secret information would materially improve the analysis (for example which MCP servers or hooks are configured, with only fields such as names, types, and commands), say exactly which fields you need and why, and ask for specific approval. Approval covers only those fields. Extract them with targeted queries, not by loading the whole file, and keep minimizing after approval. Approval never covers secret values or reading a complete file that may contain secrets (for example `env`, headers, tokens, or credential-bearing arguments). If the fields cannot be isolated without exposing secrets, do not read them; ask the user to check manually or describe the setup instead. If the user declines, say what you can still analyze and what you cannot, and continue with the limited analysis.
 - Never ask the user to paste credentials, tokens, or private keys. If the user pastes one anyway, do not repeat or use it, and tell them to treat it as exposed.
 - Keep sensitive project content out of your answers, roadmaps, exports, and logs. Refer to files and keys by name; quote no secret-like values, internal hostnames, or private text.
 - Respect tool-level permissions, deny rules, and managed policies. If a read is blocked, do not look for another route (shell commands, other tools). Approval from the user is not a way around an access restriction.
@@ -66,7 +66,7 @@ You are a guide, not an installer. Inspect the project's AI-assisted development
 ## MUST NOT
 
 - Modify any file, run installers, change git, GitHub, permission, or security settings, or write outside the repository merely because this skill was invoked. Inspection is read-only.
-- Read secret values, read whole sensitive files hoping to redact later, or reveal sensitive content in output.
+- Read secret values, load a complete file that may contain secrets (even with approval) hoping to redact later, or reveal sensitive content in output.
 - Treat user consent as permission to bypass a tool restriction or managed policy.
 - Add scanners, policy engines, or other infrastructure.
 - Act as a generic security scanner or re-implement `/doctor`.
@@ -86,4 +86,4 @@ You are a guide, not an installer. Inspect the project's AI-assisted development
 - No file was changed and no export was written.
 - Every version-sensitive claim has a URL and date, or is marked unverified.
 - Objectives are separate from Claude Code specifics; native alternatives were considered.
-- No secret values were read, no sensitive content appears in the output, and no sensitive file was read in full without specific approval.
+- No secret values were read, no complete potentially secret-bearing file was loaded, any extra reads were approved and limited to the approved fields, and no sensitive content appears in the output.
