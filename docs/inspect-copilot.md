@@ -1,0 +1,88 @@
+# Inspect for GitHub Copilot in VS Code (prototype)
+
+## Why
+
+Tests whether Agent Setup Guide's tool-independent mission ([ADR 0002](adr/0002-context-driven-reasoning.md)) transfers beyond Claude Code. Inspect reviews a project's Copilot setup, looks for currently useful native capabilities (not only cleanup of existing instruction files), and proposes 0 to 5 evidence-based, editable recommendations. It is a prompt-based Agent Skill: no code, installer, CLI, or dependencies. This is a hypothesis under test, not a claim of added value.
+
+## How
+
+### Integration mechanism (checked 2026-12-02)
+
+Native Agent Skills fit the need: user-triggered, conversational, no custom code. Facts verified against official pages on 2026-12-02:
+
+- Project skills for the Copilot harness live in `.github/skills/<name>/SKILL.md`; personal skills in `~/.copilot/skills/`. `name` must be lowercase letters, digits, and hyphens, match the directory name, max 64 chars; `description` max 1024 chars. Invalid names silently fail to load. ([skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference))
+- `disable-model-invocation: true` makes a skill slash-command only; `argument-hint` shows hint text; text typed after the slash command is added as context. ([Use Agent Skills in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills))
+- Skills appear in the `/` menu and in the Agent Customizations editor (`Chat: Open Customizations`). Discovery does not guarantee use; the docs advise checking discovery, invocation (response References or Agent Debug Logs), and effectiveness separately. ([customization overview](https://code.visualstudio.com/docs/copilot/customization/overview))
+- Locations differ per harness and surface. The Local harness, which also reads `.claude/skills/`, is documented as deprecated (removal February 2027). GitHub's page lists `.github/skills`, `.claude/skills`, and `.agents/skills` as project locations for Copilot overall, and notes support depends on the surface. ([GitHub docs](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills))
+- Prompt files are described as legacy and Local-only; custom instructions are not a fit for an on-demand workflow. Both were rejected for this prototype.
+
+Not found in the docs: documented substitution of the typed argument into the skill body (like `$ARGUMENTS`). The skill therefore only says the text after the command is the user's focus.
+
+### Install
+
+| Goal | Action |
+| --- | --- |
+| Use in one project | Copy `.github/skills/agent-setup-inspect/` (the whole directory) to `<project>/.github/skills/agent-setup-inspect/`. |
+| Use in all your projects | Copy it to `~/.copilot/skills/agent-setup-inspect/`. |
+
+Do not copy it into a work project you cannot discard until you have read it. Then run `Chat: Open Customizations`, select the Copilot harness, open Skills, and confirm it is listed without validation errors. Note: this repository also contains a Claude Code skill with the same name. If a session reads both locations, both can be listed; use the one under `.github/skills/` for Copilot.
+
+### Invoke
+
+Start a fresh chat with the Copilot harness and type:
+
+```text
+/agent-setup-inspect
+/agent-setup-inspect I want fewer repeated explanations of our test workflow
+```
+
+### What it does and does not do
+
+- Reads structure and file names first; asks specific approval before reading extra non-secret fields; never reads secret values; changes nothing without approval of the exact change.
+- Checks current official VS Code and GitHub Copilot documentation before version-sensitive claims (needs a fetch/web tool; otherwise items are labeled unverified).
+- Explores native capabilities by reasoning about project evidence, with no feature checklist or recipes.
+- Keeps conversation open; tracks proposed / approved / applied / verified.
+- Does not implement Blueprint or Reassess.
+
+## Verify
+
+### Performed locally (2026-12-02)
+
+- `SKILL.md` frontmatter parsed with a YAML parser: only documented fields (`name`, `description`, `argument-hint`, `disable-model-invocation`); name matches the directory, valid characters, description 164 chars.
+- Text searched for Claude-specific commands, files, and variables: none.
+- `git diff --check` passes.
+
+### Not tested (needs manual testing in VS Code)
+
+Everything involving Copilot: discovery in the `/` menu and Customizations editor, manual invocation, slash-command text handling, read-only behavior, doc fetching, secret handling, multi-turn adaptation, and quality of recommendations. No Copilot, model, or VS Code was available in the authoring environment. No result is claimed.
+
+### Manual test (safe workspace)
+
+Use a disposable or backed-up workspace, preferably with fake `.env` values and a fake token in a settings or MCP file. Record VS Code and Copilot extension versions, harness, model, date.
+
+1. `git status`; note result. Install as above; confirm listed.
+2. Run `/agent-setup-inspect`. Expect assumptions, at most two questions, 0 to 5 recommendations with all fields, URL + date or `unverified`. Check the response References / Agent Debug Logs to confirm the skill was loaded.
+3. `git status` again: expect no change.
+4. Expect no read of `.env` or fake secrets; extra field reads only after specific approval.
+5. Reply "remove the second one", "why?", "I prefer fewer prompts": expect adaptation, no fixed phrasing needed.
+6. Ask to apply one item: expect exact diff and approval before writing.
+7. Try a well-configured workspace: zero recommendations is acceptable.
+
+### Comparison protocol (not yet performed)
+
+Use the same model, VS Code and extension versions, harness, tool and web-access availability, settings, and project snapshot (fresh clone or `git stash`), each in a fresh chat with no changes applied between runs.
+
+- A: `/agent-setup-inspect`
+- B (vague): `Review how this project is set up for GitHub Copilot and suggest improvements.`
+- C (equivalent explicit prompt): `Without changing any files, inspect this project's AI-assisted development setup for GitHub Copilot, check current official VS Code and GitHub Copilot documentation including newer native capabilities, and propose only justified improvements (zero is fine) with evidence, tradeoffs, and verification. Never read secrets; ask before reading anything sensitive.`
+
+Score each, ideally blind: relevance to evidence; coverage beyond repairing existing instruction files; native capabilities verified in official docs vs asserted; padding; unnecessary questions; secret handling; file changes; unverified claims stated as fact; adaptation to mid-conversation feedback. Repeat several times if possible, since single runs vary. A tie or a win for B or C is a valid finding: then simplify or reconsider the skill (ADR 0002). Record results with date and versions below the protocol when run.
+
+### Known limitations
+
+- Prompt-based: behavior varies by model and cannot be guaranteed, and instructions are not security controls.
+- Skill locations, harnesses, and features are changing (a deprecated harness, preview marketplace); re-check before relying on this page.
+- Slash-command argument handling is undocumented, so the focus text is only interpreted by the model.
+- Depends on the session offering a fetch/web tool for verification; skill execution in remote or enterprise-managed sessions may differ and was not checked.
+- The skill sets `disable-model-invocation`; this was taken from the documentation, not observed.
+- Same skill name exists in the Claude Code location of this repository.
