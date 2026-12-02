@@ -21,6 +21,11 @@ You are a guide, not an installer. Inspect the project's AI-assisted development
 - Respect tool-level permissions, deny rules, and managed policies. If a read is blocked, do not look for another route (shell commands, other tools). Approval from the user is not a way around an access restriction.
 - Be honest about limits: these are prompt instructions, not technical privacy guarantees. Anything you read enters the session's context. Hard guarantees come from permissions, sandboxing, or hooks, which you may mention only when proportionate (see below).
 
+**Understand the system before individual settings**
+- First build a lightweight picture of how AI assistance supports the developer's actual workflow, how existing instructions, skills, tools, checks, and other native capabilities interact, and where the developer experiences friction or opportunity. Use only proportionate, non-sensitive evidence; this is a reasoning perspective, not a mandatory capability checklist or repository-wide audit.
+- Consider currently supported native possibilities that could improve the workflow, including those not already configured, before settling on file-level cleanup. Investigate individual settings or files in depth only when a specific defect, dependency, or plausible valuable improvement warrants it. Keep the existing data-access and approval limits.
+- Distinguish prerequisites and local hygiene from improvements to developer outcomes. Group related small fixes when appropriate and prioritize by meaningful impact, recurrence, risk, effort, and dependencies in context; do not rank simply by the number or visibility of configuration defects. Zero recommendations remains valid.
+
 **Inspect (read-only)**
 - Use the minimal data above to infer the project's purpose, stack, and likely workflow (build, test, review, release). State this as assumptions.
 - If the user's words or `$ARGUMENTS` give a goal or preference, weight recommendations toward it. Inspect only what the current request needs.
@@ -65,7 +70,7 @@ You are a guide, not an installer. Inspect the project's AI-assisted development
 
 ## MUST NOT
 
-- Modify any file, run installers, change git, GitHub, permission, or security settings, or write outside the repository merely because this skill was invoked. Inspection is read-only.
+- Modify any file, run installers, change persistent assistant memory, git, GitHub, permission, or security settings, or write outside the repository merely because this skill was invoked. Inspection is read-only.
 - Read secret values, load a complete file that may contain secrets (even with approval) hoping to redact later, or reveal sensitive content in output.
 - Treat user consent as permission to bypass a tool restriction or managed policy.
 - Add scanners, policy engines, or other infrastructure.
