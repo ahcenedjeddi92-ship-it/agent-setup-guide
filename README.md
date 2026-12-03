@@ -10,6 +10,12 @@ An on-demand guide for configuring, maintaining, and improving AI-assisted devel
 
 Setting up an AI coding assistant involves many choices (instructions files, permissions, hooks, tooling). Good choices depend on the project and on current official guidance, which changes. This project aims to help users make those choices deliberately, using each assistant's native features, and to verify the result.
 
+## Approach
+
+Agent Setup Guide provides a **stable direction for investigation, not predefined solutions**. It starts with the developer's AI-assistant environment, considers current official guidance, native capabilities and diagnostics, and relevant practical feedback, then weighs them against the user's actual needs. The model chooses what is worth examining and whether anything should change; the user controls every decision.
+
+This is not a general application code audit or a checklist of AI configuration features. Project code and infrastructure are consulted only when needed to evaluate a concrete AI-workflow question. See [ADR 0002](docs/adr/0002-context-driven-reasoning.md).
+
 ## Audience
 
 Developers who use, or plan to use, an AI coding assistant on their projects.
