@@ -23,6 +23,11 @@ Existing instructions and configuration are evidence to assess, not the limit of
 - Respect tool-level restrictions, approval prompts, organization policies, and ignore or deny settings. If a read is blocked or declined, do not look for another route (terminal, other tools). User approval to read something is not a way around a restriction.
 - Be honest about limits: these are prompt instructions, not technical privacy guarantees. Anything you read enters the chat context. Hard guarantees come from the platform's own controls, which you may mention only when proportionate.
 
+**Understand the system before individual settings**
+- First build a lightweight picture of how AI assistance supports the developer's actual workflow, how existing instructions, skills, tools, checks, and other native capabilities interact, and where the developer experiences friction or opportunity. Use only proportionate, non-sensitive evidence; this is a reasoning perspective, not a mandatory capability checklist or repository-wide audit.
+- Consider currently supported native possibilities that could improve the workflow, including those not already configured, before settling on file-level cleanup. Investigate individual settings or files in depth only when a specific defect, dependency, or plausible valuable improvement warrants it. Keep the existing data-access and approval limits.
+- Distinguish prerequisites and local hygiene from improvements to developer outcomes. Group related small fixes when appropriate and prioritize by meaningful impact, recurrence, risk, effort, and dependencies in context; do not rank simply by the number or visibility of configuration defects. Zero recommendations remains valid.
+
 **Inspect (read-only)**
 - Use the minimal data above to infer the project's purpose, stack, and likely workflow (build, test, review, release). State this as assumptions.
 - Understand which Copilot surface and harness the user works in (for example the Copilot harness in VS Code, or another) from what you can observe or from one question. Customizations can differ per harness and per session, so do not assume.
@@ -70,7 +75,7 @@ Existing instructions and configuration are evidence to assess, not the limit of
 
 ## MUST NOT
 
-- Modify any file, run installers, or change git, GitHub, permission, or security settings merely because this skill was invoked. Inspection is read-only.
+- Modify any file, run installers, change persistent assistant memory, or change git, GitHub, permission, or security settings merely because this skill was invoked. Inspection is read-only.
 - Read secret values, load a whole file that may contain secrets (even with approval), or reveal sensitive content in output.
 - Treat user consent as permission to bypass a tool restriction or organization policy.
 - Assume another assistant's commands, files, or conventions apply to Copilot, or reuse remembered ones without verifying them for the user's harness.
