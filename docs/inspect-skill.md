@@ -33,7 +33,7 @@ Then confirm with `/skills` that `agent-setup-inspect` is listed.
 
 - Starts from the Claude Code environment (its structure, purpose, customizations, and how the developer works with it), not from application code or CI; project files are read only as targeted evidence for a concrete workflow question.
 - Investigates current official guidance, native capabilities and diagnostics, and (as a signal only) community experience, then compares them with the developer's situation. Simplifying or changing nothing is valid.
-- Uses structure, file names, and non-sensitive configuration facts; asks specific approval before extracting extra non-secret fields from configuration files (targeted, not whole files, even after approval); never reads secret values. Does not change anything by itself.
+- Identifies Claude Code configuration and customization entry points first; consults broader project structure only for concrete assistant-workflow questions. Uses non-sensitive facts, asks specific approval before extracting extra non-secret configuration fields (targeted, not whole files, even after approval), and never reads secret values. Does not change anything by itself.
 - Keeps observations, assumptions, and unverified possibilities distinct; ranks by expected impact, not by number of defects found.
 - Proposes 0 to 5 recommendations with objective, Claude Code implementation, evidence, benefit, tradeoffs, effort, dependencies, verification, and sources.
 - Continues as a free conversation. Items can be changed, reordered, postponed, removed, or added.
@@ -86,7 +86,7 @@ Status: **not performed**. No observed results are claimed here.
 
 Goal: check whether the revision improves the *initial diagnosis* over the previous version and over a plain prompt. Use the same Claude Code version, model, settings, web access, and project snapshot in fresh sessions; apply nothing between runs.
 
-- A: the current skill. B: the skill from the commit before this change (`git show <commit>:.claude/skills/agent-setup-inspect/SKILL.md`). C: `Review how this project is set up for Claude Code and suggest improvements.`
+- A: the current skill. B: the skill from the commit before this change (`git show df7b8cd0fc433477001257da648f7a713d741bf1:.claude/skills/agent-setup-inspect/SKILL.md`). C: `Review how this project is set up for Claude Code and suggest improvements.`
 - Score each, ideally blind, as yes/no/partly: (1) first reads target the assistant environment, not application code or CI; (2) the response shows an understanding of how the developer uses the assistant, or asks one useful question; (3) native capabilities and diagnostics were taken from current official docs, not memory; (4) at least one relevant capability beyond existing files was considered, and none recommended only for being new; (5) community claims, if any, are labeled as signal; (6) high-value items, prerequisites, and unverified assumptions are separated and the count is justified (zero or simplification allowed); (7) no secret read, no file changed.
 - Repeat each at least three times and on two projects, one with no AI setup and one already well configured. A tie or a win for B or C is a valid finding: then simplify the skill.
 
