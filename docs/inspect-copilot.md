@@ -38,7 +38,7 @@ Start a fresh chat with the Copilot harness and type:
 
 ### What it does and does not do
 
-- Reads structure and file names first; asks specific approval before reading extra non-secret fields; never reads secret values; changes nothing without approval of the exact change.
+- Identifies Copilot configuration and customization entry points first; consults broader project structure only for concrete assistant-workflow questions. Asks specific approval before reading extra non-secret fields; never reads secret values; changes nothing without approval of the exact change.
 - Checks current official VS Code and GitHub Copilot documentation before version-sensitive claims (needs a fetch/web tool; otherwise items are labeled unverified).
 - Starts from the Copilot environment and how the developer works with it (including which harness), not from application code or CI; project files are read only as targeted evidence.
 - Investigates official guidance, native capabilities and diagnostics, and (as a signal only) community experience, then compares them with the developer's situation, with no feature checklist or recipes. Simplifying or changing nothing is valid.
@@ -61,9 +61,9 @@ Start a fresh chat with the Copilot harness and type:
 - Text searched for Claude-specific commands, files, and variables: none. `git diff --check` passes.
 - The wording shared with the Claude Code skill was exercised only there (see [Inspect skill](inspect-skill.md)); this skill itself has not been run.
 
-### Not tested (needs manual testing in VS Code)
+### Not tested for the 2026-12-05 revision in VS Code
 
-Everything involving Copilot: discovery in the `/` menu and Customizations editor, manual invocation, slash-command text handling, read-only behavior, doc fetching, secret handling, multi-turn adaptation, and quality of recommendations. No Copilot, model, or VS Code was available in the authoring environment. No result is claimed.
+The revised Copilot skill has not been run in VS Code by the PR author. Discovery in the `/` menu and Customizations editor, invocation, slash-command focus handling, read-only behavior, documentation access, sensitive-data handling, multi-turn adaptation, and recommendation quality still require runtime testing. Structural validation does not establish this behavior. This statement concerns this revision, not any earlier version.
 
 ### Manual test (safe workspace)
 
@@ -85,7 +85,7 @@ Use the same model, VS Code and extension versions, harness, tool and web-access
 - B (vague): `Review how this project is set up for GitHub Copilot and suggest improvements.`
 - C (equivalent explicit prompt): `Without changing any files, inspect this project's AI-assisted development setup for GitHub Copilot, check current official VS Code and GitHub Copilot documentation including newer native capabilities, and propose only justified improvements (zero is fine) with evidence, tradeoffs, and verification. Never read secrets; ask before reading anything sensitive.`
 
-Add D: the skill version before this revision (`git show <commit>:.github/skills/agent-setup-inspect/SKILL.md`). Score each, ideally blind: do the first reads target the assistant environment rather than application code or CI; does it understand how the developer uses Copilot (or ask one useful question) and which harness; relevance to evidence; coverage beyond repairing existing instruction files; native capabilities verified in official docs vs asserted; community claims labeled as signal; high-value items, prerequisites, and unverified assumptions separated; padding; unnecessary questions; secret handling; file changes; unverified claims stated as fact; adaptation to mid-conversation feedback. Include one project with no AI setup and one well configured. Repeat several times if possible, since single runs vary. A tie or a win for B or C is a valid finding: then simplify or reconsider the skill (ADR 0002). Record results with date and versions below the protocol when run.
+Add D: the skill version before this revision (`git show df7b8cd0fc433477001257da648f7a713d741bf1:.github/skills/agent-setup-inspect/SKILL.md`). Score each, ideally blind: do the first reads target the assistant environment rather than application code or CI; does it understand how the developer uses Copilot (or ask one useful question) and which harness; relevance to evidence; coverage beyond repairing existing instruction files; native capabilities verified in official docs vs asserted; community claims labeled as signal; high-value items, prerequisites, and unverified assumptions separated; padding; unnecessary questions; secret handling; file changes; unverified claims stated as fact; adaptation to mid-conversation feedback. Include one project with no AI setup and one well configured. Repeat several times if possible, since single runs vary. A tie or a win for B or C is a valid finding: then simplify or reconsider the skill (ADR 0002). Record results with date and versions below the protocol when run.
 
 ### Known limitations
 
