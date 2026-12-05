@@ -13,6 +13,7 @@ Prioritize a working Claude Code prototype over breadth. Status is explicit so p
 | 3 | **Blueprint** for Claude Code | Planned |
 | 4 | **Reassess** for Claude Code | Planned |
 | ASG-04 | **Inspect** prototype for GitHub Copilot in VS Code | Implemented in PR; untested in VS Code, comparison pending |
+| ASG-07 | Align both **Inspect** prototypes with the investigation direction (ADR 0002) | Implemented in PR; Claude Code smoke-tested once, Copilot untested, comparison pending |
 | 5 | Evaluate Codex integration | Not scheduled |
 | 6 | Optional HTML visualization of roadmaps | Not scheduled |
 
