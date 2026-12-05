@@ -17,6 +17,16 @@ Asking a general coding assistant to "improve the setup" leaves the mission ambi
 5. **Explicit boundaries.** Minimize exposure of project data, respect technical access controls, obtain approval for changes, never claim that prompt instructions enforce security, and distinguish observed evidence from uncertainty. Tool-specific steps must be verified for the environment in question.
 6. **Common purpose, native implementation.** Inspect, Blueprint, and Reassess share this approach. Their entry points differ, while assistant-specific integrations use appropriate native mechanisms. Do not assume one assistant's commands or file conventions apply to another.
 
+## Investigation direction
+
+The guide defines **what deserves attention and why**, not a prescribed procedure or the answers to produce. For an existing environment, orient investigation toward how the developer actually uses their AI coding assistant and which native customizations are already available or in use. If no AI setup exists, establish only the minimum context needed to advise on a useful starting point.
+
+Ground possible improvements in a current understanding of the assistant's ecosystem: official vendor guidance, available native capabilities and diagnostics, and relevant practical experience or community feedback. Treat official documentation as the authority for supported behavior; treat feedback as a signal to examine, not proof or a rule to copy. Verify version-sensitive claims for the actual assistant, surface, and environment.
+
+Use project code and infrastructure only as **targeted evidence** when a concrete AI-workflow question warrants it, not as the default object of a code-quality or application audit. Compare what is possible with what the developer needs and already has; investigate meaningful alternatives, including simplifying or changing nothing.
+
+This is a **stable direction for attention, not a mandatory sequence or a feature inventory**. The model decides which sources, tools, questions, checks, and options are relevant, and must explain its assumptions, evidence, uncertainty, and tradeoffs. The guide never predetermines a command, skill, hook, or other solution merely because it exists.
+
 ## How
 
 - Write human-facing requirements as objectives and constraints, not predetermined solutions.
