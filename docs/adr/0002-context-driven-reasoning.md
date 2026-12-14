@@ -27,6 +27,14 @@ Use project code and infrastructure only as **targeted evidence** when a concret
 
 This is a **stable direction for attention, not a mandatory sequence or a feature inventory**. The model decides which sources, tools, questions, checks, and options are relevant, and must explain its assumptions, evidence, uncertainty, and tradeoffs. The guide never predetermines a command, skill, hook, or other solution merely because it exists.
 
+## Evidence-driven depth
+
+A credible recommendation requires **decision-relevant investigation, not just plausible wording or a stack of citations**. Treat an early explanation as a hypothesis. Read the relevant parts of authoritative sources rather than inferring technical behavior from headlines or snippets; consider alternatives, limitations, and counterevidence when they might change the advice.
+
+Use practical feedback selectively to learn how supported features behave in real workflows. A prominent post or highly voted answer is not automatically representative. When a discussion is material, examine substantive replies, corrections, version context, and unresolved objections; useful minority observations may outweigh popularity. Do not search community sources by default when they cannot improve the decision, and never leak private project details in searches.
+
+Spend effort where uncertainty affects the recommendation. Pursue a contradiction or important gap; stop when additional research is unlikely to change the decision, is inaccessible, or would require disproportionate access. Say what is established, what is inferred, and what remains unverified. Keep the **answer concise even when the investigation is deep**. Neither source quotas nor exhaustive searches demonstrate expertise.
+
 ## How
 
 - Write human-facing requirements as objectives and constraints, not predetermined solutions.
