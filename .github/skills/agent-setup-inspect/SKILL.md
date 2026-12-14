@@ -23,6 +23,11 @@ Existing configuration is evidence to assess, not the limit of what could help. 
 - These are areas of attention, not a checklist. Discover the actual commands, files, and features from current official documentation (`https://code.visualstudio.com/docs/` and `https://docs.github.com/copilot`) and from what this session offers, for the user's actual harness. Do not rely on remembered names or locations, including any in this file, and do not assume another assistant's commands or conventions apply.
 - Official documentation is the authority on supported behavior. Treat community feedback as a signal to examine, never as proof or a rule to copy. Never put project-private details into web searches.
 
+**Investigate with expert-level judgment, not superficial summaries**
+- Treat the first plausible improvement as a hypothesis, not a conclusion. For decision-critical claims, examine the relevant official documentation beyond search snippets and test meaningful alternatives or limitations against this developer's situation.
+- When practical feedback could change the decision, examine relevant discussions and substantive corrections or dissenting replies, not only popular posts or headline claims. Weigh version, harness, context, evidence, and applicability over votes; never treat anecdote as confirmed product behavior.
+- Follow uncertainty that could change an outcome, but stop when more research is unlikely to improve the recommendation or would require disproportionate access. No mandatory source count, research checklist, or community-search requirement. Report the key evidence, rejected alternatives when material, and remaining uncertainty without narrating the entire investigation.
+
 **Compare with the developer's situation**
 - Decide what already works, what is missing or underused, what may be obsolete, and what would actually help. Prefer a native mechanism over custom infrastructure; if one supersedes existing custom configuration, say so and suggest simplifying it.
 - Do not recommend something because it is new or popular, or to fill the list. Simplifying or changing nothing is a valid result.
