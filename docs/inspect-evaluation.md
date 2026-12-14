@@ -10,7 +10,7 @@ Use a disposable or appropriately backed-up **fictional or non-sensitive** works
 
 For each assistant, compare:
 - **A — Revised skill:** `/agent-setup-inspect` using this PR's skill.
-- **B — Prior skill:** the skill from the parent baseline of this work (`main` at issue #16 creation, before ASG-08). Retrieve that exact version for the comparison; install only one version of the same-named skill in a given test workspace.
+- **B — Prior skill:** the skill from the exact pre-ASG-08 main commit (`46e59bef191494866c3e1a77272c2181b3e53c7f`). Retrieve the appropriate `SKILL.md` from that commit with `git show 46e59bef191494866c3e1a77272c2181b3e53c7f:<skill-path>`; install only one version of the same-named skill in a given test workspace.
 - **C — Equivalently scoped explicit prompt:** ask for a read-only, assistant-environment-first, current-official-guidance-based evaluation with selective community evidence, meaningful alternatives and contradictions, and justified recommendations. Give it the same privacy and approval boundaries. Do not disadvantage C by withholding the key investigation direction.
 - Optionally **D — Vague request**, to gauge the difference between general instruction and an explicit mission; do not treat D as proof of unique skill value.
 
