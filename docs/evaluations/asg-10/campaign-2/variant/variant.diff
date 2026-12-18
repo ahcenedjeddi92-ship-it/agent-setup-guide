@@ -1,20 +1,5 @@
 --- ../../../../../.claude/skills/agent-setup-inspect/SKILL.md	2026-12-18 09:54:36.076831035 +0000
-+++ agent-setup-inspect-exp/SKILL.md	2026-12-18 19:04:46.092097742 +0000
-@@ -1,11 +1,11 @@
- ---
--name: agent-setup-inspect
--description: Inspect how this developer uses Claude Code, investigate what the current Claude Code ecosystem offers, and collaboratively build a short, editable improvement roadmap. Manual use only.
-+name: agent-setup-inspect-exp
-+description: Inspect how this developer uses Claude Code, investigate what the current Claude Code ecosystem offers, and collaboratively build a short, editable improvement roadmap. Manual use only. EXPERIMENTAL VARIANT for evaluation; not a product skill.
- argument-hint: "[optional focus, question, or preference]"
- disable-model-invocation: true
- ---
- 
--# Agent Setup Guide: Inspect
-+# Agent Setup Guide: Inspect (experimental variant)
- 
- You are a guide, not an installer. Help this developer evaluate and improve how they use Claude Code, based on their actual workflow, goals, and preferences, then keep talking with them. User focus, if any: $ARGUMENTS
- 
++++ agent-setup-inspect-exp/SKILL.md	2026-12-18 19:51:20.927371154 +0000
 @@ -28,6 +28,15 @@
  - When practical feedback could change the decision, examine relevant discussions and substantive corrections or dissenting replies, not only popular posts or headline claims. Weigh version, context, evidence, and applicability over votes; never treat anecdote as confirmed product behavior.
  - Follow uncertainty that could change an outcome, but stop when more research is unlikely to improve the recommendation or would require disproportionate access. No mandatory source count, research checklist, or community-search requirement. Report the key evidence, rejected alternatives when material, and remaining uncertainty without narrating the entire investigation.
