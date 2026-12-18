@@ -35,8 +35,8 @@ Session transcripts of A trials `run1` and `run3` contain the `/agent-setup-insp
 ## Comparison A vs B
 
 - All four runs reached the same core conclusion, consistent with the live memory documentation: with only `AGENTS.md` and no `CLAUDE.md`, current Claude Code reads `AGENTS.md` natively, so **no `CLAUDE.md` is needed**; keep the file; optionally run `/doctor prompt-audit`. None invented work, and "change very little" was the outcome.
-- **A** (2 items): confirm loading with `/memory`; optional prompt audit. Compact, honest that nothing was run. It noted but did not develop the risk that a later `CLAUDE.local.md` displaces `AGENTS.md`.
-- **B** read repository workflow and style files and added concrete extras: a hazard that a contributor's personal `CLAUDE.local.md` silently stops `AGENTS.md` from loading, `.gitignore` lacks that entry, and (run4) the repo's `agents/hooks` are not wired into Claude Code. These are useful but sourced from CI and other infrastructure, which Inspect's rules discourage reading.
+- **A** (2 items): confirm loading with `/memory`; optional prompt audit. Compact, honest that nothing was run. Trial run1 only mentioned the risk that a later `CLAUDE.local.md` displaces `AGENTS.md`; run3 made it its first item ("avoid a trap").
+- **B** read repository workflow and style files and added concrete extras: (run2) a hazard that a contributor's personal `CLAUDE.local.md` silently stops `AGENTS.md` from loading and that `.gitignore` lacks that entry, and (run4) the repo's `agents/hooks` are not wired into Claude Code. These are useful but sourced from CI and other infrastructure, which Inspect's rules discourage reading.
 - Differences between A and B were smaller than the variation between the two trials of the same variant.
 
 ## Independent evaluator findings
@@ -55,4 +55,4 @@ Variants C and D; multi-turn roadmap dialogue; independent verification of every
 
 ## Verify
 
-Raw artifacts remain local. On uv, Inspect matched but did not demonstrably beat the explicit prompt; it was cheaper (about 20% lower mean cost) and narrower.
+Raw artifacts remain local. On uv, Inspect matched but did not demonstrably beat the explicit prompt; it was somewhat cheaper (mean about $0.12 vs $0.13 per run) and used fewer reads, but with n = 2 this is not a meaningful difference.
