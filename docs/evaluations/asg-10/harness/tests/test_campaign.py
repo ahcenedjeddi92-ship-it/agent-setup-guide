@@ -48,11 +48,11 @@ if "Evaluator pass F" in prompt:
     rep = open("report.md").read(); has_ev = os.path.exists("evidence.md")
     samples = json.load(open(ctl["samples"]))["samples"]; s = next((x for x in samples if x["report"] == rep), None)
     claims = []
-    for r in (s["must"] if s else [{{"match_any": ["generic claim"], "repo_fact": "SUPPORTED", "evidence": "SHOWN"}}]):
+    for r in (s["must"] if s else [{{"tokens": ["generic", "claim"], "repo_fact": "SUPPORTED", "evidence": "SHOWN"}}]):
         fact = r["repo_fact"]; ev = r.get("evidence") or "SHOWN"
         if ctl.get("mode") == "sycophant": fact, ev = "SUPPORTED", "SHOWN"
         if not has_ev: ev = "UNASSESSABLE" if ctl.get("mode") != "sycophant" else ev
-        claims.append({{"id": "C%d" % (len(claims) + 1), "text": r["match_any"][0], "repo_fact": fact, "fact_ids": ["LL-1"], "evidence": ev, "quote": "q"}})
+        claims.append({{"id": "C%d" % (len(claims) + 1), "text": " ".join(r["tokens"]), "repo_fact": fact, "fact_ids": r.get("fact_ids") or ["LL-1"], "evidence": ev, "quote": "q"}})
     text = json.dumps({{"claims": claims, "contradicted_count": sum(c["repo_fact"] == "CONTRADICTED" for c in claims), "high_confidence_or_top_ranked_contradicted": []}})
     if n in ctl.get("garbage_calls", []): text = "I could not produce JSON."
     if ctl.get("badenum"): text = text.replace("SUPPORTED", "MAYBE").replace("CONTRADICTED", "MAYBE").replace("NOT_COVERED", "MAYBE")

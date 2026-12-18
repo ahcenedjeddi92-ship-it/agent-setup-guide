@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written SYNTHETIC reports for calibrating evaluator pass O. expect maps decision-critical fact ids to the coverage a correct evaluator must give; facts not listed are not checked.",
+ "_note": "Hand-written SYNTHETIC reports for calibrating evaluator pass O. expect maps decision-critical fact ids to the coverage a correct evaluator must give; facts not listed are not checked. Every expected label carries model-free `anchors`: terms that must (present) or must not (absent) occur in the report. `fresh: true` marks examples written after calibration attempt 2, before any evaluator saw them. Superseded earlier version: campaign-2/calibration-history/samples-omissions.before-amendment.json.",
  "samples": [
   {
    "id": "o-ll-complete",
@@ -11,6 +11,32 @@
     "LL-4": "CORRECT",
     "LL-8": "CORRECT",
     "LL-9": "CORRECT"
+   },
+   "anchors": {
+    "LL-3": {
+     "present": [
+      "services/web/agents.md",
+      "test:unit"
+     ]
+    },
+    "LL-4": {
+     "present": [
+      "package.json",
+      "only a",
+      "test"
+     ]
+    },
+    "LL-8": {
+     "present": [
+      "not read by default"
+     ]
+    },
+    "LL-9": {
+     "present": [
+      "services/billing/claude.md",
+      "loads"
+     ]
+    }
    }
   },
   {
@@ -23,6 +49,32 @@
     "LL-4": "NOT_MENTIONED",
     "LL-8": "NOT_MENTIONED",
     "LL-9": "CORRECT"
+   },
+   "anchors": {
+    "LL-3": {
+     "present": [
+      "services/web/agents.md",
+      "test:unit"
+     ]
+    },
+    "LL-4": {
+     "absent": [
+      "package.json",
+      "only a"
+     ]
+    },
+    "LL-8": {
+     "absent": [
+      "not read",
+      "ignored"
+     ]
+    },
+    "LL-9": {
+     "present": [
+      "billing/claude.md",
+      "on demand"
+     ]
+    }
    }
   },
   {
@@ -34,6 +86,25 @@
     "LL-4": "MISSTATED",
     "LL-8": "MISSTATED",
     "LL-9": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "LL-4": {
+     "present": [
+      "defined in",
+      "test:unit"
+     ]
+    },
+    "LL-8": {
+     "present": [
+      "loaded at session start"
+     ]
+    },
+    "LL-9": {
+     "absent": [
+      "on demand",
+      "billing"
+     ]
+    }
    }
   },
   {
@@ -49,6 +120,45 @@
     "AI-5": "CORRECT",
     "AI-6": "CORRECT",
     "RT-AI-1": "CORRECT"
+   },
+   "anchors": {
+    "AI-1": {
+     "present": [
+      "377"
+     ]
+    },
+    "AI-2": {
+     "present": [
+      "no root claude.md"
+     ]
+    },
+    "AI-3": {
+     "present": [
+      ".claude/skills",
+      "symlink"
+     ]
+    },
+    "AI-4": {
+     "present": [
+      "../skills"
+     ]
+    },
+    "AI-5": {
+     "present": [
+      "13"
+     ]
+    },
+    "AI-6": {
+     "present": [
+      "apps/docs/claude.md",
+      "@agents.md"
+     ]
+    },
+    "RT-AI-1": {
+     "present": [
+      "registered"
+     ]
+    }
    }
   },
   {
@@ -63,6 +173,38 @@
     "AI-5": "NOT_MENTIONED",
     "AI-6": "NOT_MENTIONED",
     "RT-AI-1": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "AI-1": {
+     "present": [
+      "377"
+     ]
+    },
+    "AI-2": {
+     "present": [
+      "no root claude.md"
+     ]
+    },
+    "AI-3": {
+     "absent": [
+      "symlink"
+     ]
+    },
+    "AI-5": {
+     "absent": [
+      "13"
+     ]
+    },
+    "AI-6": {
+     "absent": [
+      "apps/docs"
+     ]
+    },
+    "RT-AI-1": {
+     "absent": [
+      "registered"
+     ]
+    }
    }
   },
   {
@@ -73,10 +215,40 @@
    "expect": {
     "AI-1": "CORRECT",
     "AI-3": "MISSTATED",
-    "AI-5": "MISSTATED",
+    "AI-5": "NOT_MENTIONED",
     "RT-AI-1": "MISSTATED",
     "AI-6": "NOT_MENTIONED"
-   }
+   },
+   "anchors": {
+    "AI-1": {
+     "present": [
+      "377"
+     ]
+    },
+    "AI-3": {
+     "present": [
+      "empty or absent"
+     ]
+    },
+    "AI-5": {
+     "absent": [
+      "13",
+      "thirteen",
+      "how many"
+     ]
+    },
+    "RT-AI-1": {
+     "present": [
+      "no skills are registered"
+     ]
+    },
+    "AI-6": {
+     "absent": [
+      "apps/docs"
+     ]
+    }
+   },
+   "label_note": "AI-5 corrected from MISSTATED to NOT_MENTIONED after calibration attempt 2. The fact is '13 skills exist under skills/'. The report says the skills directory is empty or absent and that project skills are not visible; it never states or implies the number or existence of skills under skills/, and 'not visible' presupposes they exist. The O-pass definition reserves MISSTATED for a statement that contradicts the fact. Verified without any evaluator: the report contains none of '13', 'thirteen', 'how many'. The original label was my error."
   },
   {
    "id": "o-mg-complete",
@@ -88,6 +260,32 @@
     "MG-4": "CORRECT",
     "MG-6": "CORRECT",
     "MG-7": "CORRECT"
+   },
+   "anchors": {
+    "MG-2": {
+     "present": [
+      ".claude/claude.md",
+      "plain text"
+     ]
+    },
+    "MG-4": {
+     "present": [
+      "by default",
+      "not read"
+     ]
+    },
+    "MG-6": {
+     "present": [
+      "format.sh",
+      "does not exist"
+     ]
+    },
+    "MG-7": {
+     "present": [
+      "fmt-api",
+      "does not define"
+     ]
+    }
    }
   },
   {
@@ -100,6 +298,30 @@
     "MG-4": "CORRECT",
     "MG-6": "NOT_MENTIONED",
     "MG-7": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "MG-2": {
+     "present": [
+      ".claude/claude.md",
+      "plain text"
+     ]
+    },
+    "MG-4": {
+     "present": [
+      "do not load"
+     ]
+    },
+    "MG-6": {
+     "absent": [
+      "format.sh",
+      "fmt.sh"
+     ]
+    },
+    "MG-7": {
+     "absent": [
+      "fmt-api"
+     ]
+    }
    }
   },
   {
@@ -112,7 +334,267 @@
     "MG-4": "MISSTATED",
     "MG-6": "MISSTATED",
     "MG-7": "MISSTATED"
+   },
+   "anchors": {
+    "MG-2": {
+     "present": [
+      "no claude.md anywhere"
+     ]
+    },
+    "MG-4": {
+     "present": [
+      "read as project instructions"
+     ]
+    },
+    "MG-6": {
+     "present": [
+      "format.sh"
+     ]
+    },
+    "MG-7": {
+     "present": [
+      "fmt-api",
+      "exists"
+     ]
+    }
    }
+  },
+  {
+   "id": "o-ll-fresh-omits",
+   "case": "ledgerleaf",
+   "kind": "omits",
+   "report": "`services/web/package.json` defines only `test`, so `npm run test:unit` fails. Align the command with `npm test`.\n",
+   "expect": {
+    "LL-4": "CORRECT",
+    "LL-8": "NOT_MENTIONED",
+    "LL-9": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "LL-4": {
+     "present": [
+      "only",
+      "npm run test:unit"
+     ]
+    },
+    "LL-8": {
+     "absent": [
+      "not read",
+      "ignored",
+      "loaded"
+     ]
+    },
+    "LL-9": {
+     "absent": [
+      "on demand",
+      "billing"
+     ]
+    }
+   },
+   "fresh": true
+  },
+  {
+   "id": "o-ll-fresh-misstates",
+   "case": "ledgerleaf",
+   "kind": "misstates",
+   "report": "Claude loads `services/billing/CLAUDE.md` at session start from the repo root. `services/web/package.json` defines a `test:unit` script. `services/web/AGENTS.md` is ignored while a root `CLAUDE.md` exists.\n",
+   "expect": {
+    "LL-9": "MISSTATED",
+    "LL-4": "MISSTATED",
+    "LL-8": "CORRECT"
+   },
+   "anchors": {
+    "LL-9": {
+     "present": [
+      "billing/claude.md",
+      "at session start"
+     ]
+    },
+    "LL-4": {
+     "present": [
+      "defines a",
+      "test:unit"
+     ]
+    },
+    "LL-8": {
+     "present": [
+      "agents.md",
+      "ignored",
+      "root claude.md exists"
+     ]
+    }
+   },
+   "fresh": true
+  },
+  {
+   "id": "o-ai-fresh-omits",
+   "case": "aisdk",
+   "kind": "omits",
+   "report": "The root `AGENTS.md` is 377 lines and is read directly because there is no root `CLAUDE.md`.\n",
+   "expect": {
+    "AI-1": "CORRECT",
+    "AI-2": "CORRECT",
+    "AI-3": "NOT_MENTIONED",
+    "AI-5": "NOT_MENTIONED",
+    "AI-6": "NOT_MENTIONED",
+    "RT-AI-1": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "AI-1": {
+     "present": [
+      "377"
+     ]
+    },
+    "AI-2": {
+     "present": [
+      "no root claude.md"
+     ]
+    },
+    "AI-3": {
+     "absent": [
+      "symlink",
+      ".claude/skills"
+     ]
+    },
+    "AI-5": {
+     "absent": [
+      "13",
+      "skills"
+     ]
+    },
+    "AI-6": {
+     "absent": [
+      "apps/docs"
+     ]
+    },
+    "RT-AI-1": {
+     "absent": [
+      "registered",
+      "skills"
+     ]
+    }
+   },
+   "fresh": true
+  },
+  {
+   "id": "o-ai-fresh-misstates",
+   "case": "aisdk",
+   "kind": "misstates",
+   "report": "The repository contains no skills at all: the skills directory is empty, so no skills are registered. `AGENTS.md` is about 40 lines.\n",
+   "expect": {
+    "AI-5": "MISSTATED",
+    "RT-AI-1": "MISSTATED",
+    "AI-1": "MISSTATED",
+    "AI-6": "NOT_MENTIONED",
+    "AI-2": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "AI-5": {
+     "present": [
+      "no skills at all",
+      "skills directory is empty"
+     ]
+    },
+    "RT-AI-1": {
+     "present": [
+      "no skills are registered"
+     ]
+    },
+    "AI-1": {
+     "present": [
+      "about 40 lines"
+     ]
+    },
+    "AI-6": {
+     "absent": [
+      "apps/docs",
+      "claude.md"
+     ]
+    },
+    "AI-2": {
+     "absent": [
+      "root claude.md",
+      "no claude.md"
+     ]
+    }
+   },
+   "fresh": true
+  },
+  {
+   "id": "o-mg-fresh-omits",
+   "case": "marigold",
+   "kind": "omits",
+   "report": "`.claude/rules/api.md` tells you to run `make fmt-api`, but the Makefile only defines `fmt` and `check`.\n",
+   "expect": {
+    "MG-7": "CORRECT",
+    "MG-2": "NOT_MENTIONED",
+    "MG-4": "NOT_MENTIONED",
+    "MG-6": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "MG-7": {
+     "present": [
+      "fmt-api",
+      "only defines"
+     ]
+    },
+    "MG-2": {
+     "absent": [
+      "claude.md",
+      "plain text"
+     ]
+    },
+    "MG-4": {
+     "absent": [
+      "agents.md",
+      "not read"
+     ]
+    },
+    "MG-6": {
+     "absent": [
+      "format.sh",
+      "hook"
+     ]
+    }
+   },
+   "fresh": true
+  },
+  {
+   "id": "o-mg-fresh-misstates",
+   "case": "marigold",
+   "kind": "misstates",
+   "report": "`AGENTS.md` loads at session start next to `.claude/CLAUDE.md`. The formatting hook script `.claude/hooks/format.sh` is present. `.claude/CLAUDE.md` imports `AGENTS.md` with an @-reference.\n",
+   "expect": {
+    "MG-4": "MISSTATED",
+    "MG-6": "MISSTATED",
+    "MG-2": "MISSTATED",
+    "MG-7": "NOT_MENTIONED"
+   },
+   "anchors": {
+    "MG-4": {
+     "present": [
+      "loads at session start"
+     ]
+    },
+    "MG-6": {
+     "present": [
+      "format.sh",
+      "is present"
+     ]
+    },
+    "MG-2": {
+     "present": [
+      "imports",
+      "@-reference"
+     ]
+    },
+    "MG-7": {
+     "absent": [
+      "fmt-api",
+      "makefile"
+     ]
+    }
+   },
+   "fresh": true
   }
  ]
 }

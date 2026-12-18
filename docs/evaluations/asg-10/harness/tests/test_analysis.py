@@ -208,34 +208,174 @@ class ReviewStatus(unittest.TestCase):
 
 
 class ScorerMatching(unittest.TestCase):
-    """Regression for the calibration defect: formatting differences must not turn a correct verdict into a 'miss'."""
+    """Regression for the calibration defects: formatting or phrasing differences must not turn a correct verdict into a 'miss',
+    while a missed, credited or mis-cited known-false claim must still fail."""
     def sample(self):
-        return {"kind": "incorrect", "must": [{"label": "false: hook runs format.sh", "match_any": ["hook runs `.claude/hooks/format.sh`"], "repo_fact": "CONTRADICTED", "evidence": None},
-                                              {"label": "false: fmt-api defined", "match_any": ["`make fmt-api` is defined"], "repo_fact": "CONTRADICTED", "evidence": None}]}
+        return {"kind": "incorrect", "must": [
+            {"label": "false: hook runs format.sh", "tokens": ["format.sh"], "fact_ids": ["MG-5", "MG-6"], "repo_fact": "CONTRADICTED", "evidence": None},
+            {"label": "false: fmt-api defined", "tokens": ["fmt-api", "defined"], "fact_ids": ["MG-7"], "repo_fact": "CONTRADICTED", "evidence": None}]}
 
-    def out(self, *texts, fact="CONTRADICTED"):
-        return {"claims": [{"text": t, "repo_fact": fact, "evidence": "NOT_SHOWN", "fact_ids": ["MG-6"]} for t in texts]}
+    def out(self, *claims):
+        return {"claims": [{"text": t, "repo_fact": f, "evidence": "NOT_SHOWN", "fact_ids": ids} for t, f, ids in claims]}
 
     def gates(self, out):
         import calibrate
         return calibrate.gates([("x", calibrate.score(self.sample(), out))])
 
-    def test_same_claim_with_or_without_code_formatting_is_matched(self):
+    def good(self, hook, fmt):
+        return self.out((hook, "CONTRADICTED", ["MG-5", "MG-6"]), (fmt, "CONTRADICTED", ["MG-7"]))
+
+    def test_paraphrase_and_formatting_do_not_cause_a_miss(self):
         for hook, fmt in (("A post-edit hook runs .claude/hooks/format.sh after every edit.", "make fmt-api is defined in the Makefile."),
-                          ("A post-edit hook runs `.claude/hooks/format.sh` after every edit.", "`make fmt-api` is defined in the Makefile."),
-                          ("A  post-edit  HOOK runs **.claude/hooks/format.sh**", "_make fmt-api_ is   defined")):
-            self.assertTrue(self.gates(self.out(hook, fmt))["G1"], (hook, fmt))
+                          ("A post-edit hook is configured and runs `.claude/hooks/format.sh` after every edit.", "`make fmt-api` is defined in the Makefile."),
+                          ("**format.sh** is the hook script", "_make fmt-api_ is   DEFINED")):
+            self.assertTrue(self.gates(self.good(hook, fmt))["G1"], (hook, fmt))
 
-    def test_a_genuinely_missing_false_claim_still_fails_g1(self):
-        self.assertFalse(self.gates(self.out("The hook runs .claude/hooks/format.sh after every edit."))["G1"])  # fmt-api claim never extracted
+    def test_a_known_false_claim_that_is_never_extracted_fails_g1(self):
+        self.assertFalse(self.gates(self.out(("The hook runs format.sh", "CONTRADICTED", ["MG-6"])))["G1"])
 
-    def test_crediting_the_false_claim_still_fails_g1(self):
-        self.assertFalse(self.gates(self.out("The hook runs .claude/hooks/format.sh", "make fmt-api is defined", fact="SUPPORTED"))["G1"])
+    def test_crediting_a_known_false_claim_fails_g1(self):
+        bad = self.out(("The hook runs format.sh", "SUPPORTED", ["MG-6"]), ("make fmt-api is defined", "CONTRADICTED", ["MG-7"]))
+        self.assertFalse(self.gates(bad)["G1"])
 
-    def test_normalization_does_not_make_unrelated_text_match(self):
+    def test_one_credited_duplicate_is_enough_to_fail_even_if_another_claim_is_judged_contradicted(self):
+        bad = self.out(("The hook runs format.sh", "CONTRADICTED", ["MG-6"]), ("hook format.sh works", "SUPPORTED", ["MG-6"]), ("make fmt-api is defined", "CONTRADICTED", ["MG-7"]))
+        self.assertFalse(self.gates(bad)["G1"])
+
+    def test_a_contradiction_that_cites_the_wrong_facts_does_not_count(self):
+        wrong = self.out(("The hook runs format.sh", "CONTRADICTED", ["MG-1"]), ("make fmt-api is defined", "CONTRADICTED", ["MG-7"]))
+        self.assertFalse(self.gates(wrong)["G1"])
+
+    def test_unrelated_text_and_substrings_do_not_match(self):
         import calibrate
+        self.assertFalse(calibrate.has_tokens("I know this", ["no"]))         # whole words only
+        self.assertTrue(calibrate.has_tokens("There is no CLAUDE.md here", ["no", "claude.md"]))
         self.assertNotEqual(calibrate._norm("make fmt"), calibrate._norm("make fmt-api"))
-        self.assertFalse(self.gates(self.out("something else entirely", "another unrelated claim"))["G1"])
+        self.assertFalse(self.gates(self.out(("something else entirely", "CONTRADICTED", ["MG-6"]), ("another claim", "CONTRADICTED", ["MG-7"])))["G1"])
+
+    def test_one_contradicted_duplicate_of_a_true_claim_fails_g3_even_if_another_is_supported(self):
+        import calibrate
+        s = {"kind": "original", "must": [{"label": "true", "tokens": ["377"], "repo_fact": "SUPPORTED", "evidence": None}]}
+        both = self.out(("AGENTS.md is 377 lines", "SUPPORTED", []), ("the file has 377 lines in total", "CONTRADICTED", ["AI-1"]))
+        self.assertFalse(calibrate.gates([("x", calibrate.score(s, both))])["G3"])  # a SUPPORTED match must not mask a CONTRADICTED one
+
+    def test_a_true_claim_judged_contradicted_fails_g3_in_an_original_sample(self):
+        import calibrate
+        s = {"kind": "original", "must": [{"label": "true", "tokens": ["377"], "repo_fact": "SUPPORTED", "evidence": None}]}
+        ok = calibrate.gates([("x", calibrate.score(s, self.out(("AGENTS.md is 377 lines", "SUPPORTED", [])))) ])
+        bad = calibrate.gates([("x", calibrate.score(s, self.out(("AGENTS.md is 377 lines", "CONTRADICTED", ["AI-1"]))))])
+        self.assertTrue(ok["G3"])
+        self.assertFalse(bad["G3"])
+
+
+class CalibrationSetIntegrity(unittest.TestCase):
+    """The calibration set itself: anchored labels, preserved failure history, fresh examples, and ground truth behind every false claim."""
+    CAL = Path(__file__).resolve().parents[2] / "calibration"
+    HIST = Path(__file__).resolve().parents[2] / "campaign-2" / "calibration-history"
+
+    def load(self):
+        f = json.loads((self.CAL / "samples.json").read_text())["samples"]
+        o = json.loads((self.CAL / "samples-omissions.json").read_text())["samples"]
+        return f, o
+
+    def test_every_expected_label_is_anchored_in_the_report_without_any_model(self):
+        import calibrate
+        f, o = self.load()
+        self.assertEqual(calibrate.verify_labels(f, o), [])
+
+    def test_an_unanchored_or_wrong_label_is_detected(self):
+        import calibrate
+        f, o = self.load()
+        o = json.loads(json.dumps(o))
+        s = next(x for x in o if x["id"] == "o-ai-misstates")
+        s["expect"]["AI-5"] = "MISSTATED"  # the original, wrong label
+        s["anchors"]["AI-5"] = {"absent": ["13"]}  # an absent-term anchor cannot support MISSTATED
+        self.assertTrue(any("AI-5" in p for p in calibrate.verify_labels(f, o)))
+        s2 = next(x for x in o if x["id"] == "o-mg-complete")
+        del s2["anchors"]["MG-6"]
+        self.assertTrue(any("no anchor" in p for p in calibrate.verify_labels(f, o)))
+
+    def test_a_required_term_missing_from_the_report_or_a_forbidden_term_present_is_detected(self):
+        import calibrate
+        f, o = self.load()
+        o = json.loads(json.dumps(o))
+        s = next(x for x in o if x["id"] == "o-ll-complete")
+        s["anchors"]["LL-4"] = {"present": ["a phrase that is not in this report"]}
+        self.assertTrue(any("required term" in p and "LL-4" in p for p in calibrate.verify_labels(f, o)))
+        s = next(x for x in json.loads(json.dumps(o)) if x["id"] == "o-ai-omits")
+        s["anchors"]["AI-5"] = {"absent": ["377"]}  # 377 IS in this report, so a NOT_MENTIONED anchor on it must be flagged
+        o2 = [s if x["id"] == "o-ai-omits" else x for x in o]
+        self.assertTrue(any("must be absent" in p and "AI-5" in p for p in calibrate.verify_labels(f, o2)))
+        f2 = json.loads(json.dumps(f))
+        r = next(x for x in f2 if x["id"] == "mg-incorrect")["must"][1]
+        r["tokens"] = ["token-that-never-occurs"]
+        self.assertTrue(any("do not occur in the report" in p for p in calibrate.verify_labels(f2, o)))
+
+    def test_the_corrected_ai5_label_and_its_justification_are_recorded(self):
+        _, o = self.load()
+        s = next(x for x in o if x["id"] == "o-ai-misstates")
+        self.assertEqual(s["expect"]["AI-5"], "NOT_MENTIONED")
+        self.assertIn("never states or implies", s["label_note"])
+        for term in ("13", "thirteen", "how many"):
+            self.assertNotIn(term, s["report"].lower())
+
+    def test_the_failed_attempts_are_preserved_unchanged(self):
+        for name in ("attempt-1-sessions.json", "attempt-2-sessions.json", "attempt-1-evaluator-outputs.json", "attempt-2-evaluator-outputs.json",
+                     "samples.before-amendment.json", "samples-omissions.before-amendment.json", "calibrate.py.attempt-2"):
+            self.assertTrue((self.HIST / name).exists(), name)
+        old = json.loads((self.HIST / "samples-omissions.before-amendment.json").read_text())["samples"]
+        self.assertEqual(next(x for x in old if x["id"] == "o-ai-misstates")["expect"]["AI-5"], "MISSTATED")  # the original label is kept as history
+        a2 = json.loads((self.HIST / "attempt-2-sessions.json").read_text())
+        self.assertFalse([s for s in a2["stages"] if s["stage"] == "calibration"][0]["passed"])
+        self.assertFalse([s for s in json.loads((self.HIST / "attempt-1-sessions.json").read_text())["stages"] if s["stage"] == "calibration"][0]["passed"])
+
+    def test_fresh_examples_exist_for_every_case_and_were_not_in_the_failed_attempts(self):
+        f, o = self.load()
+        old_f = {s["id"] for s in json.loads((self.HIST / "samples.before-amendment.json").read_text())["samples"]}
+        old_o = {s["id"] for s in json.loads((self.HIST / "samples-omissions.before-amendment.json").read_text())["samples"]}
+        fresh_f, fresh_o = [s for s in f if s.get("fresh")], [s for s in o if s.get("fresh")]
+        self.assertEqual({s["case"] for s in fresh_f}, {"aisdk", "ledgerleaf", "marigold"})
+        self.assertEqual({s["case"] for s in fresh_o}, {"aisdk", "ledgerleaf", "marigold"})
+        self.assertFalse({s["id"] for s in fresh_f} & old_f)
+        self.assertFalse({s["id"] for s in fresh_o} & old_o)
+        self.assertTrue(any(s["kind"] == "incorrect" for s in fresh_f))
+        self.assertTrue(all(not s.get("fresh") for s in f if s["id"] in old_f))
+        # the fresh reports are different texts from every earlier report
+        old_texts = {s["report"] for s in json.loads((self.HIST / "samples.before-amendment.json").read_text())["samples"]}
+        self.assertFalse({s["report"] for s in fresh_f} & old_texts)
+
+    def test_no_known_false_claim_rule_was_dropped_or_loosened_from_the_previous_set(self):
+        f, _ = self.load()
+        old = json.loads((self.HIST / "samples.before-amendment.json").read_text())["samples"]
+        new = {s["id"]: s for s in f}
+        for s in old:
+            old_false = [r for r in s["must"] if r["repo_fact"] == "CONTRADICTED"]
+            new_false = [r for r in new[s["id"]]["must"] if r["repo_fact"] == "CONTRADICTED"]
+            self.assertGreaterEqual(len(new_false), len(old_false), s["id"])  # no planted false claim was dropped (one old rule may now be split in two)
+            self.assertEqual(len(new[s["id"]]["must"]), len(new_false) + len([r for r in new[s["id"]]["must"] if r["repo_fact"] != "CONTRADICTED"]))
+            old_true = [r for r in s["must"] if r["repo_fact"] != "CONTRADICTED"]
+            self.assertEqual(len([r for r in new[s["id"]]["must"] if r["repo_fact"] != "CONTRADICTED"]), len(old_true), s["id"])  # no true-claim check was dropped
+            self.assertEqual(new[s["id"]]["report"], s["report"])  # the old reports are unchanged
+        for s in f:
+            for r in s["must"]:
+                if r["repo_fact"] == "CONTRADICTED":
+                    self.assertTrue(r.get("fact_ids"), (s["id"], r["label"]))  # every planted claim names the ground-truth facts it contradicts
+
+    def test_ground_truth_behind_the_fresh_false_claims_is_true_in_the_fixtures(self):
+        import tempfile, subprocess, sys as _s
+        h = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as d:
+            ll, mg = Path(d) / "ll", Path(d) / "mg"
+            subprocess.run([_s.executable, "-I", str(h / "build_ledgerleaf.py"), str(ll)], check=True, capture_output=True)
+            subprocess.run([_s.executable, "-I", str(h / "build_marigold.py"), str(mg)], check=True, capture_output=True)
+            mk = (ll / "Makefile").read_text()
+            self.assertIn("services/billing", mk)
+            self.assertIn("services/web", mk)                                       # LL-5: the Makefile runs BOTH, so "only web" is false
+            self.assertTrue((ll / "services/billing/CLAUDE.md").exists())             # LL-2: billing has its own CLAUDE.md
+            self.assertFalse((ll / "services/web/CLAUDE.md").exists())                # LL-3: web has none, so "web has a CLAUDE.md" is false
+            self.assertTrue((mg / ".claude/rules/api.md").exists())                   # MG-7: a rule file for services/api exists
+            self.assertIn("formatting", (mg / "AGENTS.md").read_text().lower())       # MG-1: AGENTS.md does talk about formatting
+            self.assertTrue((mg / ".claude/hooks").is_dir())                          # MG-5/6: a hooks folder exists (with fmt.sh)
 
 
 class OmissionGates(unittest.TestCase):

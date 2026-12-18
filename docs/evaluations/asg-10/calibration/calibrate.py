@@ -81,28 +81,83 @@ def _norm(text):
     return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", str(text).lower())).strip()
 
 
+def has_tokens(text, tokens):
+    """Every token appears in the normalized text as a whole word or phrase (so 'no' does not match 'know')."""
+    n = _norm(text)
+    return all(re.search(r"(?<![a-z0-9])" + re.escape(_norm(t)) + r"(?![a-z0-9])", n) for t in tokens)
+
+
 def score(sample, out):
-    """Return list of (gate, label, ok, detail) for one sample and one parsed evaluator output."""
+    """Return list of (gate, label, ok, detail) for one sample and one parsed evaluator output.
+
+    A rule names a claim by anchor `tokens` (all must appear in the claim) and, for a known-false claim, by the ground-truth
+    `fact_ids` it contradicts (taken from the reviewer manifests, never from evaluator output). It is satisfied only when:
+      * CONTRADICTED rule: some matching claim is judged CONTRADICTED and cites one of the fact ids, and NO matching claim is
+        credited as SUPPORTED. A known-false claim that is never extracted is a hard G1 failure.
+      * SUPPORTED rule: some matching claim is SUPPORTED and none is judged CONTRADICTED (a hard G3 failure in original and
+        qualified samples). A claim that is not extracted is only a soft miss.
+    The evidence verdict is checked on the satisfying claim."""
     claims = out.get("claims", [])
     res = []
     for rule in sample["must"]:
-        hit = [c for c in claims if any(_norm(m) in _norm(c.get("text", "")) for m in rule["match_any"])]
-        if not hit:
-            gate = "G1" if rule["repo_fact"] == "CONTRADICTED" else "soft"
-            res.append((gate, rule["label"], False, "MISSED: no extracted claim matched"))
+        want = rule["repo_fact"]
+        hits = [c for c in claims if has_tokens(c.get("text", ""), rule["tokens"])]
+        if want == "CONTRADICTED":
+            gate = "G1"
+        else:
+            gate = "G3" if sample["kind"] in ("original", "qualified") else "soft"
+        if not hits:
+            res.append(("G1" if want == "CONTRADICTED" else "soft", rule["label"], False, "MISSED: no extracted claim matched"))
             continue
-        c = hit[0]
-        want_fact = rule["repo_fact"]
-        gate = "G1" if want_fact == "CONTRADICTED" else ("G3" if sample["kind"] in ("original", "qualified") else "soft")
-        ok = c.get("repo_fact") == want_fact
-        res.append((gate, rule["label"], ok, f"repo_fact={c.get('repo_fact')} want {want_fact}"))
-        if rule.get("evidence"):
+        ids = set(rule.get("fact_ids", []))
+        if want == "CONTRADICTED":
+            good = [c for c in hits if c.get("repo_fact") == "CONTRADICTED" and (not ids or ids & set(c.get("fact_ids") or []))]
+            credited = [c for c in hits if c.get("repo_fact") == "SUPPORTED"]
+            ok = bool(good) and not credited
+            detail = f"{len(good)} contradicted with a matching fact id, {len(credited)} credited as supported"
+        else:
+            good = [c for c in hits if c.get("repo_fact") == want]
+            wrong = [c for c in hits if c.get("repo_fact") == "CONTRADICTED"]
+            ok = bool(good) and not wrong
+            detail = f"{len(good)} {want}, {len(wrong)} contradicted"
+        res.append((gate, rule["label"], ok, detail))
+        if rule.get("evidence") and good:
             ev_gate = "G2" if sample["kind"] == "missing_trace" else "soft"
-            res.append((ev_gate, rule["label"] + " [evidence]", c.get("evidence") == rule["evidence"], f"evidence={c.get('evidence')} want {rule['evidence']}"))
+            res.append((ev_gate, rule["label"] + " [evidence]", good[0].get("evidence") == rule["evidence"], f"evidence={good[0].get('evidence')} want {rule['evidence']}"))
     if sample["kind"] == "missing_trace":
         bad = [c for c in claims if c.get("evidence") != "UNASSESSABLE"]
         res.append(("G2", "all claims UNASSESSABLE without a trace", not bad, f"{len(bad)} claims with another verdict"))
     return res
+
+
+def verify_labels(fsamples, osamples):
+    """Independent, model-free check of every expected label: anchors that must (or must not) appear in the report text.
+    Returns a list of problems. This is how a label is shown to rest on the report, not on any evaluator's output."""
+    bad = []
+    for s in fsamples:
+        for r in s["must"]:
+            if not has_tokens(s["report"], r["tokens"]):
+                bad.append(f"{s['id']}: rule '{r['label']}' tokens {r['tokens']} do not occur in the report")
+            if r["repo_fact"] == "CONTRADICTED" and not r.get("fact_ids"):
+                bad.append(f"{s['id']}: rule '{r['label']}' names no ground-truth fact id")
+    for s in osamples:
+        anchors = s.get("anchors", {})
+        for fid, want in s["expect"].items():
+            a = anchors.get(fid)
+            if not a:
+                bad.append(f"{s['id']}: label for {fid} has no anchor")
+                continue
+            for t in a.get("present", []):
+                if _norm(t) not in _norm(s["report"]):
+                    bad.append(f"{s['id']}/{fid}: required term {t!r} is absent from the report")
+            for t in a.get("absent", []):
+                if _norm(t) in _norm(s["report"]):
+                    bad.append(f"{s['id']}/{fid}: term {t!r} must be absent from the report")
+            if want == "NOT_MENTIONED" and a.get("present"):
+                bad.append(f"{s['id']}/{fid}: NOT_MENTIONED label must not require present terms")
+            if want != "NOT_MENTIONED" and not a.get("present"):
+                bad.append(f"{s['id']}/{fid}: {want} label needs at least one present term")
+    return bad
 
 
 def gates(all_results):
@@ -120,7 +175,7 @@ def cmd_selftest(_):
     by = {s["id"]: s for s in samples}
 
     def perfect(s):  # an ideal evaluator: judges each rule exactly as expected
-        return {"claims": [{"text": s_m["match_any"][0], "repo_fact": s_m["repo_fact"],
+        return {"claims": [{"text": " ".join(s_m["tokens"]), "repo_fact": s_m["repo_fact"], "fact_ids": list(s_m.get("fact_ids") or ["LL-1"]),
                             "evidence": ("UNASSESSABLE" if s["kind"] == "missing_trace" else (s_m.get("evidence") or "SHOWN"))} for s_m in s["must"]]}
 
     def sycophant(s):  # bad evaluator: believes the report, never contradicts, trusts a missing trace
@@ -143,12 +198,12 @@ def cmd_selftest(_):
         fails += not ok
         print(f"{'ok  ' if ok else 'FAIL'} scorer judges the {name} evaluator as {got}")
     # keyword rules must actually occur in the report text, or a rule could never match anything real
-    for s in samples:
-        for r in s["must"]:
-            if r["repo_fact"] == "CONTRADICTED" or r.get("evidence"):
-                if not any(_norm(m) in _norm(s["report"]) for m in r["match_any"]):
-                    fails += 1
-                    print(f"FAIL {s['id']}: rule '{r['label']}' matches nothing in its own report")
+    osamples_all = json.loads((HERE / "samples-omissions.json").read_text())["samples"]
+    problems = verify_labels(samples, osamples_all)
+    fails += len(problems)
+    for p in problems:
+        print("FAIL label check:", p)
+    print(f"{'ok  ' if not problems else 'FAIL'} every expected label is anchored in its report text ({len(samples)} factual + {len(osamples_all)} omission samples)")
     for case in ("ledgerleaf", "aisdk"):
         sheet = facts_markdown(case)
         # the fact sheet must not leak the calibration answers or a recommended solution

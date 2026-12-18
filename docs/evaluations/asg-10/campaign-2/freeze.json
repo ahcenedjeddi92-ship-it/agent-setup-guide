@@ -1,9 +1,9 @@
 {
- "digest": "36477f985e2eb30e3699458f3247e5f7be60b74e348f45dd4ee8e12b0bb12f2e",
+ "digest": "352de53d4866d5418063db606e3612673b4ec460d365b8bbc4d506a0340ea0ff",
  "files": {
-  "calibration/calibrate.py": "4413873f330eb1f9caf432f3a8e1048220765076f625d3ff93a87a97c1ca1aac",
-  "calibration/samples-omissions.json": "10fe810b35788020eb3f41ed017c5f6993bc396f2a0486e3093340e568986424",
-  "calibration/samples.json": "b02e169049a5cf20faa416c88e82d6ee99ca7e5fbe308c091ee10c49d5e07ec9",
+  "calibration/calibrate.py": "df197bd8b66bd1c7c082b345258a0a219b73aae50b6e106d083510a9a9f7c21a",
+  "calibration/samples-omissions.json": "99ec8d822db737e644da37c04acdd070dfde518a9ad4c605f85634595c1e24f0",
+  "calibration/samples.json": "26ee381a9f8cf15accb10da44b827d2465b9dace2b3250949e5399097ed8b39e",
   "campaign-2/arms.json": "c63bad2d8bb00ab42e7f398f16f3b349fbc31162d2124bb8878f06da96f6608c",
   "campaign-2/variant/agent-setup-inspect-exp/SKILL.md": "ce1b46199066fa3ef35183d27be109efd2dff2f63b71f4e6b2bcbee07b75e2f1",
   "harness/analyze.py": "f135f7f12515b1429d3dd6f0b27697cc573ecb109f3568c32c380b3b45bc0455",
