@@ -122,6 +122,12 @@ python3 -I docs/evaluations/asg-10/harness/asg10.py run --work <abs dir> --sourc
   --cases aisdk ledgerleaf --arms A B C D --dry-run                               # builds and byte-verifies, launches nothing
 ```
 
+## Finding during execution (added after the pilot started)
+
+The first probe stage was invalid. The work root had been created inside the session scratchpad (`.../scratchpad/...`), and Claude Code refuses to load `CLAUDE.md` or `AGENTS.md` from a scratchpad or a folder laid out like one. Its debug log says so line by line (`[CLAUDE.md] not loading <ws>/CLAUDE.md: it, or what it links to, is in a session's scratchpad ...`). Every session therefore ran with no instruction files, and the three probe answers could not be used. Eight ledgered diagnostic sessions ruled out `--setting-sources`, folder trust, the host-managed flag, auto-memory, a near-full parent environment and minimal flags before the debug log gave the cause. Fixes, each with a regression test: the harness refuses scratchpad-shaped work roots; every session writes a debug log; any blocked instruction file inside the workspace halts the campaign. The probes were rerun in `/home/<user>/asg10-work` and are confirmed from transcript attachments (`instructions` at start, `nested_memory` on demand), not from the model's account.
+
+Possible consequence for ASG-09 (**unverified**): if its work directory was inside a scratchpad, its sessions never auto-loaded instruction files either. Its synthesis notes one Inspect trial that never saw a 377-line `AGENTS.md`, which would fit this, but that is a hypothesis.
+
 ## Known limitations
 
 - No model comparison exists yet; nothing here ranks Inspect against any comparator.

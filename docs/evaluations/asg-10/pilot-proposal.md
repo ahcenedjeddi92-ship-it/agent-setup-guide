@@ -1,6 +1,6 @@
 # ASG-10 pilot proposal — cost estimate and approval request
 
-Status: **awaiting operator approval. Nothing in this document has been run.** The only model requests made so far were six session-start probes (Haiku) killed at the init event; none produced a response (see [preflight.md](preflight.md)). Their cost was not read from a ledger and is expected to be well under one cent each, but a request may have been in flight when each was killed.
+Status: **approved by the operator on 2026-12-18 with an $8.00 usage-equivalent cap, and executed.** Results are in a separate PR (`results/`); this document is kept as the pre-registered plan. Actual usage was about $2.34 for 62 sessions (51 planned plus 11 unplanned, see the results report), against the $5.65 estimate below. The original estimate text follows unchanged.
 
 ## Why
 
