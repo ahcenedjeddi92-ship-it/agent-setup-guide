@@ -123,7 +123,8 @@ class Hashing(Base):
 
 class Execution(Base):
     def run_arm(self, rep=1):
-        return asg10.run_one(self.work, self.sources, self.cfg, "ledgerleaf", "C", rep, False)
+        meta = asg10.run_one(self.work, self.sources, self.cfg, "ledgerleaf", "C", rep, False)
+        return meta, meta["cost_raw"]
 
     def test_env_allowlist_blocks_secrets_and_disposable_home(self):
         planted = {"GH_TOKEN": "gh-secret", "GITHUB_TOKEN": "gh2", "AWS_SECRET_ACCESS_KEY": "aws", "CLOUDSDK_AUTH_ACCESS_TOKEN": "g",
@@ -183,54 +184,16 @@ class Execution(Base):
         self.assertIn("<workspace>/CLAUDE.md", text)
 
 
-class ApprovalGate(Base):
-    def args(self, **kw):
-        base = dict(work=str(self.work), sources=str(self.sources), cases=["ledgerleaf"], arms=["C"], reps=3, approval_file=None, dry_run=False)
-        base.update(kw)
-        return type("A", (), base)
-
-    def test_refuses_without_approval_file(self):
+class DryRunOnly(Base):
+    def test_paid_path_is_closed_in_asg10(self):
+        ns = type("A", (), dict(work=str(self.work), sources=str(self.sources), cases=["ledgerleaf"], arms=["C"], reps=1, dry_run=False))
         with self.assertRaises(SystemExit):
-            asg10.cmd_run(self.args())
-        with self.assertRaises(SystemExit):
-            asg10.load_approval(self.work / "nope.json")
-        bad = self.work / "bad.json"
-        bad.write_text('{"approved_usd": "lots"}')
-        with self.assertRaises(SystemExit):
-            asg10.load_approval(bad)
-        bad.write_text('{"approved_usd": 0}')
-        with self.assertRaises(SystemExit):
-            asg10.load_approval(bad)
+            asg10.cmd_run(ns)
+        self.assertFalse((self.work / "runs").exists())
 
-    def test_cap_below_per_session_budget_starts_nothing(self):
-        ap = self.work / "a.json"
-        ap.write_text('{"approved_usd": 0.5}')
-        asg10.cmd_run(self.args(approval_file=str(ap)))
-        self.assertFalse((self.work / "runs").exists() and any((self.work / "runs").iterdir()))
-
-    def test_stops_before_a_run_that_could_exceed_cap(self):
-        (self.work / "STUB_COST").write_text("0.40")
-        ap = self.work / "a.json"
-        ap.write_text('{"approved_usd": 1.0, "approved_by": "test"}')
-        asg10.cmd_run(self.args(approval_file=str(ap)))
-        led = json.loads((self.work / "ledger.json").read_text())
-        self.assertEqual(len(led["runs"]), 1)  # 0 + 0.75 <= 1.0 runs; 0.40 + 0.75 > 1.0 stops
-        self.assertAlmostEqual(led["spent_usd"], 0.4)
-
-    def test_shuffle_is_seeded_and_recorded(self):
-        (self.work / "STUB_COST").write_text("0.01")
-        ap = self.work / "a.json"
-        ap.write_text('{"approved_usd": 50}')
-        orders = []
-        for _ in range(2):
-            asg10.cmd_run(self.args(approval_file=str(ap), arms=["C"], reps=6, shuffle_seed=7))
-            orders.append(json.loads((self.work / "ledger.json").read_text())["planned_order"])
-        self.assertEqual(orders[0], orders[1])  # same seed, same order
-        self.assertEqual(sorted(x[2] for x in orders[0]), [1, 2, 3, 4, 5, 6])
-        self.assertNotEqual([x[2] for x in orders[0]], [1, 2, 3, 4, 5, 6])  # actually shuffled
-
-    def test_dry_run_launches_nothing_and_needs_no_approval(self):
-        asg10.cmd_run(self.args(dry_run=True))
+    def test_dry_run_launches_nothing(self):
+        ns = type("A", (), dict(work=str(self.work), sources=str(self.sources), cases=["ledgerleaf"], arms=["C"], reps=1, dry_run=True))
+        asg10.cmd_run(ns)
         run = self.work / "runs" / "ledgerleaf-c-r1"
         self.assertTrue((run / "out" / "meta.json").exists())
         self.assertFalse((run / "out" / "trace.jsonl").exists())

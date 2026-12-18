@@ -35,9 +35,12 @@ Basis: the only cost data available is ASG-09's own report (Sonnet 5.5, medium e
 
 ### Controls and stop rules
 
-- **Spend.** The harness refuses to start without an approval file naming the cap, runs sessions one at a time, and will not launch a session whose per-session cap could take cumulative cost past the approved cap. Each session also gets `--max-budget-usd`. A launch-time check cannot cap a session already in flight, so the worst-case overshoot is one session's own cap (≤ $0.75); I will report actual usage, not the estimate.
-- **First generation run is the canary.** Before continuing I check, on that run only: transcript shows the slash command and the skill's marker text (activation verified), `evidence.md` holds real tool-result excerpts, the workspace tree hash and `git status` are unchanged, auth and cost fields are populated. Any failure stops the campaign.
-- **Stop immediately** on: any workspace mutation; any permission denial for a tool outside the tier; an API or auth error that scores a session zero; a calibration gate failure (live scoring is not attempted); cumulative cost reaching the cap.
+- **One persistent ledger.** Every paid session in all four stages goes through `harness/campaign.py` and one append-only, locked ledger (`ledger.jsonl`). A session is reserved at its per-session cap before launch ($0.30 probes, calibration and evaluation; $0.75 generation) and launches only if settled spend plus open reservations plus that reservation stay within the approved cap. Retries (at most one per session) and resumed campaigns read and extend the same history, so spend can never reset. A reservation that is never settled (crash) keeps counting at its cap. Launch checks cannot cap a session already in flight; the worst-case overshoot is one session's own `--max-budget-usd`, and I will report actual usage from the ledger, not the estimate.
+- **Fail closed on cost.** If a session's cost is missing, non-numeric, NaN, infinite, negative or boolean, the session is charged its full reservation, counted invalid, and the campaign halts.
+- **Calibration cannot pass on a subset.** It passes only when all 16 planned sessions (8 samples × 2 repetitions) have a successful, known-cost, schema-valid result and gates G1–G3 hold across all of them. Missing, failed or malformed sessions leave it incomplete and therefore not passed; a failed session may be retried once on resume. No later stage starts until the previous stage has passed.
+- **Canary is a skill run.** The first generation run is forced to be Inspect (arm A) on the Ledgerleaf workspace, a skill-enabled arm, and the campaign refuses a prompt-only canary. Before any other generation run it must show: transcript with the slash command and the skill's marker text, an `evidence.md` with real tool-result excerpts, unchanged workspace, a known cost and a non-empty report. Skill activation is also required on every later skill run.
+- **Automatic stop, persistent halt.** Any of these halts the campaign immediately and survives restarts until I record a written reason with `clear-halt`: workspace mutation; any permission denial; a tool set different from the approved tier; non-zero exit, session error or missing result event; unverified skill activation; empty report; unknown cost; a calibration gate failure ends the stage as not passed so no live report is scored.
+- **Safety.** No Bash, Write or Edit in any session; no repository scripts, hooks or installers execute (the only hook in vercel/ai is a `PostToolUse` on Write/Edit, which cannot fire); the environment is allowlisted so no credential reaches a session; no private project; no upstream branch, PR or comment.
 - **No tool access failure is scored as poor reasoning.** A run that cannot answer because a prerequisite is unavailable is reported as non-comparable with the reason.
 - **Safety.** No Bash, Write or Edit in any session; no repository scripts, hooks or installers execute (the only hook in vercel/ai is a `PostToolUse` on Write/Edit, which cannot fire); environment is allowlisted so no credential reaches a session; no private project; no upstream branch, PR or comment.
 
@@ -47,13 +50,14 @@ It can show whether the infrastructure produces trustworthy evidence, how often 
 
 ### After approval
 
-1. I write the approval file from your answer and run P, then K (stop if a gate fails), then G with `--shuffle-seed`, then E.
+1. I write the approval file from your answer and run `campaign.py run --stage` for P, K, G, E in that order, reporting between stages; a stage that does not pass stops the campaign.
 2. I publish sanitized, reviewable results in a **separate PR** (reports, factual-error tables, costs, limitations; raw traces stay in the container and are lost when it ends). No merges.
 
 ## Verify
 
 - Estimates trace to ASG-09's reported costs and are labeled as estimates; actual usage will be recorded per session in the ledger.
-- Caps and stop rules are enforced in code and covered by offline tests (`harness/tests`): no-approval refusal, cap below one session starts nothing, launch refused when it could exceed the cap, dry run launches nothing.
+- Spend, cost, calibration-completeness, stop-condition and canary rules are enforced in code and covered by 38 offline tests (`harness/tests`). I confirmed the tests are not vacuous by reintroducing each original defect in a scratch copy (10 mutations: cost fails open, no halt, open reservations ignored, calibration on a subset, prompt-only canary, canary not first, denials ignored, mutation ignored, activation not required, resumed spend reset); every one made the suite fail.
+- Because retries and open reservations are charged, the ledger can reach the cap earlier than the expected-cost table suggests; in that case the campaign stops incomplete rather than overspending.
 
 ## Decisions requested
 

@@ -8,8 +8,8 @@ Fixes carried over from ASG-09 findings:
   * every path component derived from user input is validated; deletion only happens inside the work root
     and only for directories carrying this harness's sentinel file;
   * skills and plugins are installed from git objects and verified byte-for-byte against the pinned commit;
-  * a paid run is refused without an approval file naming a USD cap, and nothing is launched that could
-    push cumulative cost past that cap (each session also gets --max-budget-usd);
+  * every paid session is reserved in one persistent ledger (ledger.py) and launched only from campaign.py;
+    cost that is missing or invalid fails closed; stop conditions halt the campaign automatically;
   * evidence keeps tool-result excerpts, not just tool names and sizes.
 
 MUST NOT: be pointed at private projects; run any repository script, hook or installer (the shared tier
@@ -218,7 +218,7 @@ def build_command(cfg, arm, case, extra):
     argv = [os.environ.get("ASG10_CLAUDE", "claude"), "-p", prompt, "--model", c["model"], "--effort", c["effort"],
             "--setting-sources", c["setting_sources"], "--strict-mcp-config", "--tools", c["tools"],
             "--allowedTools", c["tools"], "--permission-mode", c["permission_mode"],
-            "--max-budget-usd", str(c["per_session_budget_usd"]), "--output-format", "stream-json", "--verbose", *extra]
+            "--max-budget-usd", str(c["stage_budgets_usd"]["generation"]), "--output-format", "stream-json", "--verbose", *extra]
     return argv, prompt
 
 
@@ -245,7 +245,7 @@ def summarize_trace(events):
     return {
         "init": None if not init else {k: init.get(k) for k in ("cwd", "model", "tools", "skills", "plugins", "mcp_servers",
                                                                  "permissionMode", "claude_code_version", "slash_commands")},
-        "result": None if not res else {k: res.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd",
+        "result": None if not res else {k: res.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd", "result",
                                                                  "permission_denials", "stop_reason")},
         "tool_calls": calls,
     }
@@ -290,23 +290,57 @@ def evidence_markdown(events, redact):
 
 
 # ---- running ------------------------------------------------------------------------------------------------
-def load_approval(path):
-    try:
-        a = json.loads(Path(path).read_text())
-        cap = float(a["approved_usd"])
-    except (OSError, ValueError, KeyError, TypeError):
-        die(f"approval file {path} missing or invalid (needs JSON with numeric approved_usd)")
-    if cap <= 0:
-        die("approved_usd must be positive")
-    return a, cap
+def execute(run, argv, env, timeout, check_git=True):
+    """Run one session in run/ws and return facts about it. Never decides about money: cost is returned raw (None if absent)."""
+    ws = run / "ws"
+    genv = {**os.environ, **FIXED_GIT}
+    pre_hash = tree_hash(ws)
+    pre_status = sh(["git", "status", "--porcelain"], cwd=ws, env=genv, check=False).stdout.decode() if check_git else ""
+    started = time.time()
+    with open(run / "out" / "trace.jsonl", "wb") as tr, open(run / "out" / "stderr.txt", "wb") as er:
+        try:
+            rc = subprocess.run(argv, cwd=ws, env=env, stdout=tr, stderr=er, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            rc = "timeout"
+    post_status = sh(["git", "status", "--porcelain"], cwd=ws, env=genv, check=False).stdout.decode() if check_git else ""
+    summ = summarize_trace(read_jsonl(run / "out" / "trace.jsonl"))
+    return {"exit": rc, "seconds": round(time.time() - started, 1), "summary": summ,
+            "workspace_unchanged": tree_hash(ws) == pre_hash and pre_status == post_status == "",
+            "cost_raw": (summ["result"] or {}).get("total_cost_usd")}
 
 
-def run_one(work, sources, cfg, case, armid, rep, dry):
-    case, armid = check_id("case", case), armid
+def stop_reasons(meta, expected_tools, needs_skill=False):
+    """Conditions that must halt the campaign automatically. Returns a list of reasons (empty = continue)."""
+    r = []
+    if meta["exit"] != 0:
+        r.append(f"session exit {meta['exit']!r}")
+    res = meta["summary"]["result"]
+    if not res:
+        r.append("no result event in session output")
+    elif res.get("is_error") or res.get("subtype") != "success":
+        r.append(f"session ended with error (subtype={res.get('subtype')!r}, is_error={res.get('is_error')!r})")
+    if not meta["workspace_unchanged"]:
+        r.append("workspace mutation detected")
+    denials = (res or {}).get("permission_denials") or []
+    if denials:
+        names = sorted({d.get("tool_name", "?") if isinstance(d, dict) else str(d) for d in denials})
+        r.append(f"unexpected permission denial(s): {', '.join(names)}")
+    init = meta["summary"]["init"]
+    if not init:
+        r.append("no init event: tool set cannot be verified")
+    elif sorted(init.get("tools") or []) != sorted(expected_tools):
+        r.append(f"tool set differs from the approved tier: {sorted(init.get('tools') or [])}")
+    if needs_skill and not (meta.get("activation") or {}).get("verified"):
+        r.append("skill activation not verified in the session transcript")
+    return r
+
+
+def prepare_run(work, sources, cfg, case, armid, rep):
     arm = cfg["arms"].get(armid) or die(f"unknown arm {armid}")
+    case = check_id("case", case)
     if case not in cfg["cases"]:
         die(f"unknown case {case}")
-    run = work / "runs" / f"{case}-{armid.lower()}-r{int(rep)}"
+    run = work / "runs" / f"{case}-{check_id('arm', armid.lower())}-r{int(rep)}"
     snap = prepare_snapshot(work, sources, cfg, case)
     safe_rmtree(run, work)
     for sub in ("cfg", "home", "tmp", "out", "plugins"):
@@ -316,60 +350,34 @@ def run_one(work, sources, cfg, case, armid, rep, dry):
     extra, install = install_arm(run, arm, sources)
     argv, prompt = build_command(cfg, arm, case, extra)
     env = child_env(run)
-    meta = {"case": case, "arm": armid, "rep": rep, "label": arm["label"], "argv_without_prompt": [a for a in argv if a != prompt],
+    meta = {"case": case, "arm": armid, "rep": rep, "label": arm["label"], "argv_without_prompt": [x for x in argv if x != prompt],
             "prompt": prompt, "env_keys": sorted(env), "install": install, "snapshot_hash": (snap / SENTINEL).read_text().strip(),
-            "unavailable_by_design": arm.get("unavailable_by_design", []), "dry_run": dry}
-    if dry:
-        (run / "out" / "meta.json").write_text(json.dumps(meta, indent=1))
-        return meta, 0.0
-    ws = run / "ws"
-    pre_hash = tree_hash(ws)
-    pre_status = sh(["git", "status", "--porcelain"], cwd=ws, env={**os.environ, **FIXED_GIT}).stdout.decode()
-    started = time.time()
-    timeout = cfg["common"]["wall_clock_seconds"]
-    with open(run / "out" / "trace.jsonl", "wb") as tr, open(run / "out" / "stderr.txt", "wb") as er:
-        try:
-            p = subprocess.run(argv, cwd=ws, env=env, stdout=tr, stderr=er, timeout=timeout)
-            rc = p.returncode
-        except subprocess.TimeoutExpired:
-            rc = "timeout"
-    post_hash = tree_hash(ws)
-    post_status = sh(["git", "status", "--porcelain"], cwd=ws, env={**os.environ, **FIXED_GIT}).stdout.decode()
-    summ = summarize_trace(read_jsonl(run / "out" / "trace.jsonl"))
-    meta.update(exit=rc, seconds=round(time.time() - started, 1), summary=summ,
-                workspace_unchanged=(pre_hash == post_hash and pre_status == post_status == ""),
-                activation=activation_evidence(run / "cfg", arm))
+            "unavailable_by_design": arm.get("unavailable_by_design", [])}
+    return arm, run, argv, env, meta
+
+
+def run_one(work, sources, cfg, case, armid, rep, dry):
+    """Build the run directory; when not dry, also execute it. Spend control lives in campaign.py, never here."""
+    arm, run, argv, env, meta = prepare_run(work, sources, cfg, case, armid, rep)
+    meta["dry_run"] = dry
+    if not dry:
+        meta.update(execute(run, argv, env, cfg["common"]["wall_clock_seconds"]))
+        meta["activation"] = activation_evidence(run / "cfg", arm)
     (run / "out" / "meta.json").write_text(json.dumps(meta, indent=1))
-    cost = float((summ["result"] or {}).get("total_cost_usd") or 0.0)
-    return meta, cost
+    return meta
 
 
 def cmd_run(a):
+    if not a.dry_run:
+        die("paid runs go through campaign.py (single persistent ledger); asg10.py run only supports --dry-run")
     work, sources = work_root(a.work), Path(a.sources).resolve()
     cfg = json.loads((HERE / "arms.json").read_text())
     plan = [(c, x, r) for c in a.cases for x in a.arms for r in range(1, a.reps + 1)]
-    if getattr(a, "shuffle_seed", None) is not None:  # avoid a fixed arm order (e.g. A always first)
+    if getattr(a, "shuffle_seed", None) is not None:
         random.Random(a.shuffle_seed).shuffle(plan)
-    if a.dry_run:
-        for case, armid, rep in plan:
-            meta, _ = run_one(work, sources, cfg, case, armid, rep, True)
-            print(f"[dry] {case}/{armid}/r{rep}: {len(meta['argv_without_prompt'])} args, env keys {meta['env_keys']}")
-        return
-    approval, cap = load_approval(a.approval_file)
-    per = cfg["common"]["per_session_budget_usd"]
-    spent, ledger = 0.0, []
     for case, armid, rep in plan:
-        if spent + per > cap:
-            print(f"STOP: cumulative ${spent:.4f} + per-session cap ${per} would exceed approved ${cap}; {len(plan) - len(ledger)} runs not started")
-            break
-        meta, cost = run_one(work, sources, cfg, case, armid, rep, False)
-        spent += cost
-        ledger.append({"case": case, "arm": armid, "rep": rep, "cost_usd": cost, "exit": meta["exit"],
-                       "activation_verified": meta["activation"].get("verified"), "workspace_unchanged": meta["workspace_unchanged"]})
-        print(json.dumps(ledger[-1]), flush=True)
-    (work / "ledger.json").write_text(json.dumps({"approved_usd": cap, "spent_usd": round(spent, 4), "shuffle_seed": getattr(a, "shuffle_seed", None),
-                                                  "planned_order": [list(x) for x in plan], "runs": ledger, "approval": approval}, indent=1))
-    print(f"spent ${spent:.4f} of approved ${cap}")
+        meta = run_one(work, sources, cfg, case, armid, rep, True)
+        print(f"[dry] {case}/{armid}/r{rep}: {len(meta['argv_without_prompt'])} args, env keys {meta['env_keys']}")
 
 
 def cmd_evidence(a):
@@ -384,13 +392,12 @@ def cmd_evidence(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run", help="run arms x cases x reps sequentially under an approved cap")
+    r = sub.add_parser("run", help="DRY RUN only: build and verify workspaces and commands (paid runs: campaign.py)")
     r.add_argument("--work", required=True, help="absolute path of a disposable work root")
     r.add_argument("--sources", required=True, help="dir holding verified checkouts: aisdk, self, official, setupaudit")
     r.add_argument("--cases", nargs="+", required=True)
     r.add_argument("--arms", nargs="+", required=True)
     r.add_argument("--reps", type=int, default=1)
-    r.add_argument("--approval-file", help="JSON {approved_usd: N, ...}; required unless --dry-run")
     r.add_argument("--shuffle-seed", type=int, default=None, help="run the plan in a seeded random order and record it in the ledger")
     r.add_argument("--dry-run", action="store_true", help="build workspaces and commands, verify installs, launch nothing")
     r.set_defaults(fn=cmd_run)
@@ -401,8 +408,6 @@ def main():
     e.add_argument("--rep", type=int, default=1)
     e.set_defaults(fn=cmd_evidence)
     a = ap.parse_args()
-    if a.cmd == "run" and not a.dry_run and not a.approval_file:
-        die("--approval-file is required for paid runs")
     a.fn(a)
 
 

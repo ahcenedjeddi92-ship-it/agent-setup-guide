@@ -53,7 +53,7 @@ Read in full: [plugin-evals](https://code.claude.com/docs/en/plugin-evals.md). I
 
 ### 4. Harness: adapted, with the ASG-09 defects fixed
 
-New: [`harness/asg10.py`](harness/asg10.py), [`harness/arms.json`](harness/arms.json), [`harness/init_probe.py`](harness/init_probe.py), offline [tests](harness/tests/test_asg10.py) (17, all passing, no network or cost).
+New: [`harness/asg10.py`](harness/asg10.py) (primitives, dry run), [`harness/ledger.py`](harness/ledger.py) (single persistent spending ledger), [`harness/campaign.py`](harness/campaign.py) (the only paid entry point), [`harness/arms.json`](harness/arms.json), [`harness/init_probe.py`](harness/init_probe.py), and offline tests ([`test_asg10.py`](harness/tests/test_asg10.py), [`test_campaign.py`](harness/tests/test_campaign.py); 38, all passing, no network or cost).
 
 | Defect (ASG-09) | Fix | Test |
 | --- | --- | --- |
@@ -61,8 +61,8 @@ New: [`harness/asg10.py`](harness/asg10.py), [`harness/arms.json`](harness/arms.
 | Unquoted, unvalidated `$S/$P/$T` in `rm -rf`/`cp` | ids must match `^[a-z0-9][a-z0-9-]{0,47}$`; absolute work root, never `/` or home; deletion only under `runs/`, only with sentinel, never through a symlink | traversal, symlink-escape, missing-sentinel cases refuse |
 | Skill copied without proving it is the pinned one | install from git objects; Inspect must equal blob `740b1013…`; plugins compared file-by-file to the pinned tree | dry run: Inspect 1 file, official 10 files, Setup Audit Lite 11 files, all identical |
 | Platform-synced skills visible; arms differed by more than the skill | init event per run | A/B/D register exactly one extra skill under the expected slash name; C none |
-| Evidence kept tool names and sizes only | `evidence.md` keeps inputs and the first 800 characters of every result | test |
-| No spend control | approval file with numeric cap; refuses to start a session that could pass it; `--max-budget-usd` per session; sequential | cap and no-approval tests |
+| Evidence kept tool names and sizes only | `evidence.md` keeps inputs and the first 800 characters of every result | test; the canary also fails if it holds no tool-result excerpt |
+| No spend control; independent review of PR #26 then found the first fix incomplete: spend reset per invocation and per runner, a missing cost counted as $0, calibration could pass on a subset, stop conditions were only reported, and the canary could be the no-skill arm | One append-only, file-locked ledger for all four stages, retries and resumed campaigns. A session is *reserved* at its cap before launch; an unsettled reservation keeps counting. **Missing, non-numeric, NaN, infinite, negative or boolean cost is charged in full, invalidates the session and halts.** Stop conditions halt automatically and persistently (workspace mutation, any permission denial, tool set differing from the tier, non-zero exit, session error, no result event, unverified skill activation on any skill arm, empty report). Calibration passes only if all 16 planned sessions are valid and gates G1–G3 hold. The canary is forced first and must be a skill-enabled arm; no other generation run starts until it is valid. Each stage requires the previous to have passed. | 24 regression tests in `test_campaign.py` |
 | Race: git auto-gc deleted objects while the snapshot was copied | `gc.auto=0` for the baseline commit | found by the real-source dry run, not by the stub tests |
 
 Not fixed, by design: stream-json does not show skill injection, so activation is checked in the session transcript (command event plus the skill's marker text). That check is implemented but **unvalidated against a real transcript** until the first paid run.
@@ -114,7 +114,7 @@ Two passes, kept apart as the benchmark requires: [pass F](reviewer/evaluator-fa
 Run from the repository root; none of it needs network except the fetch of pinned sources:
 
 ```bash
-python3 -I -m unittest discover -s docs/evaluations/asg-10/harness/tests -v     # 17 offline harness tests
+python3 -I -m unittest discover -s docs/evaluations/asg-10/harness/tests -v     # 38 offline harness tests
 python3 -I docs/evaluations/asg-10/calibration/calibrate.py selftest              # scorer discriminates bad evaluators
 python3 -I docs/evaluations/asg-10/reviewer/verify_public_facts.py \
   docs/evaluations/asg-10/reviewer/public_facts.json aisdk=<git dir> flask=<git dir> supabase=<git dir>

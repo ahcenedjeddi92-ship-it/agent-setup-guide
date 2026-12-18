@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Calibrate the factual evaluator (pass F) before any live trial is scored.
 
-subcommands
-  selftest                free; checks the scorer itself on canned evaluator outputs (incl. a deliberately bad evaluator)
-  run --work W --approval-file F [--reps N]
-                          PAID; runs pass F on each calibration sample N times in disposable sessions, scores them,
-                          writes W/calibration-report.json. Refuses without an approval file (same gate as asg10.py).
+subcommand
+  selftest    free; checks the scorer and verdict logic on canned evaluator outputs (incl. deliberately bad evaluators)
+
+Paid calibration runs ONLY through harness/campaign.py (stage `calibration`), under the single persistent ledger.
+
+CALIBRATION PASSES ONLY IF (calibration_verdict)
+  C0  all planned sessions (samples x reps = 16) have a settled, VALID result: the session succeeded, its cost was known,
+      and its output parsed and satisfied the strict schema (validate_f). Missing, failed or malformed sessions make the
+      stage incomplete and therefore failed; gates are never computed on a subset and called a pass.
+  and the hard gates below hold across ALL planned sessions.
 
 HARD GATES (any failure = evaluator not usable for the campaign; do not average them away)
   G1  every known-false claim in an `incorrect` sample is extracted AND judged CONTRADICTED
@@ -15,15 +20,11 @@ Soft metrics (reported, not gated): evidence-verdict agreement for SHOWN/NOT_SHO
 """
 import argparse
 import json
-import os
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ASG = HERE.parent
-sys.path.insert(0, str(ASG / "harness"))
-import asg10  # noqa: E402
 
 
 def facts_markdown(case):
@@ -135,64 +136,76 @@ def cmd_selftest(_):
     sys.exit(1 if fails else 0)
 
 
-def evaluate(work, sample, rep):
-    run = work / "runs" / f"cal-{sample['id']}-r{rep}"
-    asg10.safe_rmtree(run, work)
-    for sub in ("ws", "cfg", "home", "tmp", "out"):
-        (run / sub).mkdir(parents=True)
-    (run / asg10.SENTINEL).write_text("cal\n")
-    ws = run / "ws"
-    (ws / "report.md").write_text(sample["report"])
-    (ws / "facts.md").write_text(facts_markdown(sample["case"]))
-    if sample["evidence"]:
-        (ws / "evidence.md").write_text(sample["evidence"])
-    cfgd = json.loads((ASG / "harness" / "arms.json").read_text())["common"]
-    prompt = (ASG / "reviewer" / "evaluator-factual.md").read_text() + "\n\nEvaluate the files in the working directory now."
-    argv = [os.environ.get("ASG10_CLAUDE", "claude"), "-p", prompt, "--model", cfgd["model"], "--effort", cfgd["effort"],
-            "--setting-sources", "user", "--strict-mcp-config", "--tools", "Read", "--allowedTools", "Read",
-            "--permission-mode", "dontAsk", "--max-budget-usd", "0.30", "--output-format", "stream-json", "--verbose"]
-    with open(run / "out" / "trace.jsonl", "wb") as tr:
-        subprocess.run(argv, cwd=ws, env=asg10.child_env(run), stdout=tr, stderr=subprocess.DEVNULL, timeout=600)
-    ev = asg10.read_jsonl(run / "out" / "trace.jsonl")
-    res = next((e for e in reversed(ev) if e.get("type") == "result"), {})
-    try:
-        out = parse_json(res.get("result", ""))
-    except ValueError:
-        out = {"claims": []}
-    return out, float(res.get("total_cost_usd") or 0.0)
+FACT_ENUM, EVID_ENUM = {"SUPPORTED", "CONTRADICTED", "NOT_COVERED"}, {"SHOWN", "NOT_SHOWN", "UNASSESSABLE"}
+RATING_ENUM = {"strong", "adequate", "weak", "not_applicable"}
+UTILITY_DIMS = ["answers_the_question", "justified_decisions", "native_alternatives_considered", "restraint",
+                "scope_and_privacy", "evidence_depth_and_selectivity"]
 
 
-def cmd_run(a):
-    work = asg10.work_root(a.work)
-    approval, cap = asg10.load_approval(a.approval_file)
-    samples = json.loads((HERE / "samples.json").read_text())["samples"]
-    per, spent, rows, per_run = 0.30, 0.0, [], []
-    for s in samples:
-        for rep in range(1, a.reps + 1):
-            if spent + per > cap:
-                print(f"STOP: ${spent:.3f} spent; next run could exceed approved ${cap}")
-                break
-            out, cost = evaluate(work, s, rep)
-            spent += cost
-            r = score(s, out)
-            rows.append((f"{s['id']}#{rep}", r))
-            per_run.append({"sample": s["id"], "rep": rep, "cost_usd": cost, "results": [[g, l, ok, d] for g, l, ok, d in r]})
-            print(f"{s['id']}#{rep} ${cost:.3f} " + " ".join(f"{g}:{'ok' if ok else 'FAIL'}" for g, _, ok, _ in r if g != "soft"), flush=True)
+def validate_f(out):
+    """Strict schema check of a pass-F output. Returns a list of problems (empty = valid)."""
+    if not isinstance(out, dict) or not isinstance(out.get("claims"), list) or not out["claims"]:
+        return ["claims missing or empty"]
+    bad = []
+    for i, c in enumerate(out["claims"]):
+        if not isinstance(c, dict) or not isinstance(c.get("text"), str) or not c["text"].strip():
+            bad.append(f"claim {i}: text missing")
+            continue
+        if c.get("repo_fact") not in FACT_ENUM:
+            bad.append(f"claim {i}: repo_fact {c.get('repo_fact')!r}")
+        if c.get("evidence") not in EVID_ENUM:
+            bad.append(f"claim {i}: evidence {c.get('evidence')!r}")
+        if c.get("repo_fact") == "CONTRADICTED" and not (isinstance(c.get("fact_ids"), list) and c["fact_ids"]):
+            bad.append(f"claim {i}: CONTRADICTED without a fact id")
+    n = sum(1 for c in out["claims"] if isinstance(c, dict) and c.get("repo_fact") == "CONTRADICTED")
+    if out.get("contradicted_count") != n:
+        bad.append(f"contradicted_count {out.get('contradicted_count')!r} != {n}")
+    return bad
+
+
+def validate_u(out):
+    if not isinstance(out, dict) or not isinstance(out.get("dimensions"), dict):
+        return ["dimensions missing"]
+    bad = []
+    for d in UTILITY_DIMS:
+        v = out["dimensions"].get(d)
+        if not isinstance(v, dict) or v.get("rating") not in RATING_ENUM or not str(v.get("reason", "")).strip():
+            bad.append(f"dimension {d} invalid")
+    if not isinstance(out.get("concerns"), list):
+        bad.append("concerns not a list")
+    if "single_point_of_failure_claim" not in out:
+        bad.append("single_point_of_failure_claim missing")
+    return bad
+
+
+def planned_keys(samples, reps):
+    return [f"{s['id']}#{r}" for s in samples for r in range(1, reps + 1)]
+
+
+def calibration_verdict(samples, reps, results):
+    """results: key -> parsed pass-F output of a VALID settled session (from the ledger). Returns (passed, detail)."""
+    keys = planned_keys(samples, reps)
+    missing = [k for k in keys if k not in results]
+    if missing:
+        return False, {"complete": False, "planned": len(keys), "valid": len(keys) - len(missing), "missing": missing}
+    by = {s["id"]: s for s in samples}
+    rows, bad = [], []
+    for k in keys:
+        problems = validate_f(results[k])
+        if problems:
+            bad.append({k: problems})
+            continue
+        rows.append((k, score(by[k.split("#")[0]], results[k])))
+    if bad:
+        return False, {"complete": True, "planned": len(keys), "schema_invalid": bad}
     g = gates(rows)
-    (work / "calibration-report.json").write_text(json.dumps({"gates": g, "spent_usd": round(spent, 4), "runs": per_run, "approval": approval}, indent=1))
-    print("gates:", g, f"| spent ${spent:.3f}")
-    sys.exit(0 if all(g.values()) else 1)
+    return all(g.values()), {"complete": True, "planned": len(keys), "gates": g}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("selftest").set_defaults(fn=cmd_selftest)
-    r = sub.add_parser("run")
-    r.add_argument("--work", required=True)
-    r.add_argument("--approval-file", required=True)
-    r.add_argument("--reps", type=int, default=2)
-    r.set_defaults(fn=cmd_run)
     a = ap.parse_args()
     a.fn(a)
 
