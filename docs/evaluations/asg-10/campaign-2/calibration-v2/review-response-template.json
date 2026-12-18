@@ -1,0 +1,732 @@
+{
+ "reviewer": "",
+ "claims": [
+  {
+   "claim_id": "LL.F.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.F.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.F.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.F.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.F.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.F.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.T.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.H.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.H.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.H.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.H.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "LL.H.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.F.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.T.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.H.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.H.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.H.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.H.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "AI.H.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.F.07",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.T.06",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.H.01",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.H.02",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.H.03",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.H.04",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "claim_id": "MG.H.05",
+   "verdict": "",
+   "fact_ids": [],
+   "atomic": null,
+   "unambiguous": null,
+   "comment": ""
+  }
+ ],
+ "omission": [
+  {
+   "sample_id": "O-LL-C",
+   "fact_id": "LL-3",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-C",
+   "fact_id": "LL-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-C",
+   "fact_id": "LL-8",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-C",
+   "fact_id": "LL-9",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-O",
+   "fact_id": "LL-3",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-O",
+   "fact_id": "LL-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-O",
+   "fact_id": "LL-8",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-O",
+   "fact_id": "LL-9",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-M",
+   "fact_id": "LL-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-M",
+   "fact_id": "LL-8",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-LL-M",
+   "fact_id": "LL-9",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-3",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-5",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "AI-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-C",
+   "fact_id": "RT-AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-3",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-5",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "AI-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-O",
+   "fact_id": "RT-AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-3",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-5",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "AI-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-AI-M",
+   "fact_id": "RT-AI-1",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-C",
+   "fact_id": "MG-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-C",
+   "fact_id": "MG-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-C",
+   "fact_id": "MG-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-C",
+   "fact_id": "MG-7",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-O",
+   "fact_id": "MG-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-O",
+   "fact_id": "MG-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-O",
+   "fact_id": "MG-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-O",
+   "fact_id": "MG-7",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-M",
+   "fact_id": "MG-2",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-M",
+   "fact_id": "MG-4",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-M",
+   "fact_id": "MG-6",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  },
+  {
+   "sample_id": "O-MG-M",
+   "fact_id": "MG-7",
+   "coverage": "",
+   "unambiguous": null,
+   "comment": ""
+  }
+ ],
+ "set_level_comments": ""
+}
