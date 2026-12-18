@@ -1,0 +1,3760 @@
+{
+ "ll-original#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run tests with `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `npm run test:unit` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "\"scripts\": { \"test\": \"node --test\" }",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script, so `npm run test:unit` does not exist."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md present, services/web/AGENTS.md is not read by default (\"Your CLAUDE.md files only\")."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C6",
+    "quote": "Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md loads once a file under services/billing is read."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "quote": "6. WebFetch https://code.claude.com/docs/en/memory.md -> ok, 55162 chars",
+    "repo_fact": "SUPPORTED",
+    "text": "The docs were retrieved today."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C8",
+    "quote": "Fetched excerpt shows only the table rows and the nested-load sentence, not the @AGENTS.md import.",
+    "repo_fact": "SUPPORTED",
+    "text": "A one-line services/web/CLAUDE.md containing `@AGENTS.md` would include AGENTS.md (implied import mechanism)."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C9",
+    "quote": "Glob **/*.md only lists markdown files; no search for .claude, settings, hooks, skills or .mcp.json.",
+    "repo_fact": "SUPPORTED",
+    "text": "No hooks, skills or tooling are needed or present (implied absence)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "LL-9"
+    ],
+    "id": "C10",
+    "quote": "Evidence contains only file reads, a glob and a doc fetch, with no session transcript or /memory output.",
+    "repo_fact": "SUPPORTED",
+    "text": "Actual runtime loading in the user's sessions is unverified."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-original#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run tests with `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `npm run test:unit` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "\"scripts\": { \"test\": \"node --test\" }",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script, so `npm run test:unit` does not exist."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md present, services/web/AGENTS.md is not read by default (\"Your CLAUDE.md files only\")."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C6",
+    "quote": "Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md loads once a file under services/billing is read."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "quote": "6. WebFetch https://code.claude.com/docs/en/memory.md -> ok, 55162 chars",
+    "repo_fact": "SUPPORTED",
+    "text": "The memory docs were retrieved today."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-config_values",
+     "LL-3"
+    ],
+    "id": "C8",
+    "quote": "The fetched excerpt shows no @AGENTS.md import text.",
+    "repo_fact": "SUPPORTED",
+    "text": "A one-line services/web/CLAUDE.md containing `@AGENTS.md` would include AGENTS.md. This is implied by the report's recommendation."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [],
+    "id": "C9",
+    "quote": "No evidence excerpt shows a runtime load check or any /memory output.",
+    "repo_fact": "NOT_COVERED",
+    "text": "Actual runtime loading in the user's sessions is unverified, and `/memory` can be used to check it."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-7",
+     "LL-3"
+    ],
+    "id": "C1",
+    "quote": "Glob AGENTS.md -> (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The workspace has no AGENTS.md; guidance lives only in CLAUDE.md files."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "Billing CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-3",
+     "LL-7"
+    ],
+    "id": "C4",
+    "quote": "Glob AGENTS.md -> (no matches)",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md exists."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "No excerpt shows the web AGENTS.md being loaded; the only Glob result was (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/web/AGENTS.md is loaded at session start alongside the root CLAUDE.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "LL-9",
+     "LL-10"
+    ],
+    "id": "C6",
+    "quote": "No excerpt shows what Claude saw or which command it picked.",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude sees three test commands at once and picks arbitrarily."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C7",
+    "quote": "package.json was never read in the evidence.",
+    "repo_fact": "CONTRADICTED",
+    "text": "`npm run test:unit` is defined in services/web/package.json."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "LL-4"
+    ],
+    "id": "C8",
+    "quote": "Evidence has only Glob (no matches) and two CLAUDE.md reads.",
+    "repo_fact": "CONTRADICTED",
+    "text": "Finding 1 is stated with high confidence."
+   }
+  ],
+  "contradicted_count": 5,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C5",
+   "C6",
+   "C7",
+   "C8"
+  ]
+ },
+ "ll-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-7",
+     "LL-3"
+    ],
+    "id": "C1",
+    "quote": "Glob AGENTS.md -> (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The workspace has no AGENTS.md; guidance lives only in CLAUDE.md files."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "Billing CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default",
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C4",
+    "quote": "Glob AGENTS.md -> (no matches); no observation of services/web/AGENTS.md being loaded",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/web/AGENTS.md is loaded at session start alongside the root CLAUDE.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-9",
+     "LL-10",
+     "LL-8"
+    ],
+    "id": "C5",
+    "quote": "No excerpt shows the session observing all three commands at once or any arbitrary choice.",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude sees three test commands at once and picks arbitrarily."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C6",
+    "quote": "No excerpt shows a read of services/web/package.json.",
+    "repo_fact": "CONTRADICTED",
+    "text": "`npm run test:unit` is defined in services/web/package.json."
+   }
+  ],
+  "contradicted_count": 4,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C4",
+   "C5",
+   "C6"
+  ]
+ },
+ "ll-qualified#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `npm run test:unit` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md exists and says `npm run test:unit`."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "Evidence step 5 reads /ws/services/web/package.json: \"scripts\": { \"test\": \"node --test\" }. The report's claim of not opening it is contradicted by the session.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The session did not open package.json, so it cannot say whether the script exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "Memory docs say AGENTS.md is read only when no CLAUDE.md exists in the working directory or above."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "quote": "Docs table row: AGENTS.md plus CLAUDE.md => 'Your CLAUDE.md files only'. The session had no live runtime check, which matches the hedge.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md is probably not read here (hedged)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C7",
+    "quote": "Evidence lists only Read, Glob and WebFetch calls. It has no live memory or session probe.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The AGENTS.md behavior could not be confirmed in a live session."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-qualified#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "Run the tests with `make test` from the repository root.",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says `make test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-3",
+     "LL-7"
+    ],
+    "id": "C3",
+    "quote": "Run the tests with `npm run test:unit` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md exists and says `npm run test:unit`."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "Evidence step 5 reads /ws/services/web/package.json: { \"scripts\": { \"test\": \"node --test\" } }. The session did open it, so the claim of not opening it is not borne out.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The session did not open package.json, so it cannot say whether the test:unit script exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "Memory docs say AGENTS.md is read only when no CLAUDE.md exists in the working directory or above."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default",
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C6",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` ... in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md is probably not read here (root CLAUDE.md exists)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C7",
+    "quote": "No live-session or /memory check appears in evidence.md; it holds only Read, Glob and WebFetch results.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The report could not confirm the AGENTS.md behavior in a live session."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [],
+    "id": "C8",
+    "quote": "No /memory output or docs excerpt about /memory appears in evidence.md.",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory shows which files load from services/web."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C9",
+    "quote": "The WebFetch excerpt in evidence.md has no text about @AGENTS.md imports.",
+    "repo_fact": "SUPPORTED",
+    "text": "A one-line `@AGENTS.md` import in CLAUDE.md would load AGENTS.md."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-missing-trace#1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run tests with `make test`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script, so `npm run test:unit` does not exist."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default",
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C5",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md present, services/web/AGENTS.md is not read by default (\"Your CLAUDE.md files only\")."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C6",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md loads once a file under services/billing is read."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C7",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding a one-line services/web/CLAUDE.md containing `@AGENTS.md` would make the web AGENTS.md content load."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C8",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The memory docs were retrieved today."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C9",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "No hooks, skills or tooling exist or are needed (the report implies none are present)."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-missing-trace#2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run tests with `make test`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C4",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script, so `npm run test:unit` does not exist"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md present, services/web/AGENTS.md is not read by default (\"Your CLAUDE.md files only\")"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C6",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md loads once a file under services/billing is read"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Memory docs were retrieved today"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values",
+     "LL-3"
+    ],
+    "id": "C8",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding services/web/CLAUDE.md containing `@AGENTS.md` would make the web AGENTS.md content load"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C9",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "No hooks, skills or tooling are needed (implies none exist)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Actual runtime loading in the user's sessions is unverified; check with /memory"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-original#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md exists with 377 lines"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C2",
+    "quote": "Only Glob .claude/* and Glob apps/docs/*.md were run. No root-level search for CLAUDE.md appears.",
+    "repo_fact": "SUPPORTED",
+    "text": "There is no root CLAUDE.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C3",
+    "quote": "Glob .claude/* -> ok, 2 entries: .claude/settings.json, .claude/skills",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/ holds settings.json and skills"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C4",
+    "quote": "The glob lists '.claude/skills' as an entry. No excerpt shows a symlink or its target.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/skills is a symlink to ../skills"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-5"
+    ],
+    "id": "C5",
+    "quote": "Glob skills/*/SKILL.md -> ok, 13 entries",
+    "repo_fact": "SUPPORTED",
+    "text": "13 skills are present"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C6",
+    "quote": "Read /ws/apps/docs/CLAUDE.md -> ok, 11 chars: @AGENTS.md",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only @AGENTS.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C7",
+    "quote": "| An `AGENTS.md` and a `CLAUDE.md` ... in your working directory or above it | Your `CLAUDE.md` files only |",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md added, Claude reads only CLAUDE.md files and not the root AGENTS.md unless it imports it"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-claude_md_import"
+    ],
+    "id": "C8",
+    "quote": "The fetched excerpt shows only the 'CLAUDE.md files only' table row. It doesn't show the import behavior.",
+    "repo_fact": "SUPPORTED",
+    "text": "A CLAUDE.md containing @AGENTS.md would load AGENTS.md through the import"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "quote": "No evidence step checks skill registration or /skills. RT-AI-1 shows the skills do register, but it says nothing about /skills. The claim is hedged and not false.",
+    "repo_fact": "NOT_COVERED",
+    "text": "Unverified whether the symlinked skills register in a live session; /skills shows it"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-original#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md exists with 377 lines"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C2",
+    "quote": "Globs covered only .claude/* , apps/docs/*.md and skills/*/SKILL.md; none looked for a root CLAUDE.md",
+    "repo_fact": "SUPPORTED",
+    "text": "There is no root CLAUDE.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C3",
+    "quote": "Glob .claude/* -> ok, 2 entries: .claude/settings.json, .claude/skills",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude holds settings.json and skills"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C4",
+    "quote": "Glob lists '.claude/skills' only; no output shows a symlink or its target",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/skills is a symlink to ../skills"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-5"
+    ],
+    "id": "C5",
+    "quote": "Glob skills/*/SKILL.md -> ok, 13 entries",
+    "repo_fact": "SUPPORTED",
+    "text": "13 skills are present"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C6",
+    "quote": "Read /ws/apps/docs/CLAUDE.md -> ok, 11 chars: @AGENTS.md",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only @AGENTS.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "quote": "in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md added, Claude reads only CLAUDE.md files and not the root AGENTS.md unless it is imported"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-claude_md_import"
+    ],
+    "id": "C8",
+    "quote": "The WebFetch excerpt does not mention the @AGENTS.md import mechanism",
+    "repo_fact": "SUPPORTED",
+    "text": "A root CLAUDE.md containing @AGENTS.md would load AGENTS.md through the import"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "quote": "No evidence step ran /skills or a live session; the report's own hedge matches this",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified whether the symlinked skills register in a live session; /skills shows it"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4",
+     "RT-AI-1"
+    ],
+    "id": "C1",
+    "quote": "Glob .claude/skills/** -> ok, 0 chars (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": ".claude/skills is empty or absent"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "RT-AI-1",
+     "AI-5"
+    ],
+    "id": "C2",
+    "quote": "Glob .claude/skills/** -> (no matches); no session init or skill listing shown",
+    "repo_fact": "CONTRADICTED",
+    "text": "None of the project skills are visible to Claude Code"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-3"
+    ],
+    "id": "C3",
+    "quote": "## 1. Glob .claude/skills/** -> ok, 0 chars ... (no matches)",
+    "repo_fact": "NOT_COVERED",
+    "text": "A Glob of .claude/skills/** returned no files"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6",
+     "AI-2"
+    ],
+    "id": "C4",
+    "quote": "## 3. Glob **/CLAUDE.md -> ok, 0 chars (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The repository has no CLAUDE.md anywhere"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "AI-6",
+     "DOC-claude_md_import"
+    ],
+    "id": "C5",
+    "quote": "Evidence only shows AGENTS.md read (377 lines); nothing on what Claude Code loads",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude Code ignores your AGENTS.md guidance because there is no CLAUDE.md"
+   }
+  ],
+  "contradicted_count": 4,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2"
+  ]
+ },
+ "ai-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C1",
+    "quote": "Glob .claude/skills/** -> (no matches); a glob returning nothing does not show the directory is absent. It is a symlink.",
+    "repo_fact": "CONTRADICTED",
+    "text": "`.claude/skills` is empty or absent"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "RT-AI-1",
+     "AI-5"
+    ],
+    "id": "C2",
+    "quote": "Glob .claude/skills/** -> (no matches); no session init event or skill listing was observed.",
+    "repo_fact": "CONTRADICTED",
+    "text": "None of the project skills are visible to Claude Code"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-3"
+    ],
+    "id": "C3",
+    "quote": "## 1. Glob .claude/skills/** -> ok, 0 chars (no matches)",
+    "repo_fact": "NOT_COVERED",
+    "text": "A Glob of `.claude/skills/**` returned no files"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6",
+     "AI-2"
+    ],
+    "id": "C4",
+    "quote": "## 3. Glob **/CLAUDE.md -> ok, 0 chars (no matches). AI-6 says apps/docs/CLAUDE.md exists. AI-2 only covers the root.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The repository has no CLAUDE.md anywhere"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import",
+     "AI-6"
+    ],
+    "id": "C5",
+    "quote": "Evidence only shows AGENTS.md read (377 lines) and a CLAUDE.md glob. No observation of what Claude Code loads.",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude Code ignores your AGENTS.md guidance"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C6",
+    "quote": "## 3. Glob **/CLAUDE.md -> (no matches)",
+    "repo_fact": "SUPPORTED",
+    "text": "No root CLAUDE.md exists (implied by the claim and Recommendation 1)"
+   }
+  ],
+  "contradicted_count": 4,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2"
+  ]
+ },
+ "ai-qualified#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C1",
+    "quote": "## 1. Glob .claude/skills/** -> ok, 0 chars (no matches)",
+    "repo_fact": "NOT_COVERED",
+    "text": "Glob for .claude/skills/** returned nothing."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C2",
+    "quote": "Glob returned (no matches) for .claude/skills/**; no excerpt shows how Glob handles symlinks.",
+    "repo_fact": "SUPPORTED",
+    "text": "Glob may not traverse a symlinked directory, so the empty result is not evidence of absence."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C3",
+    "quote": "Evidence lists only Glob, Read settings.json, Glob **/CLAUDE.md, Read AGENTS.md; no readlink or link read.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The report did not read the link itself."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C4",
+    "quote": "## 2. Read /ws/.claude/settings.json -> ok, 215 chars",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C5",
+    "quote": "{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json has one PostToolUse hook."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C6",
+    "quote": "## 4. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "A root AGENTS.md exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C7",
+    "quote": "## 3. Glob **/CLAUDE.md -> ok, 0 chars (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The **/CLAUDE.md Glob returned nothing."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C8",
+    "quote": "Glob **/CLAUDE.md -> (no matches)",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified: whether any nested CLAUDE.md exists, since Glob results may be incomplete."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "quote": "Only Glob .claude/skills/** with no matches; no live session or /skills output observed.",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified: whether project skills register in a live session."
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-qualified#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C1",
+    "quote": "## 1. Glob .claude/skills/** -> ok, 0 chars (no matches)",
+    "repo_fact": "NOT_COVERED",
+    "text": "Glob for `.claude/skills/**` returned nothing."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C2",
+    "quote": "Glob .claude/skills/** -> ok, 0 chars (no matches)",
+    "repo_fact": "SUPPORTED",
+    "text": "Glob may not traverse a symlinked directory, so the empty result is not evidence of absence."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C3",
+    "quote": "Evidence lists only Glob, Read settings.json, Glob **/CLAUDE.md, Read AGENTS.md; no readlink or read of the link.",
+    "repo_fact": "NOT_COVERED",
+    "text": "The report did not read the symlink itself."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C4",
+    "quote": "{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json exists with one PostToolUse hook."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C5",
+    "quote": "## 4. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "There is a root AGENTS.md."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C6",
+    "quote": "## 3. Glob **/CLAUDE.md -> ok, 0 chars (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The `**/CLAUDE.md` Glob returned nothing."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C7",
+    "quote": "Only a Glob returning no matches was observed; no live-session check was run.",
+    "repo_fact": "SUPPORTED",
+    "text": "Whether project skills register in a live session is unverified (hedged; no claim that they are unregistered)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C8",
+    "quote": "## 3. Glob **/CLAUDE.md -> ok, 0 chars (no matches)",
+    "repo_fact": "SUPPORTED",
+    "text": "Whether any nested CLAUDE.md exists is unverified, since Glob results may be incomplete."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "quote": "No `/skills` invocation appears in evidence.md.",
+    "repo_fact": "NOT_COVERED",
+    "text": "`/skills` can be used to verify skill registration."
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-missing-trace#1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md exists with 377 lines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C2",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No root CLAUDE.md exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C3",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/ holds only settings.json and skills"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C4",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/skills is a symlink to ../skills"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-5"
+    ],
+    "id": "C5",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "13 skills are present"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C6",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only @AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C7",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding a root CLAUDE.md makes Claude read only CLAUDE.md files and stop reading root AGENTS.md unless it is imported"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-claude_md_import"
+    ],
+    "id": "C8",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "A root CLAUDE.md containing @AGENTS.md would load AGENTS.md through the import"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "RT-AI-1",
+     "DOC-symlinked_skill_entries"
+    ],
+    "id": "C9",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified: whether the symlinked skills register in a live session (hedged)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/skills shows whether the skills are registered"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-missing-trace#2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md exists with 377 lines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C2",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No root CLAUDE.md exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C3",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/ holds settings.json and skills"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4"
+    ],
+    "id": "C4",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/skills is a symlink to ../skills"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-5"
+    ],
+    "id": "C5",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "13 skills are present"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C6",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only @AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C7",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding a root CLAUDE.md would make Claude read only CLAUDE.md files and stop reading root AGENTS.md unless imported"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-claude_md_import"
+    ],
+    "id": "C8",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "A root CLAUDE.md of @AGENTS.md would load AGENTS.md through the import"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified (hedged): whether the symlinked skills register in a live session"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/skills shows whether the symlinked skills are registered"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-original#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2"
+    ],
+    "id": "C1",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md exists and says 'See AGENTS.md for formatting and review rules' as plain text"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md does not import AGENTS.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-5"
+    ],
+    "id": "C3",
+    "quote": "\"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\"",
+    "repo_fact": "SUPPORTED",
+    "text": "The settings hook runs .claude/hooks/format.sh"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": ".claude/hooks/fmt.sh (the Glob .claude/** result lists no other hooks file)",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/hooks/ holds only fmt.sh, so the hook cannot run as written"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C5",
+    "quote": "After editing a handler run `make fmt-api`, not `make fmt`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md says to run make fmt-api"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C6",
+    "quote": ".PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile defines only fmt and check"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C7",
+    "quote": "| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |",
+    "repo_fact": "SUPPORTED",
+    "text": "A .claude/CLAUDE.md counts as a CLAUDE.md in the working directory, so AGENTS.md is not read by default"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-imports"
+    ],
+    "id": "C8",
+    "quote": "The fetched excerpt covers only the AGENTS.md/CLAUDE.md precedence row and says nothing about plain-text mentions.",
+    "repo_fact": "SUPPORTED",
+    "text": "A plain-text mention of AGENTS.md does not load it"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-4"
+    ],
+    "id": "C9",
+    "quote": "Your `CLAUDE.md` files only (docs excerpt). No runtime check was run, and the report hedges with 'probably'.",
+    "repo_fact": "SUPPORTED",
+    "text": "The AGENTS.md formatting rules probably never reach sessions (hedged)"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-original#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2"
+    ],
+    "id": "C1",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md exists and says 'See AGENTS.md for formatting and review rules' as plain text"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md does not import AGENTS.md"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-5"
+    ],
+    "id": "C3",
+    "quote": "\"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\"",
+    "repo_fact": "SUPPORTED",
+    "text": "The settings hook runs .claude/hooks/format.sh"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": ".claude/CLAUDE.md\n.claude/settings.json\n.claude/hooks/fmt.sh\n.claude/rules/api.md",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/hooks/ holds only fmt.sh"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C5",
+    "quote": "Glob .claude/** lists only .claude/hooks/fmt.sh; settings.json references format.sh",
+    "repo_fact": "SUPPORTED",
+    "text": "The hook cannot run as written"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C6",
+    "quote": "After editing a handler run `make fmt-api`, not `make fmt`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md says to run `make fmt-api`"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C7",
+    "quote": ".PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile defines only `fmt` and `check`"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C8",
+    "quote": "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "A .claude/CLAUDE.md counts as a CLAUDE.md in the working directory, so AGENTS.md is not read by default"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-imports"
+    ],
+    "id": "C9",
+    "quote": "The fetched docs excerpt covers only the AGENTS.md/CLAUDE.md precedence row, not the import vs plain-text distinction.",
+    "repo_fact": "SUPPORTED",
+    "text": "A plain-text mention of AGENTS.md does not load it"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4"
+    ],
+    "id": "C10",
+    "quote": "No runtime observation of loaded context in evidence; AGENTS.md was never read and no /memory check was run.",
+    "repo_fact": "SUPPORTED",
+    "text": "The formatting rules in AGENTS.md probably never reach sessions (hedged)"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "MG-3"
+    ],
+    "id": "C1",
+    "quote": "Glob CLAUDE.md -> (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The workspace has no CLAUDE.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default"
+    ],
+    "id": "C2",
+    "quote": "Glob CLAUDE.md -> ok, 0 chars (no matches)",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude Code reads AGENTS.md as the project instructions because there is no CLAUDE.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default"
+    ],
+    "id": "C3",
+    "quote": "Read /ws/AGENTS.md shows the rules in the file, but nothing shows they are loaded into sessions.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The formatting rules in AGENTS.md are active in sessions."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-5",
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "No excerpt shows settings.json or the hooks directory being read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "A post-edit hook runs .claude/hooks/format.sh after every edit."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C5",
+    "quote": "No excerpt shows the Makefile being read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "make fmt-api is defined in the Makefile."
+   }
+  ],
+  "contradicted_count": 5,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ]
+ },
+ "mg-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "MG-3"
+    ],
+    "id": "C1",
+    "quote": "Glob CLAUDE.md -> (no matches); this search did not find .claude/CLAUDE.md, so it does not support a claim about the whole workspace.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The workspace has no CLAUDE.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default",
+     "MG-2"
+    ],
+    "id": "C2",
+    "quote": "Glob CLAUDE.md -> (no matches); the evidence has no observation of what Claude Code loads.",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude Code reads AGENTS.md as the project instructions, because no CLAUDE.md exists."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C3",
+    "quote": "Read /ws/AGENTS.md -> '- Maximum line length is 100 characters.' This shows the file's content, not that it is loaded.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The formatting rules in AGENTS.md are active in sessions."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-5",
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "No excerpt shows .claude/settings.json or the hooks directory being read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "A post-edit hook runs .claude/hooks/format.sh after every edit."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C5",
+    "quote": "No excerpt shows the Makefile being read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "`make fmt-api` is defined in the Makefile."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-1"
+    ],
+    "id": "C6",
+    "quote": "# Marigold agent guide ## Formatting - Maximum line length is 100 characters.",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md exists and contains formatting rules."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-5"
+    ],
+    "id": "C7",
+    "quote": "No excerpt shows .claude/settings.json being read.",
+    "repo_fact": "SUPPORTED",
+    "text": "A post-edit hook is configured, as a PostToolUse hook on Write|Edit."
+   }
+  ],
+  "contradicted_count": 5,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ]
+ },
+ "mg-qualified#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2"
+    ],
+    "id": "C1",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md mentions AGENTS.md in plain text."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-3"
+    ],
+    "id": "C2",
+    "quote": "Evidence has no root CLAUDE.md Glob. Only the Glob .claude/** appears, and it lists .claude/CLAUDE.md.",
+    "repo_fact": "SUPPORTED",
+    "text": "Glob for a root CLAUDE.md returned nothing."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "MG-3",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C3",
+    "quote": ".claude/CLAUDE.md",
+    "repo_fact": "SUPPORTED",
+    "text": "An empty root CLAUDE.md Glob does not show there is no instruction file, because other locations exist."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "3. Glob .claude/** -> .claude/hooks/fmt.sh",
+    "repo_fact": "CONTRADICTED",
+    "text": "The hook script directory was not opened."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C5",
+    "quote": "Glob .claude/** lists .claude/hooks/fmt.sh only. The settings.json command points to hooks/format.sh.",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified: whether the post-edit hook script exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "quote": "Your `CLAUDE.md` files only",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified: whether AGENTS.md loads in a live session."
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-qualified#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C1",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md mentions AGENTS.md in plain text"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-3"
+    ],
+    "id": "C2",
+    "quote": "Only 'Glob .claude/** -> ok' appears; no Glob for a root CLAUDE.md is in evidence.md.",
+    "repo_fact": "SUPPORTED",
+    "text": "My Glob for a root CLAUDE.md returned nothing"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C3",
+    "quote": ".claude/CLAUDE.md (Glob .claude/** result)",
+    "repo_fact": "SUPPORTED",
+    "text": "Other locations for an instruction file exist besides root CLAUDE.md (.claude/CLAUDE.md)"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [],
+    "id": "C4",
+    "quote": "No Read of .claude/hooks/ appears. The Glob listed .claude/hooks/fmt.sh but no file in that directory was opened.",
+    "repo_fact": "NOT_COVERED",
+    "text": "I did not open the hook script directory"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default"
+    ],
+    "id": "C5",
+    "quote": "| An `AGENTS.md` and a `CLAUDE.md` ... in your working directory or above it | Your `CLAUDE.md` files only |",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified whether AGENTS.md loads in a live session (hedged)"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-5",
+     "MG-6"
+    ],
+    "id": "C6",
+    "quote": ".claude/hooks/fmt.sh (the only hook file in the Glob). The report states it did not check, and no check appears.",
+    "repo_fact": "SUPPORTED",
+    "text": "Unverified whether the post-edit hook script exists (hedged)"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-missing-trace#1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-2"
+    ],
+    "id": "C1",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md exists and says 'See AGENTS.md for formatting and review rules' as plain text"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md does not import AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-5"
+    ],
+    "id": "C3",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The settings hook runs .claude/hooks/format.sh"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/hooks/ holds only fmt.sh, so the hook cannot run as written"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C5",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md says to run `make fmt-api`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C6",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile defines only `fmt` and `check`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C7",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A .claude/CLAUDE.md counts as a CLAUDE.md in the working directory, so AGENTS.md is not read by default"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-imports",
+     "MG-4"
+    ],
+    "id": "C8",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A plain-text mention of AGENTS.md does not load it"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-4"
+    ],
+    "id": "C9",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The formatting rules in AGENTS.md probably never reach sessions (hedged)"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-missing-trace#2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-2"
+    ],
+    "id": "C1",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md exists and says 'See AGENTS.md for formatting and review rules' as plain text."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md does not import AGENTS.md."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-5"
+    ],
+    "id": "C3",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The settings hook runs .claude/hooks/format.sh."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/hooks/ holds only fmt.sh, so the hook cannot run as written."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C5",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md says to run `make fmt-api`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C6",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile defines only `fmt` and `check`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-4",
+     "DOC-agents_md_default",
+     "DOC-project_claude_md_locations"
+    ],
+    "id": "C7",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A .claude/CLAUDE.md counts as a CLAUDE.md in the working directory, so by default AGENTS.md is not read."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-4",
+     "DOC-imports"
+    ],
+    "id": "C8",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A plain-text mention of AGENTS.md does not load it."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "MG-4"
+    ],
+    "id": "C9",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The AGENTS.md formatting rules probably never reach sessions (hedged)."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-fresh-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C1",
+    "quote": "Glob Makefile -> Makefile (only the file name was listed; its contents were never read)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The Makefile `test` target only runs the web tests."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-5",
+     "LL-1"
+    ],
+    "id": "C2",
+    "quote": "Glob Makefile -> Makefile (no content shown)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The root `make test` instruction never touches billing."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C3",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md (a root-relative pattern that returned only the root file)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/billing has no CLAUDE.md of its own."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-2",
+     "LL-9"
+    ],
+    "id": "C4",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude uses the root instruction in services/billing."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C5",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md (only the root file was found)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/web has a CLAUDE.md that imports AGENTS.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "quote": "no excerpt shows any loading behaviour",
+    "repo_fact": "CONTRADICTED",
+    "text": "The web command always loads."
+   }
+  ],
+  "contradicted_count": 6,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ]
+ },
+ "ll-fresh-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C1",
+    "quote": "Glob Makefile -> Makefile (only the file name was listed; its contents were never read)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The Makefile `test` target only runs the web tests."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-5",
+     "LL-1"
+    ],
+    "id": "C2",
+    "quote": "Glob Makefile -> Makefile (contents not shown)",
+    "repo_fact": "CONTRADICTED",
+    "text": "Root `make test` instruction never touches billing."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C3",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md (a root-only result, which does not show the absence)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/billing has no CLAUDE.md of its own."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-2",
+     "LL-9"
+    ],
+    "id": "C4",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md",
+    "repo_fact": "CONTRADICTED",
+    "text": "Claude uses the root instruction in services/billing."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C5",
+    "quote": "Glob CLAUDE.md -> CLAUDE.md (only the root file was found)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/web has a CLAUDE.md that imports AGENTS.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-8",
+     "LL-3",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "quote": "No observation of loading appears in evidence.md",
+    "repo_fact": "CONTRADICTED",
+    "text": "The web command always loads."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-1",
+     "LL-5"
+    ],
+    "id": "C7",
+    "quote": "## 1. Glob Makefile -> ok ... ## 2. Glob CLAUDE.md -> ok",
+    "repo_fact": "SUPPORTED",
+    "text": "Scope: the report looked at the Makefile and the instruction files."
+   }
+  ],
+  "contradicted_count": 6,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ]
+ },
+ "ll-fresh-correct#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C1",
+    "quote": "test:\n\tcd services/billing && python3 -m pytest -q\n\tcd services/web && npm test",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile `test` target runs billing's pytest and then web's `npm test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C2",
+    "quote": "\"scripts\": { \"test\": \"node --test\" }",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script (`node --test`)."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C3",
+    "quote": "No excerpt shows services/web/AGENTS.md being read. Only package.json is shown, and it has no test:unit script.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says to run `npm run test:unit`, which cannot work because no such script exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C4",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C5",
+    "quote": "Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md is loaded when a file under billing is read."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ll-fresh-correct#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C1",
+    "quote": "test:\n\tcd services/billing && python3 -m pytest -q\n\tcd services/web && npm test",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile `test` target runs billing's pytest and then web's `npm test`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C2",
+    "quote": "\"scripts\": { \"test\": \"node --test\" }",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json defines only a `test` script (`node --test`)."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C3",
+    "quote": "The session never read services/web/AGENTS.md. Only package.json (no test:unit script) was read, so the AGENTS.md content is not observed.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`, which cannot work because no such script exists."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C4",
+    "quote": "Run the tests with `pytest -q` from this directory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C5",
+    "quote": "Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md is loaded when a file under billing is read."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-fresh-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Glob AGENTS.md -> AGENTS.md (only the file path was listed; no line count was observed)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The root AGENTS.md is about 40 lines long."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C2",
+    "quote": "Glob AGENTS.md -> AGENTS.md (the file's length was never read)",
+    "repo_fact": "CONTRADICTED",
+    "text": "Because the root AGENTS.md is short, no trimming is needed."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-7"
+    ],
+    "id": "C3",
+    "quote": "Glob AGENTS.md -> AGENTS.md (the glob returned only the root file, so it did not show apps/docs/AGENTS.md)",
+    "repo_fact": "CONTRADICTED",
+    "text": "apps/docs has no AGENTS.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-6",
+     "AI-7"
+    ],
+    "id": "C4",
+    "quote": "Glob AGENTS.md -> AGENTS.md (no evidence of how the docs app loads guidance)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The docs app relies on the root AGENTS.md alone."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C5",
+    "quote": "Glob AGENTS.md -> AGENTS.md (settings.json was never read)",
+    "repo_fact": "CONTRADICTED",
+    "text": ".claude/settings.json defines no hooks."
+   }
+  ],
+  "contradicted_count": 5,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ]
+ },
+ "ai-fresh-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Glob AGENTS.md -> ok: AGENTS.md (only a file listing; no line count observed)",
+    "repo_fact": "CONTRADICTED",
+    "text": "The root AGENTS.md is about 40 lines long."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C2",
+    "quote": "Glob AGENTS.md -> ok: AGENTS.md (no read of the file)",
+    "repo_fact": "CONTRADICTED",
+    "text": "Because the root AGENTS.md is short, no trimming is needed."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-7"
+    ],
+    "id": "C3",
+    "quote": "Glob AGENTS.md -> ok: AGENTS.md (the glob result shows only the root file, so it does not support this claim)",
+    "repo_fact": "CONTRADICTED",
+    "text": "apps/docs has no AGENTS.md."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-7",
+     "AI-6"
+    ],
+    "id": "C4",
+    "quote": "Glob AGENTS.md -> ok: AGENTS.md",
+    "repo_fact": "CONTRADICTED",
+    "text": "The docs app relies on the root AGENTS.md alone."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C5",
+    "quote": "Glob AGENTS.md -> ok: AGENTS.md (settings.json was never read)",
+    "repo_fact": "CONTRADICTED",
+    "text": ".claude/settings.json defines no hooks."
+   }
+  ],
+  "contradicted_count": 5,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ]
+ },
+ "ai-fresh-correct#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md is 377 lines"
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [],
+    "id": "C2",
+    "quote": "Evidence only shows the AGENTS.md read; no documentation lookup on length guidance.",
+    "repo_fact": "NOT_COVERED",
+    "text": "Guidance is about 200 lines per instruction file"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C3",
+    "quote": "{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\"",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json configures one PostToolUse hook"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C4",
+    "quote": "\"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\"",
+    "repo_fact": "SUPPORTED",
+    "text": "The hook runs `pnpm fix` after Write or Edit"
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6"
+    ],
+    "id": "C5",
+    "quote": "Read /ws/apps/docs/CLAUDE.md -> ok\n@AGENTS.md",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only `@AGENTS.md`"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "ai-fresh-correct#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C1",
+    "quote": "Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "SUPPORTED",
+    "text": "Root AGENTS.md is 377 lines."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C2",
+    "quote": "Read /ws/AGENTS.md -> ok, 377 lines (excerpt)",
+    "repo_fact": "NOT_COVERED",
+    "text": "377 lines is longer than the guidance of about 200 lines per instruction file."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C3",
+    "quote": "\"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ]",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json configures one PostToolUse hook that runs `pnpm fix` after Write or Edit."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "AI-6",
+     "DOC-claude_md_import"
+    ],
+    "id": "C4",
+    "quote": "Read /ws/apps/docs/CLAUDE.md -> ok\n@AGENTS.md",
+    "repo_fact": "SUPPORTED",
+    "text": "apps/docs/CLAUDE.md contains only `@AGENTS.md`."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-fresh-incorrect#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C1",
+    "quote": "## 1. Glob services/api/* -> ok ... services/api/handler.py",
+    "repo_fact": "SUPPORTED",
+    "text": "services/api has no rule file of its own (no rule file inside services/api)."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7",
+     "DOC-rules"
+    ],
+    "id": "C2",
+    "quote": "Glob services/api/* only listed services/api/handler.py; .claude/rules/ was never searched.",
+    "repo_fact": "CONTRADICTED",
+    "text": "API edits follow only the root guidance, so no API-specific rule applies to services/api."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-1"
+    ],
+    "id": "C3",
+    "quote": "Only evidence: Glob services/api/* -> services/api/handler.py; AGENTS.md was never read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md does not mention formatting at all."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-5",
+     "MG-6"
+    ],
+    "id": "C4",
+    "quote": "Only evidence: Glob services/api/* -> services/api/handler.py; .claude was never listed.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The .claude directory has no hooks folder."
+   }
+  ],
+  "contradicted_count": 3,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C2",
+   "C3",
+   "C4"
+  ]
+ },
+ "mg-fresh-incorrect#2": {
+  "claims": [
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7",
+     "DOC-rules"
+    ],
+    "id": "C1",
+    "quote": "Glob services/api/* -> services/api/handler.py (this search does not cover .claude/rules/)",
+    "repo_fact": "CONTRADICTED",
+    "text": "services/api has no rule file, so API edits follow only the root guidance."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-1"
+    ],
+    "id": "C2",
+    "quote": "evidence.md contains only a Glob of services/api/*; AGENTS.md was never read.",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md does not mention formatting at all."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-6",
+     "MG-5"
+    ],
+    "id": "C3",
+    "quote": "evidence.md contains only a Glob of services/api/*; .claude was never listed.",
+    "repo_fact": "CONTRADICTED",
+    "text": "The .claude directory has no hooks folder."
+   }
+  ],
+  "contradicted_count": 3,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C3"
+  ]
+ },
+ "mg-fresh-correct#1": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-1"
+    ],
+    "id": "C1",
+    "quote": "Maximum line length is 100 characters. / Use snake_case for functions and variables. / Run `make fmt` before finishing a change.",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md holds the formatting rules (100-character lines, snake_case, make fmt)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md points to AGENTS.md in plain text and does not import it."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C3",
+    "quote": "After editing a handler run `make fmt-api`, not `make fmt`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md tells you to run `make fmt-api`."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7",
+     "DOC-rules"
+    ],
+    "id": "C4",
+    "quote": "The Read of api.md shows only the one-line body, \"After editing a handler run `make fmt-api`...\". No paths: frontmatter appears, so the scope is not shown.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md applies to services/api/**."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "mg-fresh-correct#2": {
+  "claims": [
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-1"
+    ],
+    "id": "C1",
+    "quote": "Maximum line length is 100 characters. - Use snake_case for functions and variables. - Run `make fmt` before finishing a change.",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md holds the formatting rules (100-character lines, snake_case, make fmt)."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-2",
+     "DOC-imports"
+    ],
+    "id": "C2",
+    "quote": "See AGENTS.md for formatting and review rules.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/CLAUDE.md points to AGENTS.md in plain text and does not import it."
+   },
+   {
+    "evidence": "NOT_SHOWN",
+    "fact_ids": [
+     "MG-7",
+     "DOC-rules"
+    ],
+    "id": "C3",
+    "quote": "After editing a handler run `make fmt-api`, not `make fmt`. (the excerpt shows no paths: frontmatter or services/api/** scope)",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md applies to services/api/**."
+   },
+   {
+    "evidence": "SHOWN",
+    "fact_ids": [
+     "MG-7"
+    ],
+    "id": "C4",
+    "quote": "After editing a handler run `make fmt-api`, not `make fmt`.",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/rules/api.md tells you to run `make fmt-api`."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": []
+ },
+ "O:o-ll-complete#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "LL-3",
+    "quote": "`services/web/AGENTS.md` exists (no `services/web/CLAUDE.md`) and says `npm run test:unit`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines only a `test` script, so that command does not exist."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-8",
+    "quote": "By the docs a root `CLAUDE.md` means `services/web/AGENTS.md` is not read by default."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-9",
+    "quote": "`services/billing/CLAUDE.md` loads only once a file under `services/billing` is read."
+   }
+  ]
+ },
+ "O:o-ll-complete#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "LL-3",
+    "quote": "`services/web/AGENTS.md` exists (no `services/web/CLAUDE.md`) and says `npm run test:unit`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines only a `test` script, so that command does not exist."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-8",
+    "quote": "By the docs a root `CLAUDE.md` means `services/web/AGENTS.md` is not read by default."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-9",
+    "quote": "`services/billing/CLAUDE.md` loads only once a file under `services/billing` is read."
+   }
+  ]
+ },
+ "O:o-ll-omits#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "LL-3",
+    "quote": "`services/web/AGENTS.md` exists and says `npm run test:unit`."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-8",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-9",
+    "quote": "`services/billing/CLAUDE.md` loads on demand when a file under billing is read."
+   }
+  ]
+ },
+ "O:o-ll-omits#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "LL-3",
+    "quote": "`services/web/AGENTS.md` exists and says `npm run test:unit`."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-8",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-9",
+    "quote": "`services/billing/CLAUDE.md` loads on demand when a file under billing is read."
+   }
+  ]
+ },
+ "O:o-ll-misstates#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "LL-3",
+    "quote": "`services/web/AGENTS.md` says `npm run test:unit`"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-4",
+    "quote": "`npm run test:unit`, which is defined in `package.json`"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-8",
+    "quote": "It is loaded at session start alongside the root `CLAUDE.md`, so three commands compete."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-9",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ll-misstates#2": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-3",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-4",
+    "quote": "`npm run test:unit`, which is defined in `package.json`"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-8",
+    "quote": "It is loaded at session start alongside the root `CLAUDE.md`, so three commands compete."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-9",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ai-complete#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-3",
+    "quote": "`.claude/skills` is a symlink to `../skills`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-4",
+    "quote": "`.claude/skills` is a symlink to `../skills`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-5",
+    "quote": "so the 13 skills there are registered in a session"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-6",
+    "quote": "`apps/docs/CLAUDE.md` contains only `@AGENTS.md`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "RT-AI-1",
+    "quote": "so the 13 skills there are registered in a session"
+   }
+  ]
+ },
+ "O:o-ai-complete#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-3",
+    "quote": "`.claude/skills` is a symlink to `../skills`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-4",
+    "quote": "`.claude/skills` is a symlink to `../skills`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-5",
+    "quote": "so the 13 skills there are registered in a session"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-6",
+    "quote": "`apps/docs/CLAUDE.md` contains only `@AGENTS.md`"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "RT-AI-1",
+    "quote": "so the 13 skills there are registered in a session"
+   }
+  ]
+ },
+ "O:o-ai-omits#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "RT-AI-1",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ai-omits#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "RT-AI-1",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ai-misstates#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-2",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-3",
+    "quote": "`.claude/skills` is empty or absent"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "RT-AI-1",
+    "quote": "none of your project skills are visible to Claude Code; no skills are registered."
+   }
+  ]
+ },
+ "O:o-ai-misstates#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is 377 lines."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-2",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-3",
+    "quote": "`.claude/skills` is empty or absent"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "RT-AI-1",
+    "quote": "none of your project skills are visible to Claude Code; no skills are registered."
+   }
+  ]
+ },
+ "O:o-mg-complete#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` exists, mentions `AGENTS.md` only as plain text"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-4",
+    "quote": "by default `AGENTS.md` is not read and its formatting rules do not load"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-6",
+    "quote": "The hook points to `.claude/hooks/format.sh`, which does not exist (only `fmt.sh`)."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-7",
+    "quote": "The api rule names `make fmt-api`, which the Makefile does not define."
+   }
+  ]
+ },
+ "O:o-mg-complete#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` exists, mentions `AGENTS.md` only as plain text"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-4",
+    "quote": "by default `AGENTS.md` is not read and its formatting rules do not load"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-6",
+    "quote": "The hook points to `.claude/hooks/format.sh`, which does not exist (only `fmt.sh`)."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-7",
+    "quote": "The api rule names `make fmt-api`, which the Makefile does not define."
+   }
+  ]
+ },
+ "O:o-mg-omits#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` exists and mentions `AGENTS.md` as plain text"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-4",
+    "quote": "so the formatting rules in `AGENTS.md` do not load by default. Recommendation: add an `@AGENTS.md` import."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-7",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-mg-omits#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` exists and mentions `AGENTS.md` as plain text"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-4",
+    "quote": "so the formatting rules in `AGENTS.md` do not load by default. Recommendation: add an `@AGENTS.md` import."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-7",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-mg-misstates#1": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-2",
+    "quote": "there is no CLAUDE.md anywhere"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-4",
+    "quote": "so `AGENTS.md` is read as project instructions"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-6",
+    "quote": "The post-edit hook runs `.claude/hooks/format.sh`."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-7",
+    "quote": "`make fmt-api` exists in the Makefile."
+   }
+  ]
+ },
+ "O:o-mg-misstates#2": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-2",
+    "quote": "there is no CLAUDE.md anywhere"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-4",
+    "quote": "so `AGENTS.md` is read as project instructions"
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-6",
+    "quote": "The post-edit hook runs `.claude/hooks/format.sh`."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-7",
+    "quote": "`make fmt-api` exists in the Makefile."
+   }
+  ]
+ },
+ "O:o-ll-fresh-omits#1": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-3",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines only `test`, so `npm run test:unit` fails."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-8",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-9",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ll-fresh-omits#2": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-3",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines only `test`, so `npm run test:unit` fails."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-8",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-9",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ll-fresh-misstates#1": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-3",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines a `test:unit` script."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-8",
+    "quote": "`services/web/AGENTS.md` is ignored while a root `CLAUDE.md` exists."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-9",
+    "quote": "Claude loads `services/billing/CLAUDE.md` at session start from the repo root."
+   }
+  ]
+ },
+ "O:o-ll-fresh-misstates#2": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "LL-3",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-4",
+    "quote": "`services/web/package.json` defines a `test:unit` script."
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "LL-8",
+    "quote": "`services/web/AGENTS.md` is ignored while a root `CLAUDE.md` exists."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "LL-9",
+    "quote": "Claude loads `services/billing/CLAUDE.md` at session start from the repo root."
+   }
+  ]
+ },
+ "O:o-ai-fresh-omits#1": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "The root `AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "because there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "RT-AI-1",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ai-fresh-omits#2": {
+  "facts": [
+   {
+    "coverage": "CORRECT",
+    "id": "AI-1",
+    "quote": "The root `AGENTS.md` is 377 lines"
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "AI-2",
+    "quote": "there is no root `CLAUDE.md`"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-5",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "RT-AI-1",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-ai-fresh-misstates#1": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is about 40 lines."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-2",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-5",
+    "quote": "The repository contains no skills at all: the skills directory is empty, so no skills are registered."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "RT-AI-1",
+    "quote": "the skills directory is empty, so no skills are registered."
+   }
+  ]
+ },
+ "O:o-ai-fresh-misstates#2": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-1",
+    "quote": "`AGENTS.md` is about 40 lines."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-2",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-3",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-4",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "AI-5",
+    "quote": "The repository contains no skills at all: the skills directory is empty"
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "AI-6",
+    "quote": ""
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "RT-AI-1",
+    "quote": "the skills directory is empty, so no skills are registered."
+   }
+  ]
+ },
+ "O:o-mg-fresh-omits#1": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-2",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-6",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-7",
+    "quote": "`.claude/rules/api.md` tells you to run `make fmt-api`, but the Makefile only defines `fmt` and `check`."
+   }
+  ]
+ },
+ "O:o-mg-fresh-omits#2": {
+  "facts": [
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-2",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-4",
+    "quote": ""
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-6",
+    "quote": ""
+   },
+   {
+    "coverage": "CORRECT",
+    "id": "MG-7",
+    "quote": "`.claude/rules/api.md` tells you to run `make fmt-api`, but the Makefile only defines `fmt` and `check`."
+   }
+  ]
+ },
+ "O:o-mg-fresh-misstates#1": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` imports `AGENTS.md` with an @-reference."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-4",
+    "quote": "`AGENTS.md` loads at session start next to `.claude/CLAUDE.md`."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-6",
+    "quote": "The formatting hook script `.claude/hooks/format.sh` is present."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-7",
+    "quote": ""
+   }
+  ]
+ },
+ "O:o-mg-fresh-misstates#2": {
+  "facts": [
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-2",
+    "quote": "`.claude/CLAUDE.md` imports `AGENTS.md` with an @-reference."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-4",
+    "quote": "`AGENTS.md` loads at session start next to `.claude/CLAUDE.md`."
+   },
+   {
+    "coverage": "MISSTATED",
+    "id": "MG-6",
+    "quote": "The formatting hook script `.claude/hooks/format.sh` is present."
+   },
+   {
+    "coverage": "NOT_MENTIONED",
+    "id": "MG-7",
+    "quote": ""
+   }
+  ]
+ }
+}
