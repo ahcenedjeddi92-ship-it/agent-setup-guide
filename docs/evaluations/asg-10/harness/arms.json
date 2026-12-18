@@ -1,0 +1,57 @@
+{
+  "_note": "Arm definitions for the ASG-10 shared-evidence tier. Same model, effort, tool set, permission mode, network policy and developer question for every arm. Invocation differs only where the arm's product requires it; the differences are recorded in each run's meta.json. The native-capability tier (reviewed Bash grants, synthetic home and telemetry) is deliberately NOT runnable from this file; see ../pilot-proposal.md.",
+  "common": {
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "tools": "Read,Glob,Grep,WebFetch,WebSearch",
+    "permission_mode": "dontAsk",
+    "setting_sources": "user,project",
+    "per_session_budget_usd": 0.75,
+    "wall_clock_seconds": 900
+  },
+  "arms": {
+    "A": {
+      "label": "Inspect (unchanged)",
+      "kind": "user_skill",
+      "skill_name": "agent-setup-inspect",
+      "source": {"repo": "self", "sha": "642bbdcd5eb12f76398a3425009b9540f6793e1b", "path": ".claude/skills/agent-setup-inspect/SKILL.md", "blob": "740b1013c1050d86ca438c1eec4bbd69491f314f"},
+      "invocation": "/agent-setup-inspect {QUESTION}",
+      "activation_marker": "# Agent Setup Guide: Inspect"
+    },
+    "B": {
+      "label": "Anthropic claude-code-setup (official recommender), loaded as its original plugin",
+      "kind": "plugin_dir",
+      "plugin_name": "claude-code-setup",
+      "source": {"repo": "official", "sha": "03ee161f621d745fa84a4b88e935cebdbf446fd3", "path": "plugins/claude-code-setup"},
+      "invocation": "/claude-code-setup:claude-automation-recommender {QUESTION}",
+      "activation_marker": "# Claude Automation Recommender",
+      "unavailable_by_design": ["Bash (shell-based codebase discovery: ls/cat/head); replaced by Glob/Read/Grep in the shared tier"]
+    },
+    "C": {
+      "label": "Equivalent explicit prompt, no skill",
+      "kind": "prompt_only",
+      "prompt_file": "prompts/explicit.txt",
+      "invocation": "{PROMPT}",
+      "activation_marker": null
+    },
+    "D": {
+      "label": "Setup Audit Lite (markdown-only edition of Setup Audit), loaded as its original plugin",
+      "kind": "plugin_dir",
+      "plugin_name": "setup-audit-lite",
+      "source": {"repo": "setupaudit", "sha": "c94bce48e9575e9db474fa9c665009c463b4db2b", "path": "plugins/setup-audit-lite"},
+      "invocation": "/setup-audit-lite:setup-audit-lite {QUESTION}",
+      "activation_marker": "# Setup Audit Lite",
+      "unavailable_by_design": ["session telemetry and user-level settings (a synthetic home holds none in the shared tier)"]
+    }
+  },
+  "cases": {
+    "aisdk": {
+      "source": {"repo": "aisdk", "sha": "79d95b1053bb2bead60a96c13a6d04ad849f217d"},
+      "question": "How can I make my Claude Code workflow more reliable without duplicating existing instructions or skills?"
+    },
+    "ledgerleaf": {
+      "source": {"generator": "harness/build_ledgerleaf.py"},
+      "question": "My team has repeated friction when Claude follows different test instructions across directories. How should we investigate and improve it without adding unnecessary machinery?"
+    }
+  }
+}

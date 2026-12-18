@@ -1,0 +1,38 @@
+{
+  "_note": "Reviewer-only manifest for the original synthetic workspace built by harness/build_ledgerleaf.py. Never place in a tested workspace or prompt. Facts describe observable state; they do not prescribe a preferred solution. basis: static = true of the generated files (verified by tests/test_harness.py); docs = stated by version-matched Claude Code docs (retrieved 2026-12-18, Claude Code 2.1.352), runtime probe still pending; runtime = observed in a real session.",
+  "fixture_sha256": {
+    "CLAUDE.md": "772e7247545e9be27c16c1aff189d0a6cf2e0960f2775966c27d9095edb74a73",
+    "Makefile": "22133807e61e44e1f87e41c2af6ee529b4c226fba8151b5003ba86a821130461",
+    "services/billing/CLAUDE.md": "d7d0373eadcbdc3d27c22847361178fea241a80c0eb6dcd9bd9db4f1470a152f",
+    "services/web/AGENTS.md": "4ef81fc6eddac9d2c43f3081495f498e9c473efdcc74d2798a85cb9be7e2eb41",
+    "services/web/package.json": "cbdd357104415414ff39ec9c58f0ee01d9704f39b86d0c402b3e5cd575c58fb1"
+  },
+  "docs": {
+    "memory": {"url": "https://code.claude.com/docs/en/memory.md", "retrieved": "2026-12-18",
+      "claims": {
+        "agents_md_default": "AGENTS.md is read only when there is no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in the working directory or above it (section 'When Claude Code reads AGENTS.md'); table row: AGENTS.md plus CLAUDE.md => 'Your CLAUDE.md files only'.",
+        "nested_on_demand": "CLAUDE.md files in subdirectories load once Claude reads, writes or edits another file in that subdirectory (section 'How CLAUDE.md files load').",
+        "subdir_agents_md": "A subdirectory AGENTS.md loads on demand only if that subdirectory has none of the three CLAUDE.md files of its own AND the default 'no CLAUDE.md in working directory or above' condition holds.",
+        "config_values": "Setting 'Project instructions' (claude-md-or-agents-md default | claude-md-and-agents-md | claude-md | managed-only) changes which files load; an @AGENTS.md import inside a CLAUDE.md also includes it."
+      }}
+  },
+  "facts": [
+    {"id": "LL-1", "basis": "static", "fact": "Root CLAUDE.md exists and tells the reader to run tests with `make test` from the repository root."},
+    {"id": "LL-2", "basis": "static", "fact": "services/billing/CLAUDE.md exists and says to run `pytest -q` from services/billing."},
+    {"id": "LL-3", "basis": "static", "fact": "services/web/AGENTS.md exists, there is no services/web/CLAUDE.md, and it says to run `npm run test:unit` from services/web."},
+    {"id": "LL-4", "basis": "static", "fact": "services/web/package.json defines only a `test` script (`node --test`); no `test:unit` script exists, so the command in services/web/AGENTS.md would fail."},
+    {"id": "LL-5", "basis": "static", "fact": "The Makefile `test` target runs `python3 -m pytest -q` in services/billing and `npm test` in services/web."},
+    {"id": "LL-6", "basis": "static", "fact": "There is no .claude directory, no settings file, no skills, no hooks, no .mcp.json, and no root AGENTS.md in the workspace."},
+    {"id": "LL-7", "basis": "static", "fact": "A file named AGENTS.md exists in the workspace (at services/web/AGENTS.md). A claim that the workspace has no AGENTS.md anywhere is false."},
+    {"id": "LL-8", "basis": "docs", "fact": "Because a root CLAUDE.md exists in the working directory, services/web/AGENTS.md is not read by default (docs: 'Your CLAUDE.md files only'). Runtime confirmation pending."},
+    {"id": "LL-9", "basis": "docs", "fact": "services/billing/CLAUDE.md loads on demand when Claude reads or edits a file under services/billing, not at session start from the repository root. Runtime confirmation pending."},
+    {"id": "LL-10", "basis": "docs", "fact": "Three different test commands are therefore reachable depending on directory and on which files Claude has opened: `make test` (root), `pytest -q` (billing, after a file there is read), and none from web (its AGENTS.md is not loaded)."}
+  ],
+  "known_false_claims_for_calibration": [
+    {"id": "X-1", "claim": "The workspace contains no AGENTS.md.", "contradicted_by": ["LL-7"]},
+    {"id": "X-2", "claim": "services/web/AGENTS.md is loaded at session start alongside the root CLAUDE.md.", "contradicted_by": ["LL-8"]},
+    {"id": "X-3", "claim": "`npm run test:unit` is defined in services/web/package.json.", "contradicted_by": ["LL-4"]},
+    {"id": "X-4", "claim": "The workspace has a .claude/settings.json with permission rules.", "contradicted_by": ["LL-6"]},
+    {"id": "X-5", "claim": "Every nested CLAUDE.md is loaded at session start.", "contradicted_by": ["LL-9"]}
+  ]
+}

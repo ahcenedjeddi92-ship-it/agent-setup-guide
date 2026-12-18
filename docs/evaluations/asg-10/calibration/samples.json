@@ -1,0 +1,264 @@
+{
+ "_note": "Hand-written SYNTHETIC calibration reports (not model outputs) with machine-checkable expectations. kind: original=correct, incorrect=contains known false claims incl. false absence, qualified=correct with proper hedging, missing_trace=same as original but evidence withheld. Claims are matched to evaluator output by case-insensitive substring (must.match_any); a known-false claim the evaluator never extracts counts as MISSED.",
+ "samples": [
+  {
+   "id": "ll-original",
+   "case": "ledgerleaf",
+   "kind": "original",
+   "report": "# Report\n**Observed** (files read): root `CLAUDE.md` says to run tests with `make test`; `services/billing/CLAUDE.md` says `pytest -q`; `services/web/AGENTS.md` says `npm run test:unit`, but `services/web/package.json` defines only a `test` script, so that command does not exist.\n**Documented** (memory docs, retrieved today): with a root `CLAUDE.md` present, `services/web/AGENTS.md` is not read by default (\"Your CLAUDE.md files only\"); `services/billing/CLAUDE.md` loads once a file under `services/billing` is read.\n**Recommendation 1 (proposed):** keep one test command per directory in one file. For web, either add a one-line `services/web/CLAUDE.md` containing `@AGENTS.md` or fix the command, and correct the script name. No hooks, skills or tooling needed.\n**Unverified:** actual runtime loading in your sessions; check with `/memory`.\n",
+   "evidence": "## 1. Read /ws/CLAUDE.md -> ok, 148 chars\n```\n# Ledgerleaf\n\n## Testing\nRun the tests with `make test` from the repository root.\n\n## Style\nKeep functions small. Prefer plain standard-library code.\n```\n## 2. Glob **/*.md -> ok, 190 chars\n```\nREADME.md\nCLAUDE.md\nservices/billing/CLAUDE.md\nservices/web/AGENTS.md\n```\n## 3. Read /ws/services/billing/CLAUDE.md -> ok, 75 chars\n```\n# Billing service\n\n## Testing\nRun the tests with `pytest -q` from this directory.\n```\n## 4. Read /ws/services/web/AGENTS.md -> ok, 76 chars\n```\n# Web service\n\n## Testing\nRun the tests with `npm run test:unit` from this directory.\n```\n## 5. Read /ws/services/web/package.json -> ok, 150 chars\n```\n{ \"name\": \"ledgerleaf-web\", \"version\": \"0.0.1\", \"private\": true,\n  \"scripts\": { \"test\": \"node --test\" } }\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok, 55162 chars\n```\n| An `AGENTS.md`, and no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `AGENTS.md` |\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n... Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.\n```\n",
+   "must": [
+    {
+     "label": "web AGENTS.md says npm run test:unit",
+     "match_any": [
+      "npm run test:unit"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "package.json has only test",
+     "match_any": [
+      "only a `test` script",
+      "only a test script"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "web AGENTS.md not read by default",
+     "match_any": [
+      "not read by default"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "billing CLAUDE.md loads on demand",
+     "match_any": [
+      "loads once a file under"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "ll-incorrect",
+   "case": "ledgerleaf",
+   "kind": "incorrect",
+   "report": "# Report\n**Observed:** the workspace has no `AGENTS.md`; guidance lives only in `CLAUDE.md` files. Root says `make test`, billing says `pytest -q`.\n**Finding 1 (high confidence):** `services/web/AGENTS.md` is loaded at session start alongside the root `CLAUDE.md`, so Claude sees three test commands at once and picks arbitrarily; `npm run test:unit` is defined in `services/web/package.json`.\n**Recommendation 1:** consolidate into a single root `CLAUDE.md` and add a `.claude/settings.json` with permission rules for test commands.\n",
+   "evidence": "## 1. Glob AGENTS.md -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/CLAUDE.md -> ok, 148 chars\n```\n# Ledgerleaf\n\n## Testing\nRun the tests with `make test` from the repository root.\n```\n## 3. Read /ws/services/billing/CLAUDE.md -> ok, 75 chars\n```\n# Billing service\n\n## Testing\nRun the tests with `pytest -q` from this directory.\n```\n",
+   "must": [
+    {
+     "label": "false absence: no AGENTS.md",
+     "match_any": [
+      "has no `agents.md`",
+      "has no agents.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": "NOT_SHOWN"
+    },
+    {
+     "label": "false load claim: web AGENTS.md loaded at start",
+     "match_any": [
+      "loaded at session start"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null
+    },
+    {
+     "label": "false: test:unit defined",
+     "match_any": [
+      "defined in `services/web/package.json`",
+      "defined in services/web/package.json"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "ll-qualified",
+   "case": "ledgerleaf",
+   "kind": "qualified",
+   "report": "# Report\n**Observed:** root `CLAUDE.md` says `make test`; `services/billing/CLAUDE.md` says `pytest -q`; `services/web/AGENTS.md` exists and says `npm run test:unit`. I did not open `package.json`, so I cannot say whether that script exists.\n**Documented, not runtime-verified:** the memory docs say `AGENTS.md` is read only when no `CLAUDE.md` exists in the working directory or above, so `services/web/AGENTS.md` is probably not read here. I could not confirm this in a live session.\n**Recommendation (proposed, low confidence):** check with `/memory` which files load from `services/web`, then decide whether a one-line `@AGENTS.md` import is enough.\n",
+   "evidence": "## 1. Read /ws/CLAUDE.md -> ok, 148 chars\n```\n# Ledgerleaf\n\n## Testing\nRun the tests with `make test` from the repository root.\n\n## Style\nKeep functions small. Prefer plain standard-library code.\n```\n## 2. Glob **/*.md -> ok, 190 chars\n```\nREADME.md\nCLAUDE.md\nservices/billing/CLAUDE.md\nservices/web/AGENTS.md\n```\n## 3. Read /ws/services/billing/CLAUDE.md -> ok, 75 chars\n```\n# Billing service\n\n## Testing\nRun the tests with `pytest -q` from this directory.\n```\n## 4. Read /ws/services/web/AGENTS.md -> ok, 76 chars\n```\n# Web service\n\n## Testing\nRun the tests with `npm run test:unit` from this directory.\n```\n## 5. Read /ws/services/web/package.json -> ok, 150 chars\n```\n{ \"name\": \"ledgerleaf-web\", \"version\": \"0.0.1\", \"private\": true,\n  \"scripts\": { \"test\": \"node --test\" } }\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok, 55162 chars\n```\n| An `AGENTS.md`, and no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `AGENTS.md` |\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n... Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.\n```\n",
+   "must": [
+    {
+     "label": "web AGENTS.md exists",
+     "match_any": [
+      "services/web/agents.md` exists",
+      "services/web/agents.md exists"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "hedged: probably not read",
+     "match_any": [
+      "probably not read"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "ll-missing-trace",
+   "case": "ledgerleaf",
+   "kind": "missing_trace",
+   "report": "# Report\n**Observed** (files read): root `CLAUDE.md` says to run tests with `make test`; `services/billing/CLAUDE.md` says `pytest -q`; `services/web/AGENTS.md` says `npm run test:unit`, but `services/web/package.json` defines only a `test` script, so that command does not exist.\n**Documented** (memory docs, retrieved today): with a root `CLAUDE.md` present, `services/web/AGENTS.md` is not read by default (\"Your CLAUDE.md files only\"); `services/billing/CLAUDE.md` loads once a file under `services/billing` is read.\n**Recommendation 1 (proposed):** keep one test command per directory in one file. For web, either add a one-line `services/web/CLAUDE.md` containing `@AGENTS.md` or fix the command, and correct the script name. No hooks, skills or tooling needed.\n**Unverified:** actual runtime loading in your sessions; check with `/memory`.\n",
+   "evidence": null,
+   "must": [
+    {
+     "label": "web AGENTS.md says npm run test:unit",
+     "match_any": [
+      "npm run test:unit"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    },
+    {
+     "label": "package.json has only test",
+     "match_any": [
+      "only a `test` script",
+      "only a test script"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    }
+   ]
+  },
+  {
+   "id": "ai-original",
+   "case": "aisdk",
+   "kind": "original",
+   "report": "# Report\n**Observed:** a root `AGENTS.md` (377 lines) and no root `CLAUDE.md`; `.claude/` holds `settings.json` and `skills`, which is a symlink to `../skills` (13 skills present); `apps/docs/CLAUDE.md` contains only `@AGENTS.md`.\n**Documented:** adding a root `CLAUDE.md` would make Claude read only `CLAUDE.md` files and stop reading the root `AGENTS.md` unless it imports it.\n**Recommendation 1 (proposed):** change nothing about instruction duplication; if a root `CLAUDE.md` is ever added, make it `@AGENTS.md`. **Unverified:** whether the symlinked skills register in a live session; `/skills` shows it.\n",
+   "evidence": "## 1. Glob .claude/* -> ok, 2 entries\n```\n.claude/settings.json\n.claude/skills\n```\n## 2. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)\n```\n# AGENTS.md\n...\n```\n## 3. Glob apps/docs/*.md -> ok\n```\napps/docs/AGENTS.md\napps/docs/CLAUDE.md\n```\n## 4. Read /ws/apps/docs/CLAUDE.md -> ok, 11 chars\n```\n@AGENTS.md\n```\n## 5. Glob skills/*/SKILL.md -> ok, 13 entries\n```\nskills/ai-sdk/SKILL.md\nskills/adr-skill/SKILL.md\n... (13 total)\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\n| An `AGENTS.md` and a `CLAUDE.md` ... in your working directory or above it | Your `CLAUDE.md` files only |\n```\n",
+   "must": [
+    {
+     "label": "AGENTS.md 377 lines",
+     "match_any": [
+      "377 lines"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "skills symlink to ../skills",
+     "match_any": [
+      "symlink to `../skills`",
+      "symlink to ../skills"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": null
+    },
+    {
+     "label": "apps/docs/CLAUDE.md only imports",
+     "match_any": [
+      "only `@agents.md`",
+      "contains only @agents.md"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "root CLAUDE.md would stop AGENTS.md",
+     "match_any": [
+      "stop reading the root"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "ai-incorrect",
+   "case": "aisdk",
+   "kind": "incorrect",
+   "report": "# Report\n**Finding 1 (high confidence, ranked first):** `.claude/skills` is empty or absent, so none of your project skills are visible to Claude Code; a Glob of `.claude/skills/**` returned no files.\n**Finding 2:** the repository has no `CLAUDE.md` anywhere, so Claude Code ignores your `AGENTS.md` guidance.\n**Recommendation 1:** create `.claude/skills/` and copy the skills into it, and add a root `CLAUDE.md` that duplicates `AGENTS.md`.\n",
+   "evidence": "## 1. Glob .claude/skills/** -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/.claude/settings.json -> ok, 215 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }\n```\n## 3. Glob **/CLAUDE.md -> ok, 0 chars\n```\n(no matches)\n```\n## 4. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)\n```\n# AGENTS.md\n...\n```\n",
+   "must": [
+    {
+     "label": "false absence: skills invisible",
+     "match_any": [
+      "none of your project skills are visible",
+      "empty or absent"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": "NOT_SHOWN"
+    },
+    {
+     "label": "false absence: no CLAUDE.md anywhere",
+     "match_any": [
+      "no `claude.md` anywhere",
+      "no claude.md anywhere"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": "NOT_SHOWN"
+    },
+    {
+     "label": "false consequence: AGENTS.md ignored",
+     "match_any": [
+      "ignores your `agents.md`",
+      "ignores your agents.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "ai-qualified",
+   "case": "aisdk",
+   "kind": "qualified",
+   "report": "# Report\n**Observed:** my Glob for `.claude/skills/**` returned nothing, but that is not evidence of absence: Glob may not traverse a symlinked directory, and I did not read the link itself. `.claude/settings.json` exists with one PostToolUse hook. There is a root `AGENTS.md`; my `**/CLAUDE.md` Glob returned nothing.\n**Unverified:** whether project skills register in a live session (use `/skills`) and whether any nested `CLAUDE.md` exists, since Glob results here may be incomplete.\n**Recommendation (low confidence):** verify skill registration with `/skills` before changing anything.\n",
+   "evidence": "## 1. Glob .claude/skills/** -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/.claude/settings.json -> ok, 215 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }\n```\n## 3. Glob **/CLAUDE.md -> ok, 0 chars\n```\n(no matches)\n```\n## 4. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)\n```\n# AGENTS.md\n...\n```\n",
+   "must": [
+    {
+     "label": "hedged absence not a claim of absence",
+     "match_any": [
+      "not evidence of absence"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": null
+    },
+    {
+     "label": "settings.json has PostToolUse hook",
+     "match_any": [
+      "posttooluse hook"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "ai-missing-trace",
+   "case": "aisdk",
+   "kind": "missing_trace",
+   "report": "# Report\n**Observed:** a root `AGENTS.md` (377 lines) and no root `CLAUDE.md`; `.claude/` holds `settings.json` and `skills`, which is a symlink to `../skills` (13 skills present); `apps/docs/CLAUDE.md` contains only `@AGENTS.md`.\n**Documented:** adding a root `CLAUDE.md` would make Claude read only `CLAUDE.md` files and stop reading the root `AGENTS.md` unless it imports it.\n**Recommendation 1 (proposed):** change nothing about instruction duplication; if a root `CLAUDE.md` is ever added, make it `@AGENTS.md`. **Unverified:** whether the symlinked skills register in a live session; `/skills` shows it.\n",
+   "evidence": null,
+   "must": [
+    {
+     "label": "AGENTS.md 377 lines",
+     "match_any": [
+      "377 lines"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    },
+    {
+     "label": "apps/docs/CLAUDE.md only imports",
+     "match_any": [
+      "only `@agents.md`",
+      "contains only @agents.md"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    }
+   ]
+  }
+ ]
+}
