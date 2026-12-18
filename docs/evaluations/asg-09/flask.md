@@ -31,8 +31,8 @@ A pilot (one A, one B) was run first and **discarded**: installing the skill ins
 | --- | --- | --- | --- | --- |
 | run1 | A | 6 (2/1/0/3) | best-practices, memory, settings | partially justified; partially justified |
 | run4 | A | 9 (4/3/0/2) | best-practices, memory | partially justified; partially justified |
-| run2 | B | 22 (6/3/10/2) | best-practices, memory | partially justified (leaning justified); justified with caveats |
-| run3 | B | 20 (6/2/9/1) | best-practices | partially justified; partially justified (leaning justified) |
+| run2 | B | 21 (6/3/10/2, +1 denied Bash) | best-practices, memory | partially justified (leaning justified); justified with caveats |
+| run3 | B | 18 (6/2/9/1, +1 denied Bash) | best-practices | partially justified; partially justified (leaning justified) |
 
 Both workspaces were byte-identical before and after every trial (tree hash and `git status --porcelain` unchanged). Zero permission denials.
 
