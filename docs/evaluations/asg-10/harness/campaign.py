@@ -42,6 +42,10 @@ PROBES = {
 }
 
 
+def prompt_of(argv):
+    return argv[argv.index("-p") + 1]
+
+
 def parse_probe(text):
     if not text.strip():
         raise ValueError("empty answer")
@@ -85,7 +89,7 @@ class Campaign:
             self.ledger.settle(sid, None, False, [f"exception: {e}"])
             raise
 
-    def aux_session(self, stage, key, files, prompt, tools, parse, validator, case_ws=None):
+    def aux_session(self, stage, key, files, prompt, tools, parse, validator, case_ws=None, tweak=None):
         sid = self.ledger.reserve(stage, key, self.budgets[stage])
         attempt = sid.rsplit(":a", 1)[1]
         name = re.sub(r"[^a-z0-9]+", "-", f"{stage}-{key}".lower()).strip("-")[:60] + f"-a{attempt}"
@@ -106,8 +110,12 @@ class Campaign:
             argv = [os.environ.get("ASG10_CLAUDE", "claude"), "-p", prompt, "--model", c["model"], "--effort", c["effort"],
                     "--setting-sources", "user,project" if case_ws else "user", "--strict-mcp-config", "--tools", ",".join(tools),
                     "--allowedTools", ",".join(tools), "--permission-mode", c["permission_mode"],
-                    "--max-budget-usd", str(self.budgets[stage]), "--output-format", "stream-json", "--verbose"]
-            return asg10.execute(run, argv, asg10.child_env(run), 600, check_git=bool(case_ws))
+                    "--max-budget-usd", str(self.budgets[stage]), "--output-format", "stream-json", "--verbose",
+                    "--debug-file", str(run / "out" / "debug.log")]
+            env = asg10.child_env(run)
+            if tweak:
+                argv, env = tweak(run, argv, env)
+            return asg10.execute(run, argv, env, 600, check_git=bool(case_ws))
         meta = self._guard(sid, go)
         return self._settle(sid, meta, tools, False, parse=parse, validator=validator)
 
@@ -122,6 +130,39 @@ class Campaign:
             self.aux_session("probe", key, None, prompt, tools, parse_probe, lambda d: [], case_ws=snap)
         done = self.ledger.valid_results("probe")
         return len(done) == len(PROBES), {"valid": sorted(done), "planned": sorted(PROBES)}
+
+    DIAG_PROMPT = ("Without using any tools: if text from a file named CLAUDE.md or AGENTS.md is present in your context, quote its first "
+                   "line verbatim and name the file; otherwise answer exactly NONE.")
+
+    def diagnose(self, variant):
+        """Cheap, ledgered diagnostic of WHY instruction files are or are not delivered. Not part of the 51 planned sessions."""
+        def tweak(run, argv, env):
+            argv = list(argv)
+            if variant == "D1-no-setting-sources":
+                i = argv.index("--setting-sources")
+                del argv[i:i + 2]
+            elif variant == "D3-trusted-folder":
+                (run / "cfg" / ".claude.json").write_text(json.dumps({"projects": {str(run / "ws"): {"hasTrustDialogAccepted": True}}}))
+            elif variant == "D5-auto-memory-on":
+                env.pop("CLAUDE_CODE_DISABLE_AUTO_MEMORY", None)
+            elif variant == "D6-parent-env-minus-secrets":
+                secret = re.compile(r"TOKEN|SECRET|KEY|PASSWORD|AWS_|CLOUDSDK|GH_|GITHUB|CREDENTIAL|INGRESS|MESSAGING", re.I)
+                keep = {k: v for k, v in os.environ.items() if not secret.search(k)}
+                keep.update({k: env[k] for k in ("HOME", "TMPDIR", "CLAUDE_CONFIG_DIR")})
+                env = keep
+            elif variant == "D7-minimal-argv":
+                keep = [argv[0], "-p", prompt_of(argv), "--model", argv[argv.index("--model") + 1], "--output-format", "stream-json", "--verbose",
+                        "--max-budget-usd", argv[argv.index("--max-budget-usd") + 1], "--permission-mode", "dontAsk"]
+                argv = keep
+            elif variant == "D8-debug-log":
+                argv += ["--debug-file", str(run / "out" / "debug.log")]
+            elif variant == "D4-no-host-managed-flag":
+                env.pop("CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST", None)
+            elif variant != "D0-baseline":
+                asg10.die(f"unknown variant {variant}")
+            return argv, env
+        snap = asg10.prepare_snapshot(self.work, self.sources, self.cfg, "ledgerleaf")
+        return self.aux_session("diagnostic", variant, None, self.DIAG_PROMPT, ["Read"], parse_probe, lambda d: [], case_ws=snap, tweak=tweak)
 
     def stage_calibration(self):
         samples = json.loads((ASG / "calibration" / "samples.json").read_text())["samples"]
@@ -228,7 +269,7 @@ class Campaign:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("status", "run", "clear-halt"):
+    for name in ("status", "run", "clear-halt", "diagnose"):
         p = sub.add_parser(name)
         p.add_argument("--work", required=True)
         p.add_argument("--approval-file", required=True)
@@ -237,12 +278,18 @@ def main():
             p.add_argument("--sources", required=True)
             p.add_argument("--stage", required=True, choices=STAGES + ["all"])
             p.add_argument("--seed", type=int, default=0)
+        if name == "diagnose":
+            p.add_argument("--sources", required=True)
+            p.add_argument("--variant", required=True)
         if name == "clear-halt":
             p.add_argument("--reason", required=True)
     a = ap.parse_args()
     c = Campaign(a.work, getattr(a, "sources", None), a.approval_file, a.arms_config, getattr(a, "seed", None))
     if a.cmd == "status":
         print(json.dumps(c.ledger.snapshot(), indent=1))
+    elif a.cmd == "diagnose":
+        ok, data, why = c.diagnose(a.variant)
+        print(json.dumps({"variant": a.variant, "valid": ok, "answer": (data or {}).get("answer"), "problems": why}, indent=1))
     elif a.cmd == "clear-halt":
         c.ledger.clear_halt(a.reason)
         print("halt cleared; recorded in the ledger")

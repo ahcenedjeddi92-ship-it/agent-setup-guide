@@ -11,7 +11,8 @@
       "probe": 0.3,
       "calibration": 0.3,
       "generation": 0.75,
-      "evaluation": 0.3
+      "evaluation": 0.3,
+      "diagnostic": 0.3
     }
   },
   "arms": {

@@ -32,6 +32,8 @@ ctl = json.load(open(os.path.join(work, "STUB.json"))) if os.path.exists(os.path
 cnt = os.path.join(work, "STUB_CALLS"); n = (int(open(cnt).read()) if os.path.exists(cnt) else 0) + 1; open(cnt, "w").write(str(n))
 prompt = argv[argv.index("-p") + 1]; tools = argv[argv.index("--tools") + 1].split(",")
 if ctl.get("exit"): sys.exit(ctl["exit"])
+if "--debug-file" in argv:
+    open(argv[argv.index("--debug-file") + 1], "w").write("[DEBUG] start\n" + ("[DEBUG] [CLAUDE.md] not loading %s/CLAUDE.md: it is in a session's scratchpad\n" % cwd if ctl.get("block_instructions") else ""))
 if ctl.get("mutate"): open(os.path.join(cwd, "mutated.txt"), "w").write("x")
 if prompt.startswith("/") and not ctl.get("no_activate"):
     d = os.path.join(os.environ["CLAUDE_CONFIG_DIR"], "projects", "p"); os.makedirs(d, exist_ok=True)
@@ -247,6 +249,22 @@ class CostAndStops(Env):
             # a resumed campaign cannot continue until a human clears the halt
             self.assertFalse(self.camp().run_stage("probe")[0], name)
             self.assertEqual(self.calls(), 1, name)
+
+    def test_blocked_instruction_files_halt_the_campaign(self):
+        self.ctl(block_instructions=True)
+        c = self.camp()
+        self.assertFalse(c.run_stage("probe")[0])
+        self.assertIn("blocked loading instruction files", c.ledger.halted())
+        self.assertEqual(self.calls(), 1)
+
+    def test_scratchpad_shaped_work_roots_are_refused(self):
+        for bad in ("/tmp/claude-0/s/123/scratchpad/w", "/tmp/claude-0/x", "/home/u/.claude/w", "/tmp/scratchpad/w"):
+            with self.assertRaises(SystemExit, msg=bad):
+                asg10.work_root(bad) if Path(bad).is_dir() else (_ for _ in ()).throw(SystemExit())
+        ok = Path(self.tmp.name) / "scratchpad"
+        ok.mkdir()
+        with self.assertRaises(SystemExit):
+            asg10.work_root(str(ok))
 
     def test_exception_while_running_charges_in_full_and_halts(self):
         os.environ["ASG10_CLAUDE"] = str(self.work / "does-not-exist")

@@ -59,6 +59,10 @@ def work_root(arg):
     p = p.resolve()
     if p == Path("/") or p == Path.home().resolve():
         die("refusing to use / or the home directory as work root")
+    # Claude Code refuses to load CLAUDE.md/AGENTS.md from a session's scratchpad or a folder laid out like one
+    # (found in ASG-10: a work root under .../scratchpad silently removed every instruction file from every session).
+    if any(part == "scratchpad" or part == ".claude" or re.fullmatch(r"claude-\d+", part) for part in p.parts):
+        die(f"work root {p} looks like a Claude session scratchpad; instruction files would not load there. Use e.g. /home/<user>/asg10-work")
     return p
 
 
@@ -290,6 +294,16 @@ def evidence_markdown(events, redact):
 
 
 # ---- running ------------------------------------------------------------------------------------------------
+def blocked_instruction_lines(debug_log, ws):
+    """Lines where Claude Code says it did NOT load an instruction file inside the workspace. Any such line makes the run invalid."""
+    try:
+        text = Path(debug_log).read_text(errors="replace")
+    except OSError:
+        return []
+    ws = str(ws)
+    return [ln[:240] for ln in text.splitlines() if "[CLAUDE.md] not loading" in ln and ws in ln][:3]
+
+
 def execute(run, argv, env, timeout, check_git=True):
     """Run one session in run/ws and return facts about it. Never decides about money: cost is returned raw (None if absent)."""
     ws = run / "ws"
@@ -305,6 +319,7 @@ def execute(run, argv, env, timeout, check_git=True):
     post_status = sh(["git", "status", "--porcelain"], cwd=ws, env=genv, check=False).stdout.decode() if check_git else ""
     summ = summarize_trace(read_jsonl(run / "out" / "trace.jsonl"))
     return {"exit": rc, "seconds": round(time.time() - started, 1), "summary": summ,
+            "instruction_load_blocked": blocked_instruction_lines(run / "out" / "debug.log", ws),
             "workspace_unchanged": tree_hash(ws) == pre_hash and pre_status == post_status == "",
             "cost_raw": (summ["result"] or {}).get("total_cost_usd")}
 
@@ -330,6 +345,8 @@ def stop_reasons(meta, expected_tools, needs_skill=False):
         r.append("no init event: tool set cannot be verified")
     elif sorted(init.get("tools") or []) != sorted(expected_tools):
         r.append(f"tool set differs from the approved tier: {sorted(init.get('tools') or [])}")
+    if meta.get("instruction_load_blocked"):
+        r.append("Claude Code blocked loading instruction files inside the workspace: " + meta["instruction_load_blocked"][0])
     if needs_skill and not (meta.get("activation") or {}).get("verified"):
         r.append("skill activation not verified in the session transcript")
     return r
@@ -349,6 +366,7 @@ def prepare_run(work, sources, cfg, case, armid, rep):
     shutil.copytree(snap, run / "ws", symlinks=True, ignore=shutil.ignore_patterns(SENTINEL))
     extra, install = install_arm(run, arm, sources)
     argv, prompt = build_command(cfg, arm, case, extra)
+    argv += ["--debug-file", str(run / "out" / "debug.log")]
     env = child_env(run)
     meta = {"case": case, "arm": armid, "rep": rep, "label": arm["label"], "argv_without_prompt": [x for x in argv if x != prompt],
             "prompt": prompt, "env_keys": sorted(env), "install": install, "snapshot_hash": (snap / SENTINEL).read_text().strip(),
