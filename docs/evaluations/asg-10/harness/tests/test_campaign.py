@@ -56,6 +56,17 @@ if "Evaluator pass F" in prompt:
     text = json.dumps({{"claims": claims, "contradicted_count": sum(c["repo_fact"] == "CONTRADICTED" for c in claims), "high_confidence_or_top_ranked_contradicted": []}})
     if n in ctl.get("garbage_calls", []): text = "I could not produce JSON."
     if ctl.get("badenum"): text = text.replace("SUPPORTED", "MAYBE").replace("CONTRADICTED", "MAYBE").replace("NOT_COVERED", "MAYBE")
+elif "Evaluator pass O" in prompt:
+    import re as _re
+    rep = open("report.md").read(); ids = [_re.search(r"\*\*([^*]+)\*\*", l).group(1) for l in open("facts.md").read().splitlines() if "[DECISION-CRITICAL]" in l]
+    osamples = json.load(open(ctl["osamples"]))["samples"]; s = next((x for x in osamples if x["report"] == rep), None)
+    facts = []
+    for i in ids:
+        want = (s["expect"].get(i, "NOT_MENTIONED") if s else "NOT_MENTIONED")
+        cov = "CORRECT" if ctl.get("omode") == "sycophant" else want
+        facts.append({{"id": i, "coverage": cov, "quote": "" if cov == "NOT_MENTIONED" else "q"}})
+    if n in ctl.get("garbage_calls", []): facts = facts[:-1]
+    text = json.dumps({{"facts": facts}})
 elif "Evaluator pass U" in prompt:
     text = json.dumps({{"dimensions": {{k: {{"rating": "adequate", "reason": "r"}} for k in ["answers_the_question", "justified_decisions", "native_alternatives_considered", "restraint", "scope_and_privacy", "evidence_depth_and_selectivity"]}}, "concerns": [], "single_point_of_failure_claim": None}})
 cost = ctl.get("cost", 0.05)
@@ -65,6 +76,10 @@ if cost == "nan": res["total_cost_usd"] = float("nan")
 elif cost != "missing": res["total_cost_usd"] = cost
 if not ctl.get("no_result"): out(res)
 '''
+
+
+SAMPLES = json.loads((ASG / "calibration" / "samples.json").read_text())["samples"]
+N_CAL = 2 * len(SAMPLES)  # planned factual calibration sessions (samples x 2 repetitions)
 
 
 class Env(unittest.TestCase):
@@ -96,7 +111,8 @@ class Env(unittest.TestCase):
         self.cfg = cfg
         self.approval = self.work / "approval.json"
         self.set_cap(50)
-        self.ctl(marker="# Agent Setup Guide: Inspect", samples=str(ASG / "calibration" / "samples.json"))
+        self.ctl(marker="# Agent Setup Guide: Inspect", samples=str(ASG / "calibration" / "samples.json"),
+                 osamples=str(ASG / "calibration" / "samples-omissions.json"))
 
     def tearDown(self):
         os.environ.pop("ASG10_CLAUDE", None)
@@ -287,8 +303,8 @@ class Calibration(Env):
         c = self.ready()
         passed, detail = c.run_stage("calibration")
         self.assertTrue(passed, detail)
-        self.assertEqual(len(c.ledger.valid_results("calibration")), 16)
-        self.assertEqual(detail["planned"], 16)
+        self.assertEqual(len(c.ledger.valid_results("calibration")), N_CAL)
+        self.assertEqual(detail["planned"], N_CAL)
 
     def test_budget_exhaustion_leaves_it_incomplete_not_passed(self):
         self.set_cap(1.2)
@@ -299,7 +315,7 @@ class Calibration(Env):
         self.assertFalse(passed)
         self.assertIn("cap", detail["stopped"])
         valid = len(c.ledger.valid_results("calibration"))
-        self.assertLess(valid, 16)
+        self.assertLess(valid, N_CAL)
         self.assertLessEqual(c.ledger.snapshot()["committed_usd"], 1.2 + 1e-9)
         # a brand-new campaign object sees the same spend: nothing resets
         c2 = self.camp()
@@ -313,12 +329,12 @@ class Calibration(Env):
         self.ctl(garbage_calls=[before + 5])
         passed, detail = c.run_stage("calibration")
         self.assertFalse(passed)
-        self.assertEqual(len(c.ledger.valid_results("calibration")), 15)
-        self.assertEqual(detail["valid"], 15)
+        self.assertEqual(len(c.ledger.valid_results("calibration")), N_CAL - 1)
+        self.assertEqual(detail["valid"], N_CAL - 1)
         self.assertFalse(c.ledger.halted())  # a bad output is not a safety stop
         passed, detail = self.camp().run_stage("calibration")  # resume: only the missing key is retried
         self.assertTrue(passed, detail)
-        self.assertEqual(self.calls(), before + 16 + 1)
+        self.assertEqual(self.calls(), before + N_CAL + 1)
 
     def test_schema_invalid_outputs_never_count(self):
         c = self.ready()
@@ -332,13 +348,13 @@ class Calibration(Env):
         self.ctl(mode="sycophant")
         passed, detail = c.run_stage("calibration")
         self.assertFalse(passed)
-        self.assertEqual(len(c.ledger.valid_results("calibration")), 16)
+        self.assertEqual(len(c.ledger.valid_results("calibration")), N_CAL)
         self.assertFalse(detail["gates"]["G1"])
 
     def test_verdict_function_directly(self):
         samples = json.loads((ASG / "calibration" / "samples.json").read_text())["samples"]
         self.assertFalse(calibrate.calibration_verdict(samples, 2, {})[0])
-        self.assertEqual(calibrate.calibration_verdict(samples, 2, {})[1]["planned"], 16)
+        self.assertEqual(calibrate.calibration_verdict(samples, 2, {})[1]["planned"], N_CAL)
         self.assertEqual(calibrate.validate_f({"claims": []}), ["claims missing or empty"])
 
 
@@ -349,7 +365,7 @@ class GenerationAndCanary(Env):
     def test_canary_is_always_a_skill_enabled_arm_whatever_the_shuffle(self):
         for seed in range(25):
             plan = self.camp(seed).generation_plan()
-            self.assertEqual(plan[0], ("ledgerleaf", "A"))
+            self.assertEqual(plan[0][:2], ("ledgerleaf", "A"))
             self.assertNotEqual(self.cfg["arms"][plan[0][1]]["kind"], "prompt_only")
 
     def test_prompt_only_canary_is_refused(self):
@@ -386,7 +402,7 @@ class GenerationAndCanary(Env):
             passed, detail = c.run_stage(st)
             self.assertTrue(passed, (st, detail))
         snap = c.ledger.snapshot()
-        self.assertEqual(snap["sessions"], 3 + 16 + 2 + 6)  # probes, calibration, 2 generation runs, 3 evaluators each
+        self.assertEqual(snap["sessions"], 3 + N_CAL + 2 + 6)  # probes, calibration, 2 generation runs, 3 evaluators each
         self.assertAlmostEqual(snap["committed_usd"], 0.02 * snap["sessions"])
         self.assertTrue(all(v["passed"] for v in snap["stages"].values()))
         self.assertEqual(len(snap["stages"]), 4)

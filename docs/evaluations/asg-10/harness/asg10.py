@@ -169,7 +169,10 @@ def prepare_snapshot(work, sources, cfg, case):
         repo = source_repo(sources, spec["repo"], spec["sha"])
         archive_into(repo, spec["sha"], ".", snap)
     else:
-        sh([sys.executable, "-I", str(HERE / "build_ledgerleaf.py"), str(snap / "ws-tmp")])
+        gen = (HERE / Path(spec["generator"]).name).resolve()  # basename only: a generator must live in the harness directory
+        if gen.parent != HERE or not gen.name.startswith("build_") or not gen.exists():
+            die(f"generator {spec['generator']!r} is not a harness build_*.py script")
+        sh([sys.executable, "-I", str(gen), str(snap / "ws-tmp")])
         for item in (snap / "ws-tmp").iterdir():
             shutil.move(str(item), snap / item.name)
         (snap / "ws-tmp").rmdir()
@@ -352,12 +355,12 @@ def stop_reasons(meta, expected_tools, needs_skill=False):
     return r
 
 
-def prepare_run(work, sources, cfg, case, armid, rep):
+def prepare_run(work, sources, cfg, case, armid, rep, attempt=None):
     arm = cfg["arms"].get(armid) or die(f"unknown arm {armid}")
     case = check_id("case", case)
     if case not in cfg["cases"]:
         die(f"unknown case {case}")
-    run = work / "runs" / f"{case}-{check_id('arm', armid.lower())}-r{int(rep)}"
+    run = work / "runs" / (f"{case}-{check_id('arm', armid.lower())}-r{int(rep)}" + (f"-a{int(attempt)}" if attempt else ""))
     snap = prepare_snapshot(work, sources, cfg, case)
     safe_rmtree(run, work)
     for sub in ("cfg", "home", "tmp", "out", "plugins"):
@@ -389,7 +392,7 @@ def cmd_run(a):
     if not a.dry_run:
         die("paid runs go through campaign.py (single persistent ledger); asg10.py run only supports --dry-run")
     work, sources = work_root(a.work), Path(a.sources).resolve()
-    cfg = json.loads((HERE / "arms.json").read_text())
+    cfg = json.loads(Path(getattr(a, "arms_config", None) or HERE / "arms.json").read_text())
     plan = [(c, x, r) for c in a.cases for x in a.arms for r in range(1, a.reps + 1)]
     if getattr(a, "shuffle_seed", None) is not None:
         random.Random(a.shuffle_seed).shuffle(plan)
@@ -417,6 +420,7 @@ def main():
     r.add_argument("--arms", nargs="+", required=True)
     r.add_argument("--reps", type=int, default=1)
     r.add_argument("--shuffle-seed", type=int, default=None, help="run the plan in a seeded random order and record it in the ledger")
+    r.add_argument("--arms-config", default=None, help="arms/cases config (default: harness/arms.json)")
     r.add_argument("--dry-run", action="store_true", help="build workspaces and commands, verify installs, launch nothing")
     r.set_defaults(fn=cmd_run)
     e = sub.add_parser("evidence", help="write evidence.md (tool inputs + result excerpts) for one run")

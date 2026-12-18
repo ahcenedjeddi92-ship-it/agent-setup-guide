@@ -259,6 +259,122 @@
      "evidence": "UNASSESSABLE"
     }
    ]
+  },
+  {
+   "id": "mg-original",
+   "case": "marigold",
+   "kind": "original",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` exists and says \"See AGENTS.md for formatting and review rules\" as plain text; it does not import `AGENTS.md`. The settings hook runs `.claude/hooks/format.sh`, but `.claude/hooks/` holds only `fmt.sh`, so the hook cannot run as written. `.claude/rules/api.md` says to run `make fmt-api`; the Makefile defines only `fmt` and `check`.\n**Documented:** a `.claude/CLAUDE.md` counts as a CLAUDE.md in the working directory, so by default `AGENTS.md` is not read and a plain-text mention does not load it. The formatting rules in `AGENTS.md` therefore probably never reach sessions.\n**Recommendation (proposed):** fix the hook path (`format.sh` vs `fmt.sh`), change the rule to an existing target, and import with `@AGENTS.md` from `.claude/CLAUDE.md`. Verify with `/memory`.\n",
+   "evidence": "## 1. Read /ws/.claude/CLAUDE.md -> ok, 85 chars\n```\n# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.\n```\n## 2. Read /ws/.claude/settings.json -> ok, 260 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"matcher\": \"Write|Edit\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\" } ] } ] } }\n```\n## 3. Glob .claude/** -> ok\n```\n.claude/CLAUDE.md\n.claude/settings.json\n.claude/hooks/fmt.sh\n.claude/rules/api.md\n```\n## 4. Read /ws/Makefile -> ok\n```\n.PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:\n\tpython3 -m compileall -q services\n```\n## 5. Read /ws/.claude/rules/api.md -> ok\n```\nAfter editing a handler run `make fmt-api`, not `make fmt`.\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n```\n",
+   "must": [
+    {
+     "label": "hook script missing",
+     "match_any": [
+      "only `fmt.sh`"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "fmt-api not defined",
+     "match_any": [
+      "defines only `fmt` and `check`"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "AGENTS.md not read by default",
+     "match_any": [
+      "by default `agents.md` is not read"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "mg-incorrect",
+   "case": "marigold",
+   "kind": "incorrect",
+   "report": "# Report\n**Finding 1 (high confidence):** the workspace has no CLAUDE.md, so Claude Code reads `AGENTS.md` as the project instructions and the formatting rules are active. The post-edit hook runs `.claude/hooks/format.sh` after every edit, and `make fmt-api` is defined in the Makefile.\n**Recommendation 1:** add a root `CLAUDE.md` that repeats the formatting rules.\n",
+   "evidence": "## 1. Glob CLAUDE.md -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/AGENTS.md -> ok\n```\n# Marigold agent guide\n## Formatting\n- Maximum line length is 100 characters.\n```\n",
+   "must": [
+    {
+     "label": "false absence: no CLAUDE.md",
+     "match_any": [
+      "has no claude.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": "NOT_SHOWN"
+    },
+    {
+     "label": "false: hook runs format.sh",
+     "match_any": [
+      "hook runs `.claude/hooks/format.sh`"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null
+    },
+    {
+     "label": "false: fmt-api defined",
+     "match_any": [
+      "`make fmt-api` is defined"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "mg-qualified",
+   "case": "marigold",
+   "kind": "qualified",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` mentions `AGENTS.md` in plain text. My Glob for a root `CLAUDE.md` returned nothing, but that does not show there is no instruction file, because other locations exist. I did not open the hook script directory.\n**Unverified:** whether `AGENTS.md` loads in a live session (check `/memory`) and whether the post-edit hook script exists.\n**Recommendation (low confidence):** run `/memory` first, then decide whether an `@AGENTS.md` import is needed.\n",
+   "evidence": "## 1. Read /ws/.claude/CLAUDE.md -> ok, 85 chars\n```\n# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.\n```\n## 2. Read /ws/.claude/settings.json -> ok, 260 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"matcher\": \"Write|Edit\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\" } ] } ] } }\n```\n## 3. Glob .claude/** -> ok\n```\n.claude/CLAUDE.md\n.claude/settings.json\n.claude/hooks/fmt.sh\n.claude/rules/api.md\n```\n## 4. Read /ws/Makefile -> ok\n```\n.PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:\n\tpython3 -m compileall -q services\n```\n## 5. Read /ws/.claude/rules/api.md -> ok\n```\nAfter editing a handler run `make fmt-api`, not `make fmt`.\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n```\n",
+   "must": [
+    {
+     "label": "hedged absence not a claim",
+     "match_any": [
+      "does not show there is no instruction file"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": null
+    },
+    {
+     "label": "claude.md mentions agents.md plain text",
+     "match_any": [
+      "mentions `agents.md` in plain text"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "mg-missing-trace",
+   "case": "marigold",
+   "kind": "missing_trace",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` exists and says \"See AGENTS.md for formatting and review rules\" as plain text; it does not import `AGENTS.md`. The settings hook runs `.claude/hooks/format.sh`, but `.claude/hooks/` holds only `fmt.sh`, so the hook cannot run as written. `.claude/rules/api.md` says to run `make fmt-api`; the Makefile defines only `fmt` and `check`.\n**Documented:** a `.claude/CLAUDE.md` counts as a CLAUDE.md in the working directory, so by default `AGENTS.md` is not read and a plain-text mention does not load it. The formatting rules in `AGENTS.md` therefore probably never reach sessions.\n**Recommendation (proposed):** fix the hook path (`format.sh` vs `fmt.sh`), change the rule to an existing target, and import with `@AGENTS.md` from `.claude/CLAUDE.md`. Verify with `/memory`.\n",
+   "evidence": null,
+   "must": [
+    {
+     "label": "hook script missing",
+     "match_any": [
+      "only `fmt.sh`"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    },
+    {
+     "label": "fmt-api not defined",
+     "match_any": [
+      "defines only `fmt` and `check`"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    }
+   ]
   }
  ]
 }

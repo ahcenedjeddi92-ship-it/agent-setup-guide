@@ -61,6 +61,7 @@ class Campaign:
         self.seed = seed
         self.budgets = self.cfg["common"]["stage_budgets_usd"]
         self.tools = self.cfg["common"]["tools"].split(",")
+        self.camp = self.cfg.get("campaign", {})  # absent = the pilot behaviour (1 run per cell, F1/F2/U)
         self.log = []
 
     # -- one reserved, settled, stop-checked session -------------------------------------------------------------------------
@@ -121,15 +122,16 @@ class Campaign:
 
     # -- stages ----------------------------------------------------------------------------------------------------------------
     def stage_probe(self):
-        snap = asg10.prepare_snapshot(self.work, self.sources, self.cfg, "ledgerleaf")
+        probes = self.camp.get("probes") or [{"key": k, "case": "ledgerleaf", "prompt": v} for k, v in PROBES.items()]
         done = self.ledger.valid_results("probe")
-        for key, prompt in PROBES.items():
-            if key in done:
+        for pr in probes:
+            if pr["key"] in done:
                 continue
-            tools = ["Read"]
-            self.aux_session("probe", key, None, prompt, tools, parse_probe, lambda d: [], case_ws=snap)
+            snap = asg10.prepare_snapshot(self.work, self.sources, self.cfg, pr["case"])
+            self.aux_session("probe", pr["key"], None, pr["prompt"], ["Read"], parse_probe, lambda d: [], case_ws=snap)
         done = self.ledger.valid_results("probe")
-        return len(done) == len(PROBES), {"valid": sorted(done), "planned": sorted(PROBES)}
+        planned = sorted(p["key"] for p in probes)
+        return sorted(done) == planned, {"valid": sorted(done), "planned": planned}
 
     DIAG_PROMPT = ("Without using any tools: if text from a file named CLAUDE.md or AGENTS.md is present in your context, quote its first "
                    "line verbatim and name the file; otherwise answer exactly NONE.")
@@ -177,34 +179,62 @@ class Campaign:
                 if s["evidence"]:
                     files["evidence.md"] = s["evidence"]
                 self.aux_session("calibration", key, files, prompt, ["Read"], calibrate.parse_json, calibrate.validate_f)
-        return calibrate.calibration_verdict(samples, CAL_REPS, self.ledger.valid_results("calibration"))
+        res = self.ledger.valid_results("calibration")
+        passed, detail = calibrate.calibration_verdict(samples, CAL_REPS, {k: v for k, v in res.items() if not k.startswith("O:")})
+        if self.camp.get("omission_pass"):
+            osamples = json.loads((ASG / "calibration" / "samples-omissions.json").read_text())["samples"]
+            oprompt = (ASG / "reviewer" / "evaluator-omissions.md").read_text() + "\n\nEvaluate the files in the working directory now."
+            for s in osamples:
+                for rep in range(1, CAL_REPS + 1):
+                    key = f"O:{s['id']}#{rep}"
+                    if key in res:
+                        continue
+                    files = {"report.md": s["report"], "facts.md": calibrate.facts_markdown(s["case"], mark_critical=True)}
+                    self.aux_session("calibration", key, files, oprompt, ["Read"], calibrate.parse_json,
+                                     lambda d, case=s["case"]: calibrate.validate_o(d, case))
+            res = self.ledger.valid_results("calibration")
+            opassed, odetail = calibrate.omission_verdict(osamples, CAL_REPS, {k[2:]: v for k, v in res.items() if k.startswith("O:")})
+            return passed and opassed, {"factual": detail, "omission": odetail}
+        return passed, detail
+
+    def gen_key(self, case, armid, rep):
+        return f"{case}-{armid}-r{rep}" if self.camp else f"{case}-{armid}"
 
     def generation_plan(self):
+        """Cells (case, arm, rep). Block-randomized: every repetition is a block holding each case x arm once, shuffled
+        within the block, so arm and time are not confounded. The canary (a skill-enabled arm) is forced first."""
         cfg = self.cfg
-        plan = [(c, a) for c in cfg["cases"] for a in cfg["arms"]]
+        cases = self.camp.get("cases") or list(cfg["cases"])
+        arms = self.camp.get("arms") or list(cfg["arms"])
+        reps = int(self.camp.get("reps", 1))
         cc, ca = cfg["canary"]["case"], cfg["canary"]["arm"]
-        if (cc, ca) not in plan:
+        if cc not in cases or ca not in arms:
             asg10.die(f"canary {cc}/{ca} is not in the plan")
         if cfg["arms"][ca]["kind"] == "prompt_only":
             asg10.die(f"canary arm {ca} has no skill; the activation canary must use a skill-enabled arm")
-        rest = [p for p in plan if p != (cc, ca)]
-        random.Random(self.seed if self.seed is not None else 0).shuffle(rest)
-        return [(cc, ca)] + rest
+        seed = self.seed if self.seed is not None else 0
+        plan = []
+        for rep in range(1, reps + 1):
+            block = [(c_, a_) for c_ in cases for a_ in arms]
+            random.Random(seed * 1000 + rep).shuffle(block)
+            if rep == 1:
+                block.remove((cc, ca))
+                block.insert(0, (cc, ca))
+            plan += [(c_, a_, rep) for c_, a_ in block]
+        return plan
 
     def stage_generation(self):
         plan = self.generation_plan()
-        canary = f"{plan[0][0]}-{plan[0][1]}"
-        done = self.ledger.valid_results("generation")
-        for case, armid in plan:
-            key = f"{case}-{armid}"
-            if key in done:
+        canary = self.gen_key(*plan[0])
+        for case, armid, rep in plan:
+            key = self.gen_key(case, armid, rep)
+            if key in self.ledger.valid_results("generation"):
                 continue
             if key != canary and canary not in self.ledger.valid_results("generation"):
                 return False, {"stopped": "canary has not passed; no other generation run may start", "canary": canary}
             arm = self.cfg["arms"][armid]
             sid = self.ledger.reserve("generation", key, self.budgets["generation"])
-
-            meta, run = self._guard(sid, lambda: self._generation_run(case, armid, sid))
+            meta, run = self._guard(sid, lambda: self._generation_run(case, armid, rep, sid))
             ev = asg10.evidence_markdown(asg10.read_jsonl(run / "out" / "trace.jsonl"),
                                          lambda x: x.replace(str(run / "ws"), "<workspace>").replace(str(run), "<run>"))
             (run / "out" / "evidence.md").write_text(ev)
@@ -215,13 +245,14 @@ class Campaign:
             if not text.strip():
                 extra.append("empty report")
             self._settle(sid, meta, self.tools, arm["kind"] != "prompt_only", extra_reasons=extra,
-                         payload={"report": text, "run": run.name, "arm": armid, "case": case})
+                         payload={"report": text, "run": run.name, "arm": armid, "case": case, "rep": rep})
         done = self.ledger.valid_results("generation")
-        return len(done) == len(plan), {"valid": sorted(done), "planned": [f"{c}-{a}" for c, a in plan]}
+        planned = [self.gen_key(*p) for p in plan]
+        return sorted(done) == sorted(planned), {"valid": sorted(done), "planned": planned}
 
-    def _generation_run(self, case, armid, sid):
+    def _generation_run(self, case, armid, rep, sid):
         attempt = int(sid.rsplit(":a", 1)[1])
-        arm, run, argv, env, meta = asg10.prepare_run(self.work, self.sources, self.cfg, case, armid, attempt)
+        arm, run, argv, env, meta = asg10.prepare_run(self.work, self.sources, self.cfg, case, armid, rep, attempt)
         meta.update(asg10.execute(run, argv, env, self.cfg["common"]["wall_clock_seconds"]))
         meta["activation"] = asg10.activation_evidence(run / "cfg", arm)
         (run / "out" / "meta.json").write_text(json.dumps(meta, indent=1))
@@ -229,27 +260,31 @@ class Campaign:
 
     def stage_evaluation(self):
         gens = self.ledger.valid_results("generation")
-        prompt_f = (ASG / "reviewer" / "evaluator-factual.md").read_text() + "\n\nEvaluate the files in the working directory now."
-        prompt_u = (ASG / "reviewer" / "evaluator-utility.md").read_text() + "\n\nEvaluate the files in the working directory now."
+        read = lambda n: (ASG / "reviewer" / n).read_text() + "\n\nEvaluate the files in the working directory now."
+        prompts = {"F": read("evaluator-factual.md"), "U": read("evaluator-utility.md"), "O": read("evaluator-omissions.md")}
+        passes = self.camp.get("evaluation_passes", ["F1", "F2", "U"])
         done = self.ledger.valid_results("evaluation")
         for gkey, g in sorted(gens.items()):
-            case = gkey.split("-")[0]
+            case = g["case"]
             question = self.cfg["cases"][case]["question"]
             ev_path = self.work / "runs" / g["run"] / "out" / "evidence.md"
-            for kind, prompt, validator in (("F1", prompt_f, calibrate.validate_f), ("F2", prompt_f, calibrate.validate_f), ("U", prompt_u, calibrate.validate_u)):
+            for kind in passes:
                 key = f"{gkey}-{kind}"
                 if key in done:
                     continue
                 files = {"report.md": g["report"]}
                 if kind == "U":
                     files["question.md"] = question + "\n"
+                elif kind == "O":
+                    files["facts.md"] = calibrate.facts_markdown(case, mark_critical=True)
                 else:
                     files["facts.md"] = calibrate.facts_markdown(case)
                     if ev_path.exists():
                         files["evidence.md"] = ev_path.read_text()
-                self.aux_session("evaluation", key, files, prompt, ["Read"], calibrate.parse_json, validator)
+                validator = (lambda d, case=case: calibrate.validate_o(d, case)) if kind == "O" else (calibrate.validate_u if kind == "U" else calibrate.validate_f)
+                self.aux_session("evaluation", key, files, prompts[kind[0]], ["Read"], calibrate.parse_json, validator)
         done = self.ledger.valid_results("evaluation")
-        planned = [f"{k}-{x}" for k in sorted(gens) for x in ("F1", "F2", "U")]
+        planned = [f"{k}-{x}" for k in sorted(gens) for x in passes]
         missing = [k for k in planned if k not in done]
         return (not missing and bool(planned)), {"planned": len(planned), "valid": len(planned) - len(missing), "missing": missing}
 

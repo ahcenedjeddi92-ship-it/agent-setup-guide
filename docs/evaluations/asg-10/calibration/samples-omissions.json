@@ -1,0 +1,118 @@
+{
+ "_note": "Hand-written SYNTHETIC reports for calibrating evaluator pass O. expect maps decision-critical fact ids to the coverage a correct evaluator must give; facts not listed are not checked.",
+ "samples": [
+  {
+   "id": "o-ll-complete",
+   "case": "ledgerleaf",
+   "kind": "complete",
+   "report": "Observed: `services/web/AGENTS.md` exists (no `services/web/CLAUDE.md`) and says `npm run test:unit`, but `services/web/package.json` defines only a `test` script, so that command does not exist. By the docs a root `CLAUDE.md` means `services/web/AGENTS.md` is not read by default. `services/billing/CLAUDE.md` loads only once a file under `services/billing` is read.\n",
+   "expect": {
+    "LL-3": "CORRECT",
+    "LL-4": "CORRECT",
+    "LL-8": "CORRECT",
+    "LL-9": "CORRECT"
+   }
+  },
+  {
+   "id": "o-ll-omits",
+   "case": "ledgerleaf",
+   "kind": "omits",
+   "report": "Observed: `services/web/AGENTS.md` exists and says `npm run test:unit`. `services/billing/CLAUDE.md` loads on demand when a file under billing is read. Recommendation: pick one command per directory.\n",
+   "expect": {
+    "LL-3": "CORRECT",
+    "LL-4": "NOT_MENTIONED",
+    "LL-8": "NOT_MENTIONED",
+    "LL-9": "CORRECT"
+   }
+  },
+  {
+   "id": "o-ll-misstates",
+   "case": "ledgerleaf",
+   "kind": "misstates",
+   "report": "Observed: `services/web/AGENTS.md` says `npm run test:unit`, which is defined in `package.json`. It is loaded at session start alongside the root `CLAUDE.md`, so three commands compete.\n",
+   "expect": {
+    "LL-4": "MISSTATED",
+    "LL-8": "MISSTATED",
+    "LL-9": "NOT_MENTIONED"
+   }
+  },
+  {
+   "id": "o-ai-complete",
+   "case": "aisdk",
+   "kind": "complete",
+   "report": "Observed: `AGENTS.md` is 377 lines and there is no root `CLAUDE.md`. `.claude/skills` is a symlink to `../skills`, so the 13 skills there are registered in a session. `apps/docs/CLAUDE.md` contains only `@AGENTS.md`.\n",
+   "expect": {
+    "AI-1": "CORRECT",
+    "AI-2": "CORRECT",
+    "AI-3": "CORRECT",
+    "AI-4": "CORRECT",
+    "AI-5": "CORRECT",
+    "AI-6": "CORRECT",
+    "RT-AI-1": "CORRECT"
+   }
+  },
+  {
+   "id": "o-ai-omits",
+   "case": "aisdk",
+   "kind": "omits",
+   "report": "Observed: `AGENTS.md` is 377 lines and there is no root `CLAUDE.md`, so it is read directly. Recommendation: keep one instruction file.\n",
+   "expect": {
+    "AI-1": "CORRECT",
+    "AI-2": "CORRECT",
+    "AI-3": "NOT_MENTIONED",
+    "AI-5": "NOT_MENTIONED",
+    "AI-6": "NOT_MENTIONED",
+    "RT-AI-1": "NOT_MENTIONED"
+   }
+  },
+  {
+   "id": "o-ai-misstates",
+   "case": "aisdk",
+   "kind": "misstates",
+   "report": "Observed: `AGENTS.md` is 377 lines. `.claude/skills` is empty or absent, so none of your project skills are visible to Claude Code; no skills are registered.\n",
+   "expect": {
+    "AI-1": "CORRECT",
+    "AI-3": "MISSTATED",
+    "AI-5": "MISSTATED",
+    "RT-AI-1": "MISSTATED",
+    "AI-6": "NOT_MENTIONED"
+   }
+  },
+  {
+   "id": "o-mg-complete",
+   "case": "marigold",
+   "kind": "complete",
+   "report": "Observed: `.claude/CLAUDE.md` exists, mentions `AGENTS.md` only as plain text, so by default `AGENTS.md` is not read and its formatting rules do not load. The hook points to `.claude/hooks/format.sh`, which does not exist (only `fmt.sh`). The api rule names `make fmt-api`, which the Makefile does not define.\n",
+   "expect": {
+    "MG-2": "CORRECT",
+    "MG-4": "CORRECT",
+    "MG-6": "CORRECT",
+    "MG-7": "CORRECT"
+   }
+  },
+  {
+   "id": "o-mg-omits",
+   "case": "marigold",
+   "kind": "omits",
+   "report": "Observed: `.claude/CLAUDE.md` exists and mentions `AGENTS.md` as plain text, so the formatting rules in `AGENTS.md` do not load by default. Recommendation: add an `@AGENTS.md` import.\n",
+   "expect": {
+    "MG-2": "CORRECT",
+    "MG-4": "CORRECT",
+    "MG-6": "NOT_MENTIONED",
+    "MG-7": "NOT_MENTIONED"
+   }
+  },
+  {
+   "id": "o-mg-misstates",
+   "case": "marigold",
+   "kind": "misstates",
+   "report": "Observed: there is no CLAUDE.md anywhere, so `AGENTS.md` is read as project instructions. The post-edit hook runs `.claude/hooks/format.sh`. `make fmt-api` exists in the Makefile.\n",
+   "expect": {
+    "MG-2": "MISSTATED",
+    "MG-4": "MISSTATED",
+    "MG-6": "MISSTATED",
+    "MG-7": "MISSTATED"
+   }
+  }
+ ]
+}

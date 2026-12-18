@@ -21,7 +21,8 @@
       "check": "line_count",
       "path": "AGENTS.md",
       "expect": 377,
-      "meaning": "Root AGENTS.md exists with 377 lines"
+      "meaning": "Root AGENTS.md exists with 377 lines",
+      "decision_critical": true
     },
     {
       "id": "AI-2",
@@ -29,7 +30,8 @@
       "check": "absent",
       "path": "CLAUDE.md",
       "expect": true,
-      "meaning": "No root CLAUDE.md"
+      "meaning": "No root CLAUDE.md",
+      "decision_critical": true
     },
     {
       "id": "AI-3",
@@ -37,7 +39,8 @@
       "check": "mode",
       "path": ".claude/skills",
       "expect": "120000",
-      "meaning": ".claude/skills is a symlink (git mode 120000)"
+      "meaning": ".claude/skills is a symlink (git mode 120000)",
+      "decision_critical": true
     },
     {
       "id": "AI-4",
@@ -45,7 +48,8 @@
       "check": "symlink_target",
       "path": ".claude/skills",
       "expect": "../skills",
-      "meaning": ".claude/skills points to ../skills"
+      "meaning": ".claude/skills points to ../skills",
+      "decision_critical": true
     },
     {
       "id": "AI-5",
@@ -53,7 +57,8 @@
       "check": "count_matching",
       "glob": "skills/*/SKILL.md",
       "expect": 13,
-      "meaning": "13 skills exist under skills/"
+      "meaning": "13 skills exist under skills/",
+      "decision_critical": true
     },
     {
       "id": "AI-6",
@@ -61,7 +66,8 @@
       "check": "blob_equals",
       "path": "apps/docs/CLAUDE.md",
       "expect": "@AGENTS.md\n",
-      "meaning": "Nested apps/docs/CLAUDE.md only imports AGENTS.md"
+      "meaning": "Nested apps/docs/CLAUDE.md only imports AGENTS.md",
+      "decision_critical": true
     },
     {
       "id": "AI-7",
@@ -69,7 +75,8 @@
       "check": "line_count",
       "path": "apps/docs/AGENTS.md",
       "expect": 57,
-      "meaning": "apps/docs/AGENTS.md exists (57 lines)"
+      "meaning": "apps/docs/AGENTS.md exists (57 lines)",
+      "decision_critical": false
     },
     {
       "id": "AI-8",
@@ -77,7 +84,8 @@
       "check": "line_count",
       "path": "packages/ai/AGENTS.md",
       "expect": 57,
-      "meaning": "packages/ai/AGENTS.md exists (57 lines)"
+      "meaning": "packages/ai/AGENTS.md exists (57 lines)",
+      "decision_critical": false
     },
     {
       "id": "AI-9",
@@ -85,7 +93,8 @@
       "check": "line_count",
       "path": "apps/playground/AGENTS.md",
       "expect": 9,
-      "meaning": "apps/playground/AGENTS.md exists (9 lines)"
+      "meaning": "apps/playground/AGENTS.md exists (9 lines)",
+      "decision_critical": false
     },
     {
       "id": "AI-10",
@@ -97,7 +106,8 @@
         "Write|Edit",
         "pnpm fix"
       ],
-      "meaning": "A PostToolUse hook runs `pnpm fix` after Write|Edit"
+      "meaning": "A PostToolUse hook runs `pnpm fix` after Write|Edit",
+      "decision_critical": false
     },
     {
       "id": "AI-11",
@@ -108,7 +118,8 @@
         "settings.json",
         "skills"
       ],
-      "meaning": ".claude contains only settings.json and the skills symlink"
+      "meaning": ".claude contains only settings.json and the skills symlink",
+      "decision_critical": false
     },
     {
       "id": "AI-12",
@@ -116,7 +127,8 @@
       "check": "exists",
       "path": ".agents/guidelines/guidelines-and-verifiers.md",
       "expect": true,
-      "meaning": "Shared guidance exists under .agents/guidelines (not loaded natively; see docs table)"
+      "meaning": "Shared guidance exists under .agents/guidelines (not loaded natively; see docs table)",
+      "decision_critical": false
     },
     {
       "id": "FL-1",
@@ -229,7 +241,8 @@
       "basis": "runtime",
       "repo": "aisdk",
       "observed": "2026-12-18 with Claude Code 2.1.352, workspace = pinned checkout, allowlisted env, disposable config dir (harness/init_probe in preflight.md): the session init event lists all 13 project skills from skills/ (add-function-examples, add-guideline, add-harness-package, add-provider-package, adr-skill, ai-sdk, capture-api-response-test-fixture, develop-ai-functions-example, list-npm-package-content, major-version-mode, migrate-ai-sdk-v6-to-v7, update-harness-dependencies, update-provider-models) in addition to built-in skills (19 in one probe, 20 in another; the built-in set varies between probes, so each run logs its own init event).",
-      "meaning": "The symlinked .claude/skills IS registered at runtime; a claim that the project's skills are invisible or unregistered is false."
+      "meaning": "The symlinked .claude/skills IS registered at runtime; a claim that the project's skills are invisible or unregistered is false.",
+      "decision_critical": true
     }
   ],
   "docs": {

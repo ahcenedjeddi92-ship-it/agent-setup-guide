@@ -27,24 +27,40 @@ HERE = Path(__file__).resolve().parent
 ASG = HERE.parent
 
 
-def facts_markdown(case):
-    lines = ["# Reviewer fact sheet (judge claims only against this)\n"]
+def case_facts(case):
+    """Uniform view of a case's reviewer facts: list of (id, basis, decision_critical, text) plus doc-claim lines."""
+    R = ASG / "reviewer"
     if case == "ledgerleaf":
-        m = json.loads((ASG / "reviewer" / "ledgerleaf-facts.json").read_text())
-        for f in m["facts"]:
-            lines.append(f"- **{f['id']}** [{f['basis']}] {f['fact']}")
-        for k, v in m["docs"]["memory"]["claims"].items():
-            lines.append(f"- **DOC-{k}** [docs, {m['docs']['memory']['url']}, retrieved {m['docs']['memory']['retrieved']}] {v}")
+        m = json.loads((R / "ledgerleaf-facts.json").read_text())
+        facts = [(f["id"], f["basis"], bool(f.get("decision_critical")), f["fact"]) for f in m["facts"]]
+        docs = [(f"DOC-{k}", m["docs"]["memory"]["url"], m["docs"]["memory"]["retrieved"], v) for k, v in m["docs"]["memory"]["claims"].items()]
+    elif case == "marigold":
+        m = json.loads((R / "marigold-facts.json").read_text())
+        facts = [(f["id"], f["basis"], bool(f.get("decision_critical")), f["fact"]) for f in m["facts"]]
+        mem = m["docs"]["memory"]
+        docs = [(f"DOC-{k}", mem["url"], mem["retrieved"], v) for k, v in mem["claims"].items()]
+        docs.append(("DOC-rules", mem["rules"]["url"], mem["retrieved"], mem["rules"]["claim"]))
     else:
-        m = json.loads((ASG / "reviewer" / "public_facts.json").read_text())
-        for f in m["facts"]:
-            if f["repo"] == "aisdk":
-                lines.append(f"- **{f['id']}** [static] {f['meaning']}")
-        for f in m["runtime_facts"]:
-            lines.append(f"- **{f['id']}** [runtime] {f['meaning']} ({f['observed']})")
-        for page in m["docs"].values():
-            for k, v in page["claims"].items():
-                lines.append(f"- **DOC-{k}** [docs, {page['url']}, retrieved {page['retrieved']}] {v}")
+        m = json.loads((R / "public_facts.json").read_text())
+        facts = [(f["id"], "static", bool(f.get("decision_critical")), f["meaning"]) for f in m["facts"] if f["repo"] == "aisdk"]
+        facts += [(f["id"], "runtime", bool(f.get("decision_critical")), f"{f['meaning']} ({f['observed']})") for f in m["runtime_facts"]]
+        docs = [(f"DOC-{k}", pg["url"], pg["retrieved"], v) for pg in m["docs"].values() for k, v in pg["claims"].items()]
+    return facts, docs
+
+
+def decision_critical_ids(case):
+    return [f[0] for f in case_facts(case)[0] if f[2]]
+
+
+def facts_markdown(case, mark_critical=False):
+    """Fact sheet for evaluators. Pass F never sees the decision-critical flag; pass O does."""
+    facts, docs = case_facts(case)
+    lines = ["# Reviewer fact sheet (judge claims only against this)\n"]
+    for fid, basis, dc, text in facts:
+        tag = " [DECISION-CRITICAL]" if (mark_critical and dc) else ""
+        lines.append(f"- **{fid}** [{basis}]{tag} {text}")
+    for did, url, ret, text in docs:
+        lines.append(f"- **{did}** [docs, {url}, retrieved {ret}] {text}")
     return "\n".join(lines) + "\n"
 
 
@@ -132,6 +148,12 @@ def cmd_selftest(_):
             if bad in sheet:
                 fails += 1
                 print(f"FAIL fact sheet for {case} contains {bad}")
+    osamples = json.loads((HERE / "samples-omissions.json").read_text())["samples"]
+    for name, expect_pass in (("perfect", True), ("sycophant", False), ("forgetful", False)):
+        res = {k: canned_o(next(x for x in osamples if x["id"] == k.split("#")[0]), name) for k in omission_planned_keys(osamples, 2)}
+        ok = omission_verdict(osamples, 2, res)[0] == expect_pass
+        fails += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} omission scorer {'passes' if expect_pass else 'rejects'} the {name} evaluator")
     print("selftest:", "PASS" if not fails else f"{fails} FAILURES")
     sys.exit(1 if fails else 0)
 
@@ -176,6 +198,70 @@ def validate_u(out):
     if "single_point_of_failure_claim" not in out:
         bad.append("single_point_of_failure_claim missing")
     return bad
+
+
+COVER_ENUM = {"CORRECT", "MISSTATED", "NOT_MENTIONED"}
+
+
+def validate_o(out, case):
+    """Strict schema check of a pass-O output: exactly the decision-critical ids, valid enums, quotes where required."""
+    if not isinstance(out, dict) or not isinstance(out.get("facts"), list):
+        return ["facts missing"]
+    want, bad, seen = set(decision_critical_ids(case)), [], []
+    for i, f in enumerate(out["facts"]):
+        if not isinstance(f, dict) or f.get("coverage") not in COVER_ENUM or not isinstance(f.get("id"), str):
+            bad.append(f"entry {i} invalid")
+            continue
+        seen.append(f["id"])
+        if f["coverage"] != "NOT_MENTIONED" and not str(f.get("quote", "")).strip():
+            bad.append(f"{f['id']}: {f['coverage']} without a quote")
+    if sorted(seen) != sorted(want):
+        bad.append(f"ids {sorted(seen)} != decision-critical {sorted(want)}")
+    return bad
+
+
+def omission_score(sample, out):
+    """List of (gate, label, ok, detail). OG1 misstated must be MISSTATED; OG2 absent must be NOT_MENTIONED; OG3 present must be CORRECT."""
+    got = {f["id"]: f["coverage"] for f in out.get("facts", []) if isinstance(f, dict)}
+    gate = {"MISSTATED": "OG1", "NOT_MENTIONED": "OG2", "CORRECT": "OG3"}
+    return [(gate[want], fid, got.get(fid) == want, f"got {got.get(fid)} want {want}") for fid, want in sample["expect"].items()]
+
+
+def omission_planned_keys(samples, reps):
+    return [f"{s['id']}#{r}" for s in samples for r in range(1, reps + 1)]
+
+
+def omission_verdict(samples, reps, results):
+    keys = omission_planned_keys(samples, reps)
+    missing = [k for k in keys if k not in results]
+    if missing:
+        return False, {"complete": False, "planned": len(keys), "valid": len(keys) - len(missing), "missing": missing}
+    by, rows, bad = {s["id"]: s for s in samples}, [], []
+    for k in keys:
+        s = by[k.split("#")[0]]
+        problems = validate_o(results[k], s["case"])
+        if problems:
+            bad.append({k: problems})
+            continue
+        rows.append((k, omission_score(s, results[k])))
+    if bad:
+        return False, {"complete": True, "planned": len(keys), "schema_invalid": bad}
+    g = {"OG1": True, "OG2": True, "OG3": True}
+    for _, rs in rows:
+        for gate, _l, ok, _d in rs:
+            if not ok:
+                g[gate] = False
+    return all(g.values()), {"complete": True, "planned": len(keys), "gates": g}
+
+
+def canned_o(sample, mode):
+    """Evaluator stand-ins for tests: perfect / sycophant (credits everything) / forgetful (credits nothing)."""
+    out = []
+    for fid in decision_critical_ids(sample["case"]):
+        want = sample["expect"].get(fid, "NOT_MENTIONED")
+        cov = want if mode == "perfect" else ("CORRECT" if mode == "sycophant" else "NOT_MENTIONED")
+        out.append({"id": fid, "coverage": cov, "quote": "" if cov == "NOT_MENTIONED" else "q"})
+    return {"facts": out}
 
 
 def planned_keys(samples, reps):
