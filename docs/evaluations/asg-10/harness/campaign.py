@@ -207,6 +207,8 @@ class Campaign:
         cases = self.camp.get("cases") or list(cfg["cases"])
         arms = self.camp.get("arms") or list(cfg["arms"])
         reps = int(self.camp.get("reps", 1))
+        by_case = {k: int(v) for k, v in (self.camp.get("reps_by_case") or {}).items()}
+        top = max([reps] + list(by_case.values()))
         cc, ca = cfg["canary"]["case"], cfg["canary"]["arm"]
         if cc not in cases or ca not in arms:
             asg10.die(f"canary {cc}/{ca} is not in the plan")
@@ -214,8 +216,8 @@ class Campaign:
             asg10.die(f"canary arm {ca} has no skill; the activation canary must use a skill-enabled arm")
         seed = self.seed if self.seed is not None else 0
         plan = []
-        for rep in range(1, reps + 1):
-            block = [(c_, a_) for c_ in cases for a_ in arms]
+        for rep in range(1, top + 1):
+            block = [(c_, a_) for c_ in cases if rep <= by_case.get(c_, reps) for a_ in arms]
             random.Random(seed * 1000 + rep).shuffle(block)
             if rep == 1:
                 block.remove((cc, ca))

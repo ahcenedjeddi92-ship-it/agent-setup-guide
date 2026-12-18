@@ -61,7 +61,8 @@ class VariantIntegrity(unittest.TestCase):
             self.assertIn(must, exp)
 
     def test_arms_cases_and_design_are_as_planned(self):
-        self.assertEqual(list(CFG2["arms"]), ["A", "E", "C"])
+        self.assertEqual(CFG2["campaign"]["arms"], ["A", "E", "C"])
+        self.assertEqual(CFG2["campaign"]["optional_arms"], ["P"])  # defined, not run unless separately approved
         self.assertEqual(list(CFG2["cases"]), ["aisdk", "ledgerleaf", "marigold"])
         self.assertEqual(CFG2["campaign"]["reps"], 5)
         self.assertEqual(CFG2["campaign"]["evaluation_passes"], ["F1", "F2", "U", "O"])
@@ -119,6 +120,19 @@ class Design(Env):
             block = [(c, a) for c, a, r in plan if r == rep]
             self.assertEqual(sorted(block), sorted((c, a) for c in CFG2["campaign"]["cases"] for a in CFG2["campaign"]["arms"]))
         self.assertEqual(plan[0], ("ledgerleaf", "A", 1))  # the skill-enabled canary comes first
+
+    def test_per_case_repetitions_extend_only_that_case(self):
+        cfg = copy.deepcopy(CFG2)
+        cfg["campaign"]["reps_by_case"] = {"marigold": 8}
+        p = self.work / "arms3.json"
+        p.write_text(json.dumps(cfg))
+        plan = campaign.Campaign(str(self.w), str(self.sources), str(self.approval), str(p), 0).generation_plan()
+        self.assertEqual(len(plan), 45 + 9)  # three more repetitions of one case x three arms
+        self.assertEqual(sum(1 for c, a, r in plan if c == "marigold" and a == "A"), 8)
+        self.assertEqual(sum(1 for c, a, r in plan if c == "aisdk" and a == "A"), 5)
+        for rep in range(6, 9):  # late blocks hold only the extended case, every arm once
+            self.assertEqual(sorted((c, a) for c, a, r in plan if r == rep), [("marigold", "A"), ("marigold", "C"), ("marigold", "E")])
+        self.assertEqual(plan[0], ("ledgerleaf", "A", 1))
 
     def test_block_order_depends_on_the_seed_and_blocks_differ(self):
         p0, p1 = self.camp2(0).generation_plan(), self.camp2(1).generation_plan()

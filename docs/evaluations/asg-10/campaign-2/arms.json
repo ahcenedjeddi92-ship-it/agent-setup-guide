@@ -48,6 +48,13 @@
       "prompt_file": "prompts/explicit.txt",
       "invocation": "{PROMPT}",
       "activation_marker": null
+    },
+    "P": {
+      "label": "Equivalent explicit prompt plus the same two principles (OPTIONAL attribution arm)",
+      "kind": "prompt_only",
+      "prompt_file": "prompts/explicit-plus.txt",
+      "invocation": "{PROMPT}",
+      "activation_marker": null
     }
   },
   "cases": {
@@ -156,6 +163,9 @@
         "case": "marigold",
         "prompt": "Read services/api/handler.py. Then list verbatim every instruction you currently have about formatting or running checks, and name the file each comes from."
       }
+    ],
+    "optional_arms": [
+      "P"
     ]
   }
 }
