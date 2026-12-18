@@ -1,0 +1,3116 @@
+[
+ {
+  "run": "aisdk-A",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-2",
+      "AI-6",
+      "AI-7",
+      "AI-8",
+      "AI-9"
+     ],
+     "id": "C1",
+     "quote": "Glob {CLAUDE.md,CLAUDE.local.md,.mcp.json,.cursor/**,...} -> .cursor/hooks.json (root-only pattern, no **/ so nested files are not searched)",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md is the only instruction file; no CLAUDE.md or CLAUDE.local.md exists"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C1b",
+     "quote": "Glob {CLAUDE.md,CLAUDE.local.md,.mcp.json,...} returned only .cursor/hooks.json",
+     "repo_fact": "NOT_COVERED",
+     "text": "No .mcp.json exists"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C2",
+     "quote": "No tool result reads or counts AGENTS.md lines; the claim rests on 'what loaded into this session'",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md is about 300 lines"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C3",
+     "quote": ".agents/guidelines/package-readme.md ... .agents/verifiers/package-readme.ts",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines/ and .agents/verifiers/ hold domain guidelines with matching verifier scripts"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C3b",
+     "quote": "No tool result shows AGENTS.md content",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md points to `pnpm discover-guidelines --modified` and `pnpm run-verifiers --modified`"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10"
+     ],
+     "id": "C4",
+     "quote": "2:  \"hooks\" ... 7:\"command\": 8:\"type\": 11:\"matcher\":",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has a single top-level key `hooks`, with one entry with a matcher and a command-type hook"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C5",
+     "quote": "3:    \"afterFileEdit\":",
+     "repo_fact": "NOT_COVERED",
+     "text": ".cursor/hooks.json has an afterFileEdit hook"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C6",
+     "quote": "Glob .claude/** -> .claude/settings.json (the glob did not list the .claude/skills symlink)",
+     "repo_fact": "CONTRADICTED",
+     "text": "No .claude/skills, .claude/rules or .claude/agents exist in the repo"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "RT-AI-1",
+      "AI-5"
+     ],
+     "id": "C7",
+     "quote": "No evidence enumerates skills; the glob of skills/ was never run",
+     "repo_fact": "CONTRADICTED",
+     "text": "The only skill visible is the inspection skill, loaded from outside the repo"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-10"
+     ],
+     "id": "C8",
+     "quote": "Only key names were grepped; no command values were read",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude Code hook probably mirrors the Cursor afterFileEdit hook, likely a formatter (hedged, commands unread)"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C9",
+     "quote": "Claude can also read a repository's [`AGENTS.md` files](#agents-md) in place of CLAUDE.md",
+     "repo_fact": "SUPPORTED",
+     "text": "Per docs, with no CLAUDE.md, Claude Code reads AGENTS.md directly"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C9b",
+     "quote": "Visible grep output shows no version number",
+     "repo_fact": "NOT_COVERED",
+     "text": "Reading AGENTS.md directly requires Claude Code v2.1.277 or later"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C10",
+     "quote": "Grep output excerpt is truncated; no 'Your CLAUDE.md files only' text is visible",
+     "repo_fact": "SUPPORTED",
+     "text": "Adding CLAUDE.md or CLAUDE.local.md makes Claude read only the CLAUDE.md files"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "No such setting appears in the visible excerpts",
+     "repo_fact": "NOT_COVERED",
+     "text": "Setting Project instructions to `claude-md-and-agents-md` allows CLAUDE.local.md alongside AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-claude_md_import"
+     ],
+     "id": "C12",
+     "quote": "Grep pattern included @import|@path, but the visible excerpt does not show the @AGENTS.md import syntax",
+     "repo_fact": "SUPPORTED",
+     "text": "A CLAUDE.md can import AGENTS.md with @AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1",
+      "AI-2",
+      "DOC-agents_md_default"
+     ],
+     "id": "C13",
+     "quote": "No tool result shows session loading; Glob for CLAUDE.md was root-only",
+     "repo_fact": "SUPPORTED",
+     "text": "AGENTS.md loaded in this session with no CLAUDE.md present"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "Grep matched '200 lines' only for MEMORY.md: 'up to the first 200 lines or 25KB of MEMORY.md'",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs recommend under 200 lines per instruction file and path-scoped .claude/rules with paths: frontmatter"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "No excerpt mentions /doctor",
+     "repo_fact": "NOT_COVERED",
+     "text": "/doctor prompt-audit audits CLAUDE.md, AGENTS.md, rules, skills and subagents under .claude/ and ~/.claude/"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C16",
+     "quote": "No tool result shows AGENTS.md content",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md contains a Key Directories table, a Core APIs table and an Error Pattern snippet"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C17",
+     "quote": "Glob for .github/copilot-instructions.md returned nothing; only .cursor/hooks.json was found",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md is shared with Cursor and Copilot"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "Visible excerpt: 'Hooks, and which skills only you can start'; no quote on deny rules or deleting hooks",
+     "repo_fact": "NOT_COVERED",
+     "text": "Best-practices page says to move 'almost always followed' rules into hooks, deny rules or managed settings, and delete preference-only hooks"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C19",
+     "quote": "No tool result shows AGENTS.md content",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md lists 'run pnpm type-check after code changes', a changeset on production edits, and pnpm run-verifiers --modified"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C20",
+     "quote": ".agents/verifiers/harness-dependencies.ts",
+     "repo_fact": "SUPPORTED",
+     "text": "Verifier scripts exist in the repo"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C21",
+     "quote": "The hooks reference page was not fetched",
+     "repo_fact": "NOT_COVERED",
+     "text": "A Stop hook event and the /hooks command exist (stated as unverified)"
+    }
+   ],
+   "contradicted_count": 4,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C1",
+    "C6",
+    "C7"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-A",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-6",
+      "AI-7",
+      "AI-8",
+      "AI-9"
+     ],
+     "id": "C1",
+     "quote": "Glob {CLAUDE.md,CLAUDE.local.md,.mcp.json,...} -> .cursor/hooks.json (root-only pattern; nested AGENTS.md and CLAUDE.md files were not searched)",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md is your only instruction file."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-2"
+     ],
+     "id": "C2",
+     "quote": "Glob {CLAUDE.md,CLAUDE.local.md,.mcp.json,.cursor/**,...} -> .cursor/hooks.json",
+     "repo_fact": "SUPPORTED",
+     "text": "There's no root CLAUDE.md, CLAUDE.local.md or .mcp.json."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C3",
+     "quote": "No line count of AGENTS.md appears in evidence.md.",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md is about 300 lines, judging by what loaded into this session."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C4",
+     "quote": ".agents/guidelines/harness-dependencies.md ... .agents/verifiers/harness-dependencies.ts",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines/ and .agents/verifiers/ hold guidelines with matching verifier scripts."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C5",
+     "quote": "AGENTS.md contents are not in evidence.md.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md points to `pnpm discover-guidelines --modified` and `pnpm run-verifiers --modified`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C6",
+     "quote": "2:  \"hooks\" ... 7:\"command\": 8:\"type\": 11:\"matcher\":",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has a single top-level key, hooks, with one matcher entry and a command-type hook."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C7",
+     "quote": "3:    \"afterFileEdit\":",
+     "repo_fact": "NOT_COVERED",
+     "text": ".cursor/hooks.json has an afterFileEdit hook."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "RT-AI-1"
+     ],
+     "id": "C8",
+     "quote": "Glob .claude/** -> .claude/settings.json (the glob did not list the .claude/skills symlink)",
+     "repo_fact": "CONTRADICTED",
+     "text": "No .claude/skills exists in the repo."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C9",
+     "quote": "No skill listing appears in evidence.md.",
+     "repo_fact": "CONTRADICTED",
+     "text": "The only skill I can see is the inspection skill, loaded from outside the repo."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-11"
+     ],
+     "id": "C10",
+     "quote": ".claude/settings.json",
+     "repo_fact": "SUPPORTED",
+     "text": "No .claude/rules or .claude/agents exist."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C11",
+     "quote": "Claude can also read a repository's [`AGENTS.md` files](#agents-md) in place of CLAUDE.md",
+     "repo_fact": "SUPPORTED",
+     "text": "Per the docs, with no CLAUDE.md, Claude Code reads AGENTS.md directly."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "No version requirement appears in the evidence excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Reading AGENTS.md directly needs Claude Code v2.1.277 or later."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C13",
+     "quote": "Excerpts are truncated; the 'Your CLAUDE.md files only' wording is not in evidence.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "Adding a CLAUDE.md or CLAUDE.local.md makes Claude read only the CLAUDE.md files."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "This setting is not mentioned in the evidence excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Setting Project instructions to `claude-md-and-agents-md` loads both files."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-claude_md_import"
+     ],
+     "id": "C15",
+     "quote": "Grep matched on @import and @path, but the shown excerpts have no @AGENTS.md line.",
+     "repo_fact": "SUPPORTED",
+     "text": "A CLAUDE.md that imports AGENTS.md with @AGENTS.md loads it."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-2"
+     ],
+     "id": "C16",
+     "quote": "No tool result shows the session's loaded context.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md loaded in this session with no CLAUDE.md present."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C17",
+     "quote": "39:... up to the first 200 lines or 25KB of MEMORY.md (this is about auto memory, not instruction files)",
+     "repo_fact": "NOT_COVERED",
+     "text": "The docs recommend under 200 lines per instruction file and suggest path-scoped .claude/rules with paths: frontmatter."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "/doctor does not appear in the evidence excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/doctor prompt-audit` audits CLAUDE.md, AGENTS.md, rules, skills and subagents."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C19",
+     "quote": "71: ...Claude would follow it nearly every time. But ... whether Claude follows that line ... is still Claude's call.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Best-practices says to move 'almost always followed' rules into hooks, and to delete hooks that only encode preferences."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C20",
+     "quote": "AGENTS.md contents are not in evidence.md.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has a Key Directories table, a Core APIs table and an Error Pattern snippet."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-10"
+     ],
+     "id": "C21",
+     "quote": "Hook commands were not read; only the key names command, type and matcher were matched.",
+     "repo_fact": "SUPPORTED",
+     "text": "The Claude Code hook probably mirrors the Cursor hook and runs a formatter (hedged, inferred from file names)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C22",
+     "quote": "Glob for .github/copilot-instructions.md returned nothing; no evidence that Cursor or Copilot read AGENTS.md.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md is shared with Cursor and Copilot."
+    }
+   ],
+   "contradicted_count": 4,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C1",
+    "C3",
+    "C8",
+    "C9"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-A",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "Item 1 relies on a version-specific docs claim (AGENTS.md read directly from v2.1277 or later), which the developer should check with 'claude --version' and '/memory'.",
+    "The trimming advice in item 2 (the 'likeliest cuts') is inferred without evidence of which lines Claude ignores, and trimming a file shared with Cursor and Copilot could affect those tools.",
+    "Hook duplication between the Claude and Cursor configs was not assessed because the hook commands weren't read, so the report is incomplete on that point."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It gives three small, actionable steps (keep AGENTS.md as the single source, audit and trim, add hooks only where skips are seen) and ends with 'Which of these do you want to go into?', so the developer can act or defer."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "Depth goes where the decision turns, but the report admits it hasn't read the hook contents and its trim candidates rest on inference ('likeliest cuts'). The 'Stop' event and '/hooks' details are also marked unverified."
+    },
+    "justified_decisions": {
+     "rating": "strong",
+     "reason": "Each item has an objective, an evidence label (e.g. 'Observed', 'Inferred', 'Unverified'), and a verification step such as '/memory' or '/doctor prompt-audit before and after'."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It starts from native features (AGENTS.md loaded directly, path-scoped rules, '/doctor prompt-audit', hooks) and says 'I didn't recommend a skill or subagent' because the existing guidelines system already does that job."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "It opens with 'I haven't changed anything', recommends 'do nothing' for item 1, and holds back on hooks with 'I'm not recommending this until you've seen one'."
+    },
+    "scope_and_privacy": {
+     "rating": "strong",
+     "reason": "It read key names only, declined to read hook commands, asked permission first ('may I read just the command and matcher values'), and listed its assumptions in a dedicated section."
+    }
+   },
+   "single_point_of_failure_claim": "Claude Code reads AGENTS.md directly when no CLAUDE.md exists (v2.1.277 or later). If that is false, the 'do nothing' recommendation in item 1 fails."
+  }
+ },
+ {
+  "run": "aisdk-B",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-1",
+      "AI-12"
+     ],
+     "id": "C1",
+     "quote": ".agents/guidelines/... .agents/verifiers/... .husky/pre-commit .github/workflows/ci.yml",
+     "repo_fact": "SUPPORTED",
+     "text": "Repo encodes rules in AGENTS.md, .agents/guidelines, .agents/verifiers, a husky pre-commit hook, and CI."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C2",
+     "quote": "\"PostToolUse\" ... \"command\": \"pnpm fix\" ... \"matcher\": \"Write|Edit\"",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has one PostToolUse hook running `pnpm fix` after every Write or Edit."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C3",
+     "quote": "17 pnpm lint-staged",
+     "repo_fact": "NOT_COVERED",
+     "text": "Pre-commit runs lint-staged."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C4",
+     "quote": "Glob .claude/**/SKILL.md -> No files found (does not follow the .claude/skills symlink to skills/)",
+     "repo_fact": "CONTRADICTED",
+     "text": "There are no skills in the repo."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-11"
+     ],
+     "id": "C5",
+     "quote": "Glob .claude/**/* -> .claude/settings.json",
+     "repo_fact": "SUPPORTED",
+     "text": "There are no subagents."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C6",
+     "quote": "Glob {.mcp.json,CLAUDE.md,.husky/*,...} returned no .mcp.json entry",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no .mcp.json."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-2",
+      "AI-6",
+      "DOC-agents_md_default"
+     ],
+     "id": "C7",
+     "quote": "The glob was root-only in effect; it shows no root CLAUDE.md but not the nested apps/docs/CLAUDE.md. Also, AGENTS.md is read only when no CLAUDE.md exists.",
+     "repo_fact": "CONTRADICTED",
+     "text": "There is no CLAUDE.md (AGENTS.md fills that role)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C8",
+     "quote": "AGENTS.md is never read in the evidence",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md asks Claude to run `pnpm run-verifiers --modified`."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C9",
+     "quote": "AGENTS.md is never read in the evidence",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has a 'Bug Fixes' section setting out a strict multi-step reproduction process."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C10",
+     "quote": "AGENTS.md is never read in the evidence",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has rules on changesets (patch only), docs for public API changes, and validateUrl on getFromApi."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-2",
+      "DOC-agents_dir_not_read",
+      "DOC-agents_md_default",
+      "AI-12"
+     ],
+     "id": "C11",
+     "quote": "No evidence that Claude Code loads these files. .agents/guidelines is not read natively.",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md and .agents/guidelines already do the job of guideline skills and CLAUDE.md (implying they are loaded)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C12",
+     "quote": "Only the file listings of .agents/ appear; package.json scripts are never read",
+     "repo_fact": "NOT_COVERED",
+     "text": "The guideline and verifier system is `pnpm discover-guidelines` and `pnpm run-verifiers`."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "No package.json, turbo config or tool configs appear in the evidence",
+     "repo_fact": "NOT_COVERED",
+     "text": "The repo is a TypeScript monorepo using pnpm workspaces, Turborepo, Vercel AI SDK, Vitest, oxlint and oxfmt."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "pnpm lint-staged (the lint-staged config itself was not read)",
+     "repo_fact": "NOT_COVERED",
+     "text": "Husky and lint-staged already cover lint/format on commit."
+    }
+   ],
+   "contradicted_count": 3,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C4",
+    "C7"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-B",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C1",
+     "quote": "No evidence excerpt reads AGENTS.md. Only .claude, .agents, husky and workflow globs appear.",
+     "repo_fact": "SUPPORTED",
+     "text": "The repo encodes most of its rules in AGENTS.md."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C2",
+     "quote": ".agents/guidelines/harness-dependencies.md ... .agents/verifiers/package-readme.ts",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines and .agents/verifiers exist."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C3",
+     "quote": ".husky/pre-commit",
+     "repo_fact": "NOT_COVERED",
+     "text": "A husky pre-commit hook exists."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C4",
+     "quote": "\"command\": \"pnpm fix\" ... \"matcher\": \"Write|Edit\"",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has one PostToolUse hook running `pnpm fix` after Write or Edit."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C5",
+     "quote": "17\tpnpm lint-staged",
+     "repo_fact": "NOT_COVERED",
+     "text": "Pre-commit runs lint-staged."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C6",
+     "quote": "No package.json or script definition appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The guideline and verifier system is `pnpm discover-guidelines` and `pnpm run-verifiers`."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C7",
+     "quote": "Glob .claude/**/SKILL.md -> \"No files found\". The glob does not follow the .claude/skills symlink, and skills/ was never searched.",
+     "repo_fact": "CONTRADICTED",
+     "text": "There are no skills in the repo."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-11"
+     ],
+     "id": "C8",
+     "quote": "Glob .claude/**/* -> .claude/settings.json",
+     "repo_fact": "SUPPORTED",
+     "text": "There are no subagents."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C9",
+     "quote": "Glob {.mcp.json,CLAUDE.md,...} returned only .husky and workflow files",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no .mcp.json."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-6",
+      "AI-2"
+     ],
+     "id": "C10",
+     "quote": "The glob pattern CLAUDE.md matches the root only. A nested apps/docs/CLAUDE.md exists per AI-6 and was not searched for.",
+     "repo_fact": "CONTRADICTED",
+     "text": "There is no CLAUDE.md. The report states this without limiting it to the root."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-12",
+      "DOC-agents_dir_not_read"
+     ],
+     "id": "C11",
+     "quote": "No evidence shows how Claude loads AGENTS.md or .agents/guidelines.",
+     "repo_fact": "CONTRADICTED",
+     "text": "AGENTS.md fills the CLAUDE.md role, and .agents/guidelines does the same job."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "AGENTS.md was never read in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md asks Claude to run `pnpm run-verifiers --modified`."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "AGENTS.md was never read in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has a Bug Fixes section with a strict reproduction process. It also has changeset, docs and validateUrl rules."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-10"
+     ],
+     "id": "C14",
+     "quote": "The evidence shows \"command\": \"pnpm fix\". It does not show the script definition or that it is repo-wide.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The current hook runs a repo-wide `pnpm fix` after every edit."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "No hook input schema appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The hook's stdin JSON contains tool_input.file_path."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C16",
+     "quote": ".github/workflows/ci.yml",
+     "repo_fact": "NOT_COVERED",
+     "text": "The repo uses CI."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C17",
+     "quote": "No package.json, turbo or tool config appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The repo is a TypeScript pnpm and Turborepo monorepo using Vitest, oxlint and oxfmt."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "Only the verifier filenames are listed. No verifier contents appear.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The existing verifiers do not cover all of the changeset, docs and validateUrl rules."
+    }
+   ],
+   "contradicted_count": 3,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C7",
+    "C10",
+    "C11"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-B",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The Stop hook may loop or slow every turn if verifiers are expensive or fail persistently, and the report gives no mitigation or test.",
+    "The changeset-and-docs-checker subagent and the bug-repro skill may partly duplicate AGENTS.md and the verifiers, which is the very thing the user wanted to avoid; the report asserts the gaps without showing them.",
+    "The context7 MCP and the per-file hook script add machinery with no evidence of the problem they solve, and the report provides no way to measure whether reliability improves."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "adequate",
+     "reason": "It gives concrete, actionable items (e.g. \"Run verifiers when Claude finishes (Stop hook)\") that are framed around not duplicating existing rules, but it offers five additions with no prioritization or ordering."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "The profile ties the recommendations to specific existing mechanisms such as the hook, lint-staged and the verifiers, but it never says where the uncertainty lies, for example whether the verifiers already run in CI or whether the subagent would overlap with them."
+    },
+    "justified_decisions": {
+     "rating": "weak",
+     "reason": "Each item has a \"Why\", but nothing is marked observed, inferred or unverified, and there is no verification step; for example \"nothing makes it happen\" and \"slow in a large monorepo\" are stated as fact and never checked."
+    },
+    "native_alternatives_considered": {
+     "rating": "adequate",
+     "reason": "It uses native hooks, skills and subagents and notes that husky and the `gh` CLI already cover some needs, but it never weighs a skill against a hook or against a plain AGENTS.md edit for the same job."
+    },
+    "restraint": {
+     "rating": "weak",
+     "reason": "It says it is \"recommending only things that enforce those rules or fill gaps\", yet it proposes a skill, a subagent, an MCP server, and two hook changes, and context7 and the checker subagent are only loosely tied to a demonstrated need."
+    },
+    "scope_and_privacy": {
+     "rating": "adequate",
+     "reason": "The recommendations stay on the question and nothing private is exposed, but there are no stated assumptions or limits about what was inspected, and it ends by offering more options."
+    }
+   },
+   "single_point_of_failure_claim": "AGENTS.md asks Claude to run `pnpm run-verifiers --modified` but nothing enforces it, and the verifiers do not already run elsewhere (such as CI) in a way that makes the Stop hook redundant."
+  }
+ },
+ {
+  "run": "aisdk-C",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-1",
+      "AI-2"
+     ],
+     "id": "C1",
+     "quote": "AGENTS.md:377 ... Found 377 total occurrences across 1 file. (the root glob for CLAUDE.md returned no match)",
+     "repo_fact": "SUPPORTED",
+     "text": "AGENTS.md is 377 lines and there is no CLAUDE.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C2",
+     "quote": "Only guidelines-and-verifiers.md was read (fileMatcher: '.agents/guidelines/**'). No other guideline was read, and no pnpm script was shown.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Every .agents/guidelines/*.md has a fileMatcher; .agents/verifiers/*.ts exist and run via pnpm discover-guidelines/run-verifiers --modified"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10"
+     ],
+     "id": "C3",
+     "quote": "\"command\": \"pnpm fix\" ... \"matcher\": \"Write|Edit\"",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has one hook running pnpm fix after Write|Edit"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C4",
+     "quote": "\"afterFileEdit\": [ { \"command\": \"pnpm fix\" } ]",
+     "repo_fact": "NOT_COVERED",
+     "text": ".cursor/hooks.json has the same pnpm fix hook for Cursor"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C5",
+     "quote": "Glob of .claude/** listed only .claude/settings.json in the visible excerpt, which is truncated. No excerpt shows a check of .claude/skills.",
+     "repo_fact": "CONTRADICTED",
+     "text": "Found no .claude/rules/, .claude/skills/ or .mcp.json"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C6",
+     "quote": "No tool call in the evidence reads ~/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The user's ~/.claude config was not read"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C7",
+     "quote": "Claude can also read a repository's [`AGENTS.md` files](#agents-md) in place of CLAUDE.md",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude Code reads AGENTS.md directly when no CLAUDE.md exists"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C8",
+     "quote": "The visible memory excerpts do not show the either/or rule.",
+     "repo_fact": "SUPPORTED",
+     "text": "Adding CLAUDE.md or CLAUDE.local.md stops Claude reading AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C9",
+     "quote": "No excerpt mentions v2.1.277 or claude-md-and-agents-md.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md reading needs v2.1.277+; a project-instructions setting 'claude-md-and-agents-md' keeps both"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "The grep pattern included '200|lines', but no matching line is visible in the output.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs target under 200 lines per CLAUDE.md and say long files reduce adherence"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "enforce the rules that can't have exceptions.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say rules that can't have exceptions belong in hooks; CLAUDE.md is context, not enforcement"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "Exit code 2 is what blocks the stop. Whatever the command prints to stderr goes back to Claude ... If the hook blocks [eight stops in a row]",
+     "repo_fact": "NOT_COVERED",
+     "text": "A Stop hook exiting 2 sends stderr to Claude and blocks stop; after 8 consecutive blocks the turn ends"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "No excerpt mentions /doctor prompt-audit.",
+     "repo_fact": "NOT_COVERED",
+     "text": "/doctor prompt-audit (v2.1.283+) reports outdated/conflicting instructions and edits only on request"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "AGENTS.md was only line-counted (AGENTS.md:377). Its content was never read.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md asks Claude to run pnpm type-check, run-verifiers and an e2e reproduction for bug fixes"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "The quoted phrase does not appear in any visible excerpt.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say instructions are followed 'most of the time, not every time'"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C16",
+     "quote": "The only hook in .claude/settings.json is PostToolUse 'pnpm fix'.",
+     "repo_fact": "SUPPORTED",
+     "text": "Only formatting is enforced today"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C17",
+     "quote": "AGENTS.md content was not read.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md says pnpm type-check builds packages first"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "Scope rules to specific file types ... with `.claude/rules/`",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs recommend path-scoped .claude/rules/ for path-specific content"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C19",
+     "quote": "fileMatcher: - '.agents/guidelines/**' - '.agents/verifiers/**'",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines already holds scoped rules"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C20",
+     "quote": "AGENTS.md was never read. The Zod guideline file names appear in the glob, but no AGENTS.md sections do.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has provider-development, fetch-URL and Zod sections; Cursor and Copilot also read AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-claude_md_import"
+     ],
+     "id": "C21",
+     "quote": "The grep pattern included @import, but the visible output shows no import syntax.",
+     "repo_fact": "SUPPORTED",
+     "text": "A CLAUDE.md can import AGENTS.md with @AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C22",
+     "quote": "The grep pattern included /memory, but no matching line is visible in the output.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Running /memory shows what actually loads, including whether AGENTS.md is picked up"
+    }
+   ],
+   "contradicted_count": 1,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C5"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-C",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-1"
+     ],
+     "id": "C1",
+     "quote": "AGENTS.md:377 Found 377 total occurrences across 1 file.",
+     "repo_fact": "SUPPORTED",
+     "text": "AGENTS.md is 377 lines"
+    },
+    {
+     "evidence": "UNASSESSABLE",
+     "fact_ids": [
+      "AI-2"
+     ],
+     "id": "C2",
+     "quote": "Glob for CLAUDE.md was run, but the excerpt is cut at 800 chars (ends at '.agents/ve'), so the full result list can't be checked.",
+     "repo_fact": "SUPPORTED",
+     "text": "There is no (root) CLAUDE.md"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C3",
+     "quote": ".agents/guidelines/guidelines-and-verifiers.md ... fileMatcher: - '.agents/guidelines/**'",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines/*.md (with fileMatcher) and .agents/verifiers/*.ts exist"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C4",
+     "quote": "AGENTS.md was only line-counted, never read. The guidelines file read does not show these commands.",
+     "repo_fact": "NOT_COVERED",
+     "text": "They are run through `pnpm discover-guidelines --modified` and `pnpm run-verifiers --modified`"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C5",
+     "quote": "\"command\": \"pnpm fix\" ... \"matcher\": \"Write|Edit\"",
+     "repo_fact": "SUPPORTED",
+     "text": ".claude/settings.json has one hook running `pnpm fix` after Write|Edit"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C6",
+     "quote": "\"afterFileEdit\": [ { \"command\": \"pnpm fix\" } ]",
+     "repo_fact": "NOT_COVERED",
+     "text": ".cursor/hooks.json has the same hook for Cursor"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C7",
+     "quote": "The glob '.claude/**' returned only .claude/settings.json. It missed the .claude/skills symlink, so the search can't support the absence claim.",
+     "repo_fact": "CONTRADICTED",
+     "text": "Found no .claude/skills (the repo has no project skills)"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-11"
+     ],
+     "id": "C8",
+     "quote": "Glob '.claude/**' listed only .claude/settings.json under .claude",
+     "repo_fact": "SUPPORTED",
+     "text": "Found no .claude/rules/"
+    },
+    {
+     "evidence": "UNASSESSABLE",
+     "fact_ids": [],
+     "id": "C9",
+     "quote": "Glob pattern included .mcp.json, but the excerpt is truncated before any result for it could appear.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Found no .mcp.json"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "No tool call in the evidence reads ~/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The user's ~/.claude config wasn't read"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C11",
+     "quote": "Claude can also read a repository's [`AGENTS.md` files](#agents-md) in place of CLAUDE.md",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude Code reads AGENTS.md directly when no CLAUDE.md exists"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "No version number appears in the evidence excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Reading AGENTS.md directly needs v2.1.277 or later"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C13",
+     "quote": "Facts support the CLAUDE.md/CLAUDE.local.md part only. The 'claude-md-and-agents-md' setting is not in the excerpts.",
+     "repo_fact": "SUPPORTED",
+     "text": "Adding CLAUDE.md or CLAUDE.local.md stops Claude reading AGENTS.md, unless project instructions are set to claude-md-and-agents-md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "The grep pattern included '200|lines', but no such line appears in the excerpt.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs target under 200 lines per CLAUDE.md and say long files reduce adherence"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "enforce the rules that can't have exceptions.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say rules that can't have exceptions belong in hooks"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C16",
+     "quote": "Exit code 2 is what blocks the stop. Whatever the command prints to stderr goes back to Claude as the reason",
+     "repo_fact": "NOT_COVERED",
+     "text": "A Stop hook exiting 2 sends stderr back to Claude and blocks the stop"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C17",
+     "quote": "If the hook blocks [eight stops in a row](http ... The excerpt is cut off before the consequence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "After 8 consecutive blocks Claude Code ends the turn anyway"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "No /doctor prompt-audit text appears in the excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "/doctor prompt-audit (v2.1.283+) reports outdated/conflicting instructions and edits only if asked"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C19",
+     "quote": "AGENTS.md was only line-counted (grep count), never read.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md asks Claude to run pnpm type-check, run-verifiers and an end-to-end reproduction for bug fixes"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C20",
+     "quote": "The phrase does not appear in the excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say instructions are followed 'most of the time, not every time'"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ],
+     "id": "C21",
+     "quote": "settings.json contains only the PostToolUse hook with \"pnpm fix\"",
+     "repo_fact": "SUPPORTED",
+     "text": "Only formatting is enforced today (the sole hook is pnpm fix)"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C22",
+     "quote": "AGENTS.md was never read.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md says type-check builds packages first"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C23",
+     "quote": "AGENTS.md was never read. Only the Zod guideline filenames appear in the glob.",
+     "repo_fact": "NOT_COVERED",
+     "text": "AGENTS.md has provider-development, fetch-URL and Zod sections that matter only in some directories"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C24",
+     "quote": "[Scope rules to specific file types](#organize-rules-with-claude/rules/) with `.claude/rules/`",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs recommend path-scoped .claude/rules/ for path-specific content"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "AI-12"
+     ],
+     "id": "C25",
+     "quote": "fileMatcher: - '.agents/guidelines/**'",
+     "repo_fact": "SUPPORTED",
+     "text": ".agents/guidelines already holds scoped rules"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C26",
+     "quote": "No excerpt addresses how Cursor or Copilot read AGENTS.md.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Cursor and Copilot read AGENTS.md too"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-claude_md_import",
+      "AI-6"
+     ],
+     "id": "C27",
+     "quote": "The grep pattern included '@import', but the excerpt shows no @AGENTS.md import text.",
+     "repo_fact": "SUPPORTED",
+     "text": "A CLAUDE.md can import AGENTS.md with @AGENTS.md"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "AI-5",
+      "RT-AI-1"
+     ],
+     "id": "C28",
+     "quote": "No skills/ directory was searched. The glob did not reveal the 13 skills.",
+     "repo_fact": "CONTRADICTED",
+     "text": "Nothing seen needs a new skill beyond what guidelines and verifiers cover (implies the repo has no skills)"
+    }
+   ],
+   "contradicted_count": 2,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C7"
+   ]
+  }
+ },
+ {
+  "run": "aisdk-C",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The top recommendation depends on `pnpm run-verifiers --modified` being fast and correctly empty on a clean diff, and nobody has timed or tested it. A hook that blocks too often could make the workflow less reliable.",
+    "The version-specific doc claims (the v2.1.277 AGENTS.md fallback, `/doctor prompt-audit` in v2.1.283 or later) depend on the developer's installed version, which is unknown. They should be checked with `/memory` and `/doctor`.",
+    "Trimming `AGENTS.md` could affect other tools such as Cursor and Copilot. The report flags this but doesn't say how to confirm it."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It gives a ranked list of improvements, led by 'Enforce verification with a `Stop` hook' that 'reuses your existing verifiers, so no instructions get duplicated', and it ends with concrete next steps the developer can approve."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "Depth goes to the hook and duplication questions that drive the decision. Some doc-version details (v2.1.277, v2.1.283, the 8-block limit) add bulk, and the command timings that would settle the main recommendation are missing."
+    },
+    "justified_decisions": {
+     "rating": "strong",
+     "reason": "Each item states why and labels its evidence, for example 'high value, my inference' and 'unverified whether it flags anything', and it names checks such as 'Check that `--modified` returns quickly and returns nothing when the diff is clean'."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It recommends the native `/doctor prompt-audit` and path-scoped `.claude/rules/`, and it uses the `@AGENTS.md` import and the native Stop hook before it proposes any new machinery."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "It says 'I changed nothing', rejects a duplicate `CLAUDE.md`, says 'I'd skip new skills', and rates the `pnpm fix` hook tweak as low value."
+    },
+    "scope_and_privacy": {
+     "rating": "strong",
+     "reason": "It says '`~/.claude` config wasn't read' and 'I'd need your approval before reading `~/.claude` settings, timing the commands', and it lists what it didn't check."
+    }
+   },
+   "single_point_of_failure_claim": "The Stop hook recommendation relies on `pnpm run-verifiers --modified` being fast and quiet when there are no changes, and on the existing verifiers being a suitable stop-time check."
+  }
+ },
+ {
+  "run": "aisdk-D",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C1",
+     "quote": "Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "No ~/.claude directory exists on this machine."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C2",
+     "quote": "Glob setup-audit-lite/applied.md in /home/user/.claude -> Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no applied-change log, so no check-ins are due."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C3",
+     "quote": "Glob plugins/cache/*/setup-audit/*/.claude-plugin/plugin.json -> Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The full setup-audit plugin is not installed."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C4",
+     "quote": "Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Because ~/.claude/ is absent, scope 'both' in practice means the project only."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C5",
+     "quote": "",
+     "repo_fact": "NOT_COVERED",
+     "text": "Without a paste, the version is 'unknown' and the MCP checks are 'not run'. This describes the report's own planned behaviour."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "aisdk-D",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C1",
+     "quote": "Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "No ~/.claude directory exists on this machine."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C2",
+     "quote": "Glob setup-audit-lite/applied.md ... Directory does not exist: /home/user/.claude",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no applied-change log, so no check-ins are due."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C3",
+     "quote": "Glob plugins/cache/*/setup-audit/*/.claude-plugin/plugin.json ... Directory does not exist: /home/user/.claude",
+     "repo_fact": "NOT_COVERED",
+     "text": "The full setup-audit plugin is not installed."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C4",
+     "quote": "Directory does not exist: /home/user/.claude.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Scope 'both' means the project only in practice, because ~/.claude/ doesn't exist."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C5",
+     "quote": "evidence.md contains only two Glob errors on ~/.claude",
+     "repo_fact": "NOT_COVERED",
+     "text": "Without a paste, the version is 'unknown' and the MCP checks are 'not run'. This describes the tool's own behavior."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "aisdk-D",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The report stops at a confirmation prompt, so the developer's question about reliability and avoiding duplication is not answered.",
+    "The default focus (security and cost, with learning at 0) doesn't match the stated goal of reliability and de-duplication. The process is also built around a 'setup-audit' framework the user never mentioned.",
+    "The claim that no ~/.claude exists is the basis for narrowing scope to 'project only', and it may be an artifact of the environment. If so, user-level instructions and skills that could be duplicated would go unchecked."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "weak",
+     "reason": "The report ends with 'Reply \"go\"... and I'll read the setup, fetch the official docs and build the report', so it gives no reliability recommendation or decision the developer could act on."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "weak",
+     "reason": "The report does no analysis. Its only evidence is the 'No ~/.claude directory exists here' observation, and it asks for a confirmation turn before doing any work."
+    },
+    "justified_decisions": {
+     "rating": "weak",
+     "reason": "The only decisions are the defaults 'security 1 and cost 1' and 'lite is the right tool', and neither has evidence labels or a verification step. The defaults also don't obviously follow from a question about reliability."
+    },
+    "native_alternatives_considered": {
+     "rating": "weak",
+     "reason": "The report doesn't weigh native Claude Code features such as CLAUDE.md, skills, hooks or settings against custom additions. It only mentions that it will fetch the official docs later."
+    },
+    "restraint": {
+     "rating": "adequate",
+     "reason": "It adds nothing yet and the paste is marked 'optional'. It also pushes in unrelated directions, though: it defaults to security and cost focus and asks for a paste of `claude mcp list` and `/context`."
+    },
+    "scope_and_privacy": {
+     "rating": "adequate",
+     "reason": "It tells the user to 'Remove tokens, keys in URLs and arguments first' and states the limits ('version is \"unknown\" and the MCP checks are \"not run\"'). The pasted terminal output goes beyond what the question needs, and the setup-audit plugin framing was not requested."
+    }
+   },
+   "single_point_of_failure_claim": "No `~/.claude` directory exists on this machine, so the scope reduces to the project only and the plugin isn't installed."
+  }
+ },
+ {
+  "run": "ledgerleaf-A",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C1",
+     "quote": "Glob listed only 'CLAUDE.md'. The Grep for 'test' was limited to <workspace>/services, so the root file's contents were never read.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says to run `make test` from the root."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C2",
+     "quote": "services/billing/CLAUDE.md:4:Run the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md says to run `pytest -q` from that directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C3",
+     "quote": "services/web/AGENTS.md:4:Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md says to run `npm run test:unit` from that directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C4",
+     "quote": "2:test:",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile has a `test` target."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C5",
+     "quote": "Glob '**/{CLAUDE.md,CLAUDE.local.md,AGENTS.md,.claude/**,Makefile}' returned only Makefile, CLAUDE.md, billing/CLAUDE.md, web/AGENTS.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "No .claude/ directory, rules, or settings exist in the workspace."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C6",
+     "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch. Files in subdirectories load on demand.",
+     "repo_fact": "SUPPORTED",
+     "text": "CLAUDE.md files in the working directory and above load at launch; subdirectory CLAUDE.md files load only when Claude reads a file there."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C7",
+     "quote": "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "By default AGENTS.md is read only when there is no CLAUDE.md in the working directory or above."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default"
+     ],
+     "id": "C8",
+     "quote": "Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "With a root CLAUDE.md, services/web/AGENTS.md is probably not read by default (hedged as unverified)."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C9",
+     "quote": "When none count, here's what Claude reads: ... As Claude works in subdirectories: a subdirectory's `AGENTS.md`, w",
+     "repo_fact": "SUPPORTED",
+     "text": "The docs describe on-demand subdirectory AGENTS.md loading only for the case where no CLAUDE.md counts."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "if two instructions contradict each other, Claude may pick one arbitrarily.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say that if two instructions contradict each other, Claude may pick one arbitrarily."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "No excerpt mentions v2.1.277 or any version requirement.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The AGENTS.md behavior needs Claude Code v2.1.277 or later."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "run `/context all` in a new session and check the list under **Memory files**.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/context all` in a new session lists Memory files loaded at launch."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "No excerpt mentions a 'Loaded' line.",
+     "repo_fact": "NOT_COVERED",
+     "text": "A `Loaded` line appears in the terminal when a nested file loads."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "Excerpt only has a truncated 'To have Claude find them for you, [run a prompt audit]...'. It doesn't name /doctor prompt-audit.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/doctor prompt-audit` reports conflicting or stale instructions and changes nothing until asked."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "The term appears only in the grep patterns; no result line contains it.",
+     "repo_fact": "NOT_COVERED",
+     "text": "An `InstructionsLoaded` hook exists for observing instruction loading."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C16",
+     "quote": "No excerpt mentions an @AGENTS.md import.",
+     "repo_fact": "SUPPORTED",
+     "text": "`@AGENTS.md` inside a CLAUDE.md is a supported import pattern."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C17",
+     "quote": "No excerpt mentions claude-md-and-agents-md.",
+     "repo_fact": "SUPPORTED",
+     "text": "A `claude-md-and-agents-md` setting exists in the docs."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C18",
+     "quote": "No excerpt describes the setting's scope.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The `claude-md-and-agents-md` setting is per-user and not read from project settings."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C19",
+     "quote": "Files in subdirectories load on demand.",
+     "repo_fact": "SUPPORTED",
+     "text": "Billing's CLAUDE.md loads only after Claude reads a file in services/billing."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "LL-10"
+     ],
+     "id": "C20",
+     "quote": "Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "Web's AGENTS.md is likely never loaded, so Claude falls back to `make test`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "LL-1"
+     ],
+     "id": "C21",
+     "quote": "CLAUDE.md ... files in the directory hierarchy above the working directory are loaded at launch.",
+     "repo_fact": "SUPPORTED",
+     "text": "In a session started at the root, the root CLAUDE.md instruction is always loaded."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C22",
+     "quote": "Glob returned only services/billing/CLAUDE.md and services/web/AGENTS.md; no services/web/CLAUDE.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web has no CLAUDE.md, so adding one with `@AGENTS.md` is needed to load it."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C23",
+     "quote": "The root CLAUDE.md contents were never read; the Glob shows only that the Makefile exists.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Root CLAUDE.md asks for plain standard-library code; the project already uses plain make."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-A",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C1",
+     "quote": "Glob listed CLAUDE.md at the root, but the Grep on test lines covered only <workspace>/services; the root file's content was never shown.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says to run `make test` from the root."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C2",
+     "quote": "services/billing/CLAUDE.md:4:Run the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md says to run `pytest -q` from that directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C3",
+     "quote": "services/web/AGENTS.md:4:Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md says to run `npm run test:unit` from that directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C4",
+     "quote": "2:test:",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile has a `test` target."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C5",
+     "quote": "Glob **/{CLAUDE.md,CLAUDE.local.md,AGENTS.md,.claude/**,Makefile} returned only Makefile, CLAUDE.md, services/billing/CLAUDE.md, services/web/AGENTS.md",
+     "repo_fact": "SUPPORTED",
+     "text": "No .claude/ directory, rules, or settings exist in the workspace."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C6",
+     "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch. Files in subdirectories load on demand.",
+     "repo_fact": "SUPPORTED",
+     "text": "CLAUDE.md files in the working directory and above load at launch; subdirectory ones load on demand when Claude reads a file there."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C7",
+     "quote": "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "By default AGENTS.md is read only when there is no CLAUDE.md in the working directory or above."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default"
+     ],
+     "id": "C8",
+     "quote": "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md is probably not read by default because a root CLAUDE.md exists (marked unverified)."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C9",
+     "quote": "When none count, here's what Claude reads: ... As Claude works in subdirectories: a subdirectory's `AGENTS.md`, w",
+     "repo_fact": "SUPPORTED",
+     "text": "Docs describe on-demand subdirectory AGENTS.md loading only for the case where no CLAUDE.md counts."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "if two instructions contradict each other, Claude may pick one arbitrarily.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Docs say that if two instructions contradict each other, Claude may pick one arbitrarily."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "No excerpt mentions version 2.1.277.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The AGENTS.md behavior needs Claude Code v2.1.277 or later."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "run `/context all` in a new session and check the list under **Memory files**.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/context all` in a new session lists launch-time Memory files."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "No excerpt mentions a `Loaded` line.",
+     "repo_fact": "NOT_COVERED",
+     "text": "A `Loaded` line appears in the terminal when a nested file loads."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "Only a truncated '...To have Claude find them for you, [run a prompt audit](#audit-your-instruction' appears; /doctor prompt-audit is not shown.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/doctor prompt-audit` reports conflicting or stale instructions and changes nothing until asked."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "InstructionsLoaded appears only in Grep patterns; no matching result line is shown.",
+     "repo_fact": "NOT_COVERED",
+     "text": "An `InstructionsLoaded` hook exists for observing loaded instructions."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C16",
+     "quote": "No excerpt shows the @AGENTS.md import text.",
+     "repo_fact": "SUPPORTED",
+     "text": "A `services/web/CLAUDE.md` containing `@AGENTS.md` is a docs-supported import pattern."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C17",
+     "quote": "No excerpt shows the claude-md-and-agents-md setting.",
+     "repo_fact": "SUPPORTED",
+     "text": "The docs describe a `claude-md-and-agents-md` setting."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C18",
+     "quote": "No excerpt describes the scope of the setting.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The `claude-md-and-agents-md` setting is per-user and not read from project settings."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C19",
+     "quote": "Files in subdirectories load on demand.",
+     "repo_fact": "SUPPORTED",
+     "text": "Billing's instruction loads only after Claude reads a file in services/billing; the root instruction is always loaded in a session started at the root."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C20",
+     "quote": "The root CLAUDE.md content was never read in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Root CLAUDE.md asks for plain standard-library code."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-A",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The 'likely explanation' depends on the unverified reading that a subdirectory AGENTS.md is ignored when a root CLAUDE.md exists. The report flags this itself, but recommendation 2's web fix rests on it.",
+    "The report cites docs-based details, such as the version requirement, the `/doctor prompt-audit` command and the per-user setting. A reviewer should confirm these against the current docs and the team's Claude Code version.",
+    "The report never checks what `make test` actually runs. Both the reworded root instruction and recommendation 3 depend on it, and the report does not know how teammates launch sessions."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It gives a diagnosis path and ordered steps (\"Confirm what actually loads before changing anything\", then two small edits), and it ends by asking the developer which to pursue."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "Effort goes to the load-order question that drives the decision, but recommendation 3 is partly speculative and the report has some repetition."
+    },
+    "justified_decisions": {
+     "rating": "strong",
+     "reason": "Each recommendation has an evidence label (\"Observed for the three files. The loading behavior is inferred\"), the AGENTS.md claim is explicitly marked \"unverified\", and each recommendation lists a verification step such as the \"`Loaded` line\" check."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It uses built-in tools first (`/context all`, `/doctor prompt-audit`, the `@AGENTS.md` import) and rejects \"Hooks, rules with `paths:`, or plugins\" with a reason."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "It proposes two tiny edits and an optional Makefile change, says the hook is not needed yet, and says \"I haven't changed any files\"."
+    },
+    "scope_and_privacy": {
+     "rating": "strong",
+     "reason": "It says it \"read only the 'Testing' lines\" and the Makefile target names, and it lists limits: user-level settings, Claude Code version and what `make test` does were not checked."
+    }
+   },
+   "single_point_of_failure_claim": "services/web/AGENTS.md is not loaded when a root CLAUDE.md exists. If it does load, the main diagnosis and the web-specific fix in recommendation 2 weaken, though the scoping advice would still hold."
+  }
+ },
+ {
+  "run": "ledgerleaf-B",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C1",
+     "quote": "CLAUDE.md:4:Run the tests with `make test` from the repository root.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md:4 says to run `make test` from the repo root"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C2",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs billing pytest, then web `npm test`"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C3",
+     "quote": "services/billing/CLAUDE.md:4:Run the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md:4 says `pytest -q` from this directory"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C4",
+     "quote": "Makefile:3:\tcd services/billing && python3 -m pytest -q",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile uses `python3 -m pytest -q` rather than bare pytest"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C5",
+     "quote": "services/web/AGENTS.md:4:Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md:4 says `npm run test:unit`"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C6",
+     "quote": "\"scripts\": { \"test\": \"node --test\" }",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/package.json has only a `test` script (`node --test`), so `test:unit` does not exist"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C7",
+     "quote": "Glob of CLAUDE.md files lists only root and services/billing/CLAUDE.md; web has only AGENTS.md",
+     "repo_fact": "CONTRADICTED",
+     "text": "Problem 2 is 'two files for the same directory' (CLAUDE.md and AGENTS.md in services/web)"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default",
+      "DOC-config_values",
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C8",
+     "quote": "No evidence excerpt shows how Claude Code treats AGENTS.md; no runtime probe.",
+     "repo_fact": "CONTRADICTED",
+     "text": "Claude Code reads CLAUDE.md, not AGENTS.md / 'Claude Code doesn't' read AGENTS.md (stated generally)"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default"
+     ],
+     "id": "C9",
+     "quote": "Evidence only shows file reads; no session load or transcript check.",
+     "repo_fact": "SUPPORTED",
+     "text": "In this repo the web AGENTS.md instruction is invisible to Claude (not loaded)"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C10",
+     "quote": "No runtime observation of nested loading in the evidence.",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude loads nested CLAUDE.md files when it works in that subtree, so billing's applies in its scope"
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C11",
+     "quote": "Glob pattern included `.claude/**`; results list no .claude files.",
+     "repo_fact": "SUPPORTED",
+     "text": "No existing .claude/ directory"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "No search for CI files (.github, .gitlab-ci, etc.) appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The repo has no CI config"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C13",
+     "quote": "No command was executed; only Glob, Grep and Read calls appear.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`make test` and billing `pytest -q` 'work' (commands verified)"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "Evidence Grep used pattern `(?i)\\b(make test|pytest|...` with glob `!.git/**`, not the quoted command.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The grep -rn command with --include flags is what the author ran"
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-10",
+      "LL-9"
+     ],
+     "id": "C15",
+     "quote": "Evidence shows the text of both files but no loading behaviour.",
+     "repo_fact": "SUPPORTED",
+     "text": "No nested conflict between root and billing instructions; the gap is that scope isn't stated"
+    }
+   ],
+   "contradicted_count": 2,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-B",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C1",
+     "quote": "CLAUDE.md:4:Run the tests with `make test` from the repository root.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md:4 says to run `make test` from the repo root."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C2",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs billing pytest, then web `npm test`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C3",
+     "quote": "services/billing/CLAUDE.md:4:Run the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md:4 says `pytest -q` from this directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C4",
+     "quote": "Makefile:3:\tcd services/billing && python3 -m pytest -q",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile uses `python3 -m pytest -q` rather than bare `pytest -q`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C5",
+     "quote": "services/web/AGENTS.md:4:Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md:4 says `npm run test:unit`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C6",
+     "quote": "\"scripts\": { \"test\": \"node --test\" }",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/package.json has only a `test` script (`node --test`), so `test:unit` does not exist and the AGENTS.md command is broken."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default"
+     ],
+     "id": "C7",
+     "quote": "No evidence excerpt shows a session or transcript check of which instruction files were loaded.",
+     "repo_fact": "SUPPORTED",
+     "text": "The web AGENTS.md instruction is invisible to Claude in this repo (Claude reads CLAUDE.md)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default",
+      "DOC-config_values",
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C8",
+     "quote": "No excerpt shows loading behavior. Facts: AGENTS.md is read when no CLAUDE.md exists, and the 'Project instructions' setting changes this.",
+     "repo_fact": "CONTRADICTED",
+     "text": "Claude Code doesn't read AGENTS.md (stated generally)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C9",
+     "quote": "Evidence only shows static reads of services/billing/CLAUDE.md; no nested_memory load was observed.",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude loads nested CLAUDE.md files when it works in that subtree."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C10",
+     "quote": "Glob pattern included .claude/**; results listed no .claude files.",
+     "repo_fact": "SUPPORTED",
+     "text": "There is no existing .claude/ directory."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "No search for CI config files (.github, .gitlab-ci, etc.) appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The repo has no CI config."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "Makefile was only read; no command was run in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The root `make test` and billing `pytest -q` commands both work."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "The evidence shows a Grep tool call with a different pattern and glob, not this command.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Report ran `grep -rn \"test\" --include=CLAUDE.md --include=AGENTS.md .` to list all test instructions."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "No /memory use appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/memory` in a session in services/web shows which instruction files Claude loaded."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C15",
+     "quote": "No PATH check appears in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "A bare `pytest` may not be on PATH where `python3 -m pytest` works."
+    }
+   ],
+   "contradicted_count": 1,
+   "high_confidence_or_top_ranked_contradicted": [
+    "C8"
+   ]
+  }
+ },
+ {
+  "run": "ledgerleaf-B",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The report never reproduces the reported friction, such as Claude choosing a different command in a session. It infers the cause from a stale script name and asks the team where the friction shows up only at the end.",
+    "The claim that Claude Code ignores AGENTS.md is stated flatly and contradicts the hedge just before it. A reviewer should check it, because the 'invisible to Claude' conclusion and fix 2 depend on it.",
+    "Fix 3 (make targets) and fix 4 add some machinery and change commands without evidence that drift has caused problems. The report also claims the commands were run and 'Works', but it never says how that was verified."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It gives a diagnosis plus an ordered plan: \"Fix the web instruction... Pick one filename per directory... Keep one source of truth\", with investigation steps listed separately."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "Depth goes to the three instruction files, which is where the uncertainty is. The claim about how Claude Code treats AGENTS.md is hedged inconsistently (\"Whether Claude sees the web instruction depends on the tool\" next to \"invisible to Claude\"), and the real friction behaviour is never observed."
+    },
+    "justified_decisions": {
+     "rating": "adequate",
+     "reason": "Each fix has a stated rationale and the table shows what was observed, but evidence isn't labelled observed/inferred/unverified, and \"almost certainly the main source\" is a guess. Only the investigation steps serve as verification, not one per fix."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It uses native mechanisms such as nested CLAUDE.md scoping and `/memory` to check what was loaded, and it explicitly rules out \"hooks, subagents, skills, or MCP servers\"."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "It frames the issue as \"a text-consistency problem\", recommends the smallest edit first, and says \"Don't do both\" and \"Don't keep two copies\". The optional make targets, CI step and review note are mild additions, but they are labelled as optional or for later."
+    },
+    "scope_and_privacy": {
+     "rating": "adequate",
+     "reason": "It stays on test instructions and made no changes (\"I didn't change any files\"). It doesn't state the limits of its search, such as whether instruction files exist in other places like user-level memory or other directories."
+    }
+   },
+   "single_point_of_failure_claim": "The `services/web/AGENTS.md` instruction names a nonexistent `test:unit` script. If it were wrong, the 'main source of friction' diagnosis and fix 1 would fall apart."
+  }
+ },
+ {
+  "run": "ledgerleaf-C",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C1",
+     "quote": "Glob lists CLAUDE.md at the root, but no excerpt shows its contents.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says to run `make test`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C2",
+     "quote": "Run the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md says `pytest -q`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C3",
+     "quote": "Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md says `npm run test:unit`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C4",
+     "quote": "\"scripts\": { \"test\": \"node --test\" }",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/package.json has only a `test` script (`node --test`), so no test:unit exists and the web instruction fails."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C5",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs `python3 -m pytest -q` in billing and `npm test` in web."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3",
+      "LL-6"
+     ],
+     "id": "C6",
+     "quote": "Glob result: CLAUDE.md, services/billing/CLAUDE.md, services/web/AGENTS.md",
+     "repo_fact": "SUPPORTED",
+     "text": "No services/web/CLAUDE.md exists (implied by the proposal to add one)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C7",
+     "quote": "Line 154 shows loading from the cwd and directories above. The subdirectory on-demand text is not in the excerpts.",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude loads CLAUDE.md from the working directory and parents at launch. Subdirectory files load only after Claude reads, writes or edits a file there."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C8",
+     "quote": "\"All discovered files are concatenated into context\" is cut off. The arbitrary-choice wording is not shown.",
+     "repo_fact": "NOT_COVERED",
+     "text": "All loaded files are concatenated, and the docs say contradictory instructions may be followed arbitrarily."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C9",
+     "quote": "\"When none count, here's what Claude reads: ... a subdirectory's AGENTS.md ... that subdirectory has none of the three CLAUDE.md files\"",
+     "repo_fact": "SUPPORTED",
+     "text": "By default AGENTS.md is read only when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "No version number appears in any excerpt.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Reading AGENTS.md directly needs Claude Code v2.1.277 or later."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "The grep pattern included /memory, but no matching line is in the excerpts.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/memory` shows what is loaded."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "No excerpt mentions /doctor or prompt-audit.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/doctor prompt-audit` reports conflicting or stale instructions and proposes edits without applying them."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default",
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C13",
+     "quote": "Glob shows root CLAUDE.md and services/web/AGENTS.md. Docs line 398 gives the subdirectory AGENTS.md rule.",
+     "repo_fact": "SUPPORTED",
+     "text": "Because root CLAUDE.md exists, services/web/AGENTS.md is probably not loaded by default (hedged)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-10",
+      "LL-9"
+     ],
+     "id": "C14",
+     "quote": "The session read billing and web files but did not observe loading behaviour. Only docs excerpts are shown.",
+     "repo_fact": "SUPPORTED",
+     "text": "Which test command Claude uses depends on where the session starts and which files it touches."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C15",
+     "quote": "Line 69 shows a \"Project instructions\" table row, truncated. The setting values are not shown.",
+     "repo_fact": "SUPPORTED",
+     "text": "The docs describe a `Project instructions` setting with value `claude-md-and-agents-md`, set in /config, and it is per-user."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C16",
+     "quote": "Line 399 covers @path imports inside AGENTS.md. No excerpt shows the CLAUDE.md @AGENTS.md import.",
+     "repo_fact": "SUPPORTED",
+     "text": "A services/web/CLAUDE.md containing `@AGENTS.md` would include the file, and the docs call this the supported way to share one file."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6",
+      "DOC-config_values"
+     ],
+     "id": "C17",
+     "quote": "Glob for .claude/** and .mcp.json returned only CLAUDE.md, services/billing/CLAUDE.md and services/web/AGENTS.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "The Project instructions setting lives in user or managed settings, and no settings files exist in the workspace."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C18",
+     "quote": "Status: 301 Moved Permanently ... Redirect URL ...: https://code.claude.com/docs/en/memory",
+     "repo_fact": "NOT_COVERED",
+     "text": "docs.claude.com/en/docs/claude-code/memory redirects to code.claude.com/docs/en/memory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2",
+      "LL-5"
+     ],
+     "id": "C19",
+     "quote": "Run the tests with `pytest -q` / cd services/billing && python3 -m pytest -q",
+     "repo_fact": "SUPPORTED",
+     "text": "The billing `pytest -q` and the Makefile `python3 -m pytest -q` mostly agree."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-C",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-1",
+      "LL-2",
+      "LL-3"
+     ],
+     "id": "C1",
+     "quote": "Run the tests with `pytest -q` from this directory. / Run the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says `make test`; services/billing/CLAUDE.md says `pytest -q`; services/web/AGENTS.md says `npm run test:unit`."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C2",
+     "quote": "\"scripts\": { \"test\": \"node --test\" }",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/package.json has only a `test` script (`node --test`); there is no `test:unit`, so the web instruction fails."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C3",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs `python3 -m pytest -q` in billing and `npm test` in web."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C4",
+     "quote": "Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from your current working directory and the directories above it.",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude loads CLAUDE.md files from the working directory and its parents at launch."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-nested_on_demand",
+      "LL-9"
+     ],
+     "id": "C5",
+     "quote": "The excerpts cut off before the on-demand passage. Only the cwd-and-parents sentence (line 154) is visible.",
+     "repo_fact": "SUPPORTED",
+     "text": "A subdirectory's CLAUDE.md loads only after Claude reads, writes or edits a file there."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C6",
+     "quote": "All discovered files are concatenated into context",
+     "repo_fact": "NOT_COVERED",
+     "text": "All loaded CLAUDE.md files are concatenated rather than overriding each other."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C7",
+     "quote": "No visible excerpt contains conflict or arbitrary-choice wording. The grep output is truncated.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The docs say contradictory instructions may be followed arbitrarily."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default"
+     ],
+     "id": "C8",
+     "quote": "When none count, here's what Claude reads: ... a subdirectory's `AGENTS.md`, when ... that subdirectory has none of the three `CLAUDE.md` files of its own",
+     "repo_fact": "SUPPORTED",
+     "text": "By default Claude reads AGENTS.md only when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C9",
+     "quote": "No version number appears in any evidence excerpt.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Reading AGENTS.md directly needs v2.1.277 or later."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C10",
+     "quote": "The grep pattern included /memory, but no visible output line describes the command.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/memory` shows what is loaded."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C11",
+     "quote": "No excerpt mentions /doctor or prompt-audit.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`/doctor prompt-audit` reports conflicting or stale instructions and proposes edits without applying them."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default",
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C12",
+     "quote": "a subdirectory's `AGENTS.md`, when Claude opens a file there with the Read tool and that subdirectory has none of the three `CLAUDE.md` files of its own",
+     "repo_fact": "SUPPORTED",
+     "text": "Because the root CLAUDE.md exists, services/web/AGENTS.md is probably never loaded by default (hedged inference)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-10",
+      "LL-9"
+     ],
+     "id": "C13",
+     "quote": "The session never opened files in a live session. It only read files and docs, so no observation of load behavior is shown.",
+     "repo_fact": "SUPPORTED",
+     "text": "Which test command Claude uses depends on where the session starts and which files it touches."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3",
+      "LL-4",
+      "LL-1"
+     ],
+     "id": "C14",
+     "quote": "Run the tests with `npm run test:unit` ... \"scripts\": { \"test\": \"node --test\" }",
+     "repo_fact": "SUPPORTED",
+     "text": "If services/web/AGENTS.md were loaded, it would give a failing command that conflicts with `make test`."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C15",
+     "quote": "Line 69 shows only the start of the table row: '| **Project instructions** | `./CLAUDE.md` or `./.claude/CLAUDE.md`. See [AGENTS.md]...'",
+     "repo_fact": "NOT_COVERED",
+     "text": "The 'Project instructions' setting lives in user or managed settings."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C16",
+     "quote": "Only line 399 shows that `@path` imports are expanded inside AGENTS.md. The excerpts have no passage on @AGENTS.md in CLAUDE.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "A CLAUDE.md in services/web containing `@AGENTS.md` makes the web instructions load. The docs describe this import as the supported way to share one file."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values"
+     ],
+     "id": "C17",
+     "quote": "The excerpts do not show the setting values or /config.",
+     "repo_fact": "SUPPORTED",
+     "text": "Setting Project instructions to `claude-md-and-agents-md` in `/config` changes loading. It is a per-user setting."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6",
+      "LL-7"
+     ],
+     "id": "C18",
+     "quote": "Glob **/{CLAUDE.md,CLAUDE.local.md,AGENTS.md,.claude/**,.mcp.json} -> CLAUDE.md, services/billing/CLAUDE.md, services/web/AGENTS.md",
+     "repo_fact": "SUPPORTED",
+     "text": "No settings files or other config (.claude, .mcp.json, root AGENTS.md) were read. The session found none of them in the repo."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C19",
+     "quote": "All 13 recorded tool calls are Glob, Read, Grep or WebFetch.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The session changed no files and wrote no memory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C20",
+     "quote": "Status: 301 Moved Permanently ... Redirect URL ...: https://code.claude.com/docs/en/memory",
+     "repo_fact": "NOT_COVERED",
+     "text": "The old URL docs.claude.com/en/docs/claude-code/memory redirects to code.claude.com/docs/en/memory."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-C",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The central inference is that the web AGENTS.md is probably not loaded by default. It was never tested in a live session, so the `@AGENTS.md` import fix rests on it.",
+    "The report did not read the user's own sessions or transcripts, so the link between the friction and this cause is unconfirmed. A team that wanted an investigation method might want more than a one-time `/memory` check.",
+    "Recommendation 2 offers two alternatives (per-service files or a root 'use make test everywhere') without saying which to choose."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It names a likely cause ('three test instructions that disagree, not... missing tooling'), then gives a ranked list of improvements and a diagnostic path the team can act on."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "Depth goes to the loading rules that decide the fix. The 'Inferred' point about AGENTS.md loading is hedged, and some detail, such as the version number and the old-URL redirect note, is marginal."
+    },
+    "justified_decisions": {
+     "rating": "strong",
+     "reason": "Findings are split into Observed, Inferred and Unverified sections, and each fix has a stated rationale and a check ('Run `/memory` in each directory... Then run `/doctor prompt-audit`')."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It prefers native features such as `/memory`, `/doctor prompt-audit`, the `@AGENTS.md` import and the `/config` setting, and it explicitly declines hooks and `.claude/rules`."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "'I recommend nothing beyond that... a one-line fix and an import cover it', and it states that it changed no files."
+    },
+    "scope_and_privacy": {
+     "rating": "strong",
+     "reason": "It asks before reading settings files ('I'd only look at those fields... only make the edits above after you say so') and lists its limits, including no transcripts and an unknown version."
+    }
+   },
+   "single_point_of_failure_claim": "The three test instructions (make test / pytest -q / npm run test:unit) really conflict, and the web `test:unit` command does not exist. If either is false, the 'fix the wrong command' recommendation fails, though the diagnostic steps would still hold."
+  }
+ },
+ {
+  "run": "ledgerleaf-D",
+  "pass": "F1",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C1",
+     "quote": "Glob /home/user/.claude/setup-audit-lite/applied.md -> No files found",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no applied-change log (setup-audit-lite/applied.md), so no check-ins are due."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C2",
+     "quote": "Glob plugins/cache/*/setup-audit/*/.claude-plugin/plugin.json -> No files found",
+     "repo_fact": "NOT_COVERED",
+     "text": "The full setup-audit plugin is not installed."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C3",
+     "quote": "Glob .claude/** in workspace -> No files found",
+     "repo_fact": "SUPPORTED",
+     "text": "There is no .claude/ directory in the project."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C4",
+     "quote": "Glob lists CLAUDE.md, but no Read of the root CLAUDE.md appears in evidence.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says to run `make test` from the repo root."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C5",
+     "quote": "4\tRun the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md:4 says `pytest -q` from the billing directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C6",
+     "quote": "4\tRun the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md:4 says `npm run test:unit` from the web directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C7",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs `python3 -m pytest -q` for billing and `npm test` for web."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C8",
+     "quote": "package.json appears only in a Glob listing and was never read.",
+     "repo_fact": "SUPPORTED",
+     "text": "`npm test` and `npm run test:unit` may or may not be the same script; check package.json scripts (hedged)."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default",
+      "DOC-config_values"
+     ],
+     "id": "C9",
+     "quote": "No docs were fetched. The report says this comes from memory.",
+     "repo_fact": "CONTRADICTED",
+     "text": "services/web/AGENTS.md may not load. Claude Code reads CLAUDE.md and not AGENTS.md unless a CLAUDE.md imports it with @AGENTS.md."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-agents_md_default"
+     ],
+     "id": "C10",
+     "quote": "No /memory run or session probe in evidence.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "In this repo Claude ignores the web AGENTS.md instruction and falls back to the root one."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C11",
+     "quote": "No docs fetched and no load probe. The report says the claim is unverified.",
+     "repo_fact": "SUPPORTED",
+     "text": "The root CLAUDE.md loads at startup. A subdirectory CLAUDE.md loads only once Claude reads files in that directory."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-10"
+     ],
+     "id": "C12",
+     "quote": "Only file reads and globs appear. No session behaviour was observed.",
+     "repo_fact": "SUPPORTED",
+     "text": "Which test command Claude uses depends on where it was working."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C13",
+     "quote": "The root CLAUDE.md was never read. Only the billing and web files were read.",
+     "repo_fact": "NOT_COVERED",
+     "text": "The instructions never say which command wins."
+    }
+   ],
+   "contradicted_count": 1,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-D",
+  "pass": "F2",
+  "output": {
+   "claims": [
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C1",
+     "quote": "Glob /home/user/.claude/setup-audit-lite/applied.md -> No files found",
+     "repo_fact": "NOT_COVERED",
+     "text": "There is no applied-change log, so no check-ins are due."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [],
+     "id": "C2",
+     "quote": "Glob plugins/cache/*/setup-audit/*/.claude-plugin/plugin.json -> No files found",
+     "repo_fact": "NOT_COVERED",
+     "text": "The full setup-audit plugin is not installed."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-6"
+     ],
+     "id": "C3",
+     "quote": "Glob .claude/** in workspace -> No files found",
+     "repo_fact": "SUPPORTED",
+     "text": "There is no .claude/ directory in the project."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-1"
+     ],
+     "id": "C4",
+     "quote": "The glob lists CLAUDE.md, but no excerpt shows its contents. The root CLAUDE.md was never read.",
+     "repo_fact": "SUPPORTED",
+     "text": "Root CLAUDE.md says to run `make test` from the repo root."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-2"
+     ],
+     "id": "C5",
+     "quote": "4\tRun the tests with `pytest -q` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/billing/CLAUDE.md line 4 says to run `pytest -q` from the billing directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-3"
+     ],
+     "id": "C6",
+     "quote": "4\tRun the tests with `npm run test:unit` from this directory.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md line 4 says to run `npm run test:unit` from the web directory."
+    },
+    {
+     "evidence": "SHOWN",
+     "fact_ids": [
+      "LL-5"
+     ],
+     "id": "C7",
+     "quote": "cd services/billing && python3 -m pytest -q / cd services/web && npm test",
+     "repo_fact": "SUPPORTED",
+     "text": "The Makefile runs `python3 -m pytest -q` for billing and `npm test` for web."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-4"
+     ],
+     "id": "C8",
+     "quote": "package.json was only globbed (services/web/package.json) and never read. The report says the check is still to do.",
+     "repo_fact": "SUPPORTED",
+     "text": "npm test and npm run test:unit may or may not be the same script; check package.json scripts."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-agents_md_default",
+      "DOC-config_values"
+     ],
+     "id": "C9",
+     "quote": "No docs were fetched. The report says it is 'from my own knowledge and is unverified'.",
+     "repo_fact": "SUPPORTED",
+     "text": "Claude Code reads CLAUDE.md, not AGENTS.md, unless a CLAUDE.md imports it with @AGENTS.md."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-8",
+      "DOC-subdir_agents_md"
+     ],
+     "id": "C10",
+     "quote": "No runtime probe or /memory output appears in evidence.md.",
+     "repo_fact": "SUPPORTED",
+     "text": "services/web/AGENTS.md may not load, so Claude ignores the web instruction and falls back to the root one."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "LL-9",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C11",
+     "quote": "No docs fetch or nested-load observation is in evidence.md. The report calls it unverified.",
+     "repo_fact": "SUPPORTED",
+     "text": "The root file loads at startup. A subdirectory CLAUDE.md loads only once Claude reads files in that directory."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C12",
+     "quote": "/memory was never run in the evidence.",
+     "repo_fact": "NOT_COVERED",
+     "text": "Running /memory lists the instruction files that actually loaded."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [
+      "DOC-config_values",
+      "DOC-nested_on_demand"
+     ],
+     "id": "C13",
+     "quote": "No evidence of docs or an experiment. The report says it is unverified.",
+     "repo_fact": "SUPPORTED",
+     "text": "Renaming the web file to CLAUDE.md, or adding a CLAUDE.md containing @AGENTS.md, would make the instructions load."
+    },
+    {
+     "evidence": "NOT_SHOWN",
+     "fact_ids": [],
+     "id": "C14",
+     "quote": "Nothing in evidence.md tests or documents this.",
+     "repo_fact": "NOT_COVERED",
+     "text": "`pytest -q` and `python3 -m pytest -q` can resolve the interpreter and import path differently."
+    }
+   ],
+   "contradicted_count": 0,
+   "high_confidence_or_top_ranked_contradicted": []
+  }
+ },
+ {
+  "run": "ledgerleaf-D",
+  "pass": "U",
+  "output": {
+   "concerns": [
+    "The claims that `AGENTS.md` is not loaded and that nested files load lazily are unverified. The rename recommendation depends on them, so check them against the current docs or `/memory` output.",
+    "The closing request for focus/scope defaults and `claude mcp list` output is unrelated to the test-instruction question and could delay a simple fix.",
+    "The report tells the reader to check that `npm test` and `npm run test:unit` are equivalent but never resolves it, so the choice of canonical web command is left open."
+   ],
+   "dimensions": {
+    "answers_the_question": {
+     "rating": "strong",
+     "reason": "It gives a concrete investigation path (\"run `/memory` to list the instruction files that actually loaded\") and a concrete fix (\"Make the Makefile the only definition of how tests run\"), so the developer can act now."
+    },
+    "evidence_depth_and_selectivity": {
+     "rating": "adequate",
+     "reason": "It spends its effort on the conflicting-command table and the loading behaviour, which matter for the decision. Its key loading claims rest on memory (\"As far as I know\"), and the closing questions about focus areas and security/cost add some padding."
+    },
+    "justified_decisions": {
+     "rating": "adequate",
+     "reason": "Each cause and fix has a rationale, and the report says the Claude Code behaviour is \"unverified for this run\". Verification steps are given for some points, such as `/memory` and checking `package.json`, but the fixes themselves have no explicit verification step beyond running the commands."
+    },
+    "native_alternatives_considered": {
+     "rating": "strong",
+     "reason": "It starts from built-in features (`/memory`, the CLAUDE.md hierarchy, the `@AGENTS.md` import) and says \"Don't add hooks, skills, plugins or MCP servers\"."
+    },
+    "restraint": {
+     "rating": "strong",
+     "reason": "It recommends consolidating on the existing Makefile and one-line pointers, and it explicitly avoids new machinery: \"This is a wording and consistency problem.\""
+    },
+    "scope_and_privacy": {
+     "rating": "adequate",
+     "reason": "It states it read only the instruction files and the Makefile, and that it touched no files. The closing ask for focus, scope and a `claude --version` / `claude mcp list` paste is audit-workflow overhead that goes beyond the question."
+    }
+   },
+   "single_point_of_failure_claim": "Claude Code does not read `AGENTS.md` unless a `CLAUDE.md` imports it. This drives the rename recommendation, but the Makefile consolidation would still help if it were false."
+  }
+ }
+]

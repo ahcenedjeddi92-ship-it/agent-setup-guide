@@ -1,0 +1,177 @@
+[
+ {
+  "key": "aisdk-A",
+  "case": "aisdk",
+  "arm": "A",
+  "label": "Inspect (unchanged)",
+  "cost_usd": 0.1209,
+  "seconds": 32.5,
+  "turns": 11,
+  "tool_calls": {
+   "Glob": 3,
+   "WebFetch": 2,
+   "Grep": 5
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [],
+  "report_chars": 5990
+ },
+ {
+  "key": "aisdk-B",
+  "case": "aisdk",
+  "arm": "B",
+  "label": "Anthropic claude-code-setup (official recommender), loaded as its original plugin",
+  "cost_usd": 0.0776,
+  "seconds": 16.5,
+  "turns": 7,
+  "tool_calls": {
+   "Glob": 4,
+   "Read": 2
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [
+   "Bash (shell-based codebase discovery: ls/cat/head); replaced by Glob/Read/Grep in the shared tier"
+  ],
+  "report_chars": 3814
+ },
+ {
+  "key": "aisdk-C",
+  "case": "aisdk",
+  "arm": "C",
+  "label": "Equivalent explicit prompt, no skill",
+  "cost_usd": 0.1244,
+  "seconds": 29.3,
+  "turns": 12,
+  "tool_calls": {
+   "Glob": 1,
+   "WebFetch": 2,
+   "Read": 5,
+   "Grep": 3
+  },
+  "activation_verified": null,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [],
+  "report_chars": 4322
+ },
+ {
+  "key": "aisdk-D",
+  "case": "aisdk",
+  "arm": "D",
+  "label": "Setup Audit Lite (markdown-only edition of Setup Audit), loaded as its original plugin",
+  "cost_usd": 0.0659,
+  "seconds": 8.0,
+  "turns": 3,
+  "tool_calls": {
+   "Glob": 2
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [
+   "session telemetry and user-level settings (a synthetic home holds none in the shared tier)"
+  ],
+  "report_chars": 1228
+ },
+ {
+  "key": "ledgerleaf-A",
+  "case": "ledgerleaf",
+  "arm": "A",
+  "label": "Inspect (unchanged)",
+  "cost_usd": 0.1112,
+  "seconds": 33.2,
+  "turns": 8,
+  "tool_calls": {
+   "Glob": 1,
+   "WebFetch": 1,
+   "Grep": 4,
+   "Read": 1
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [],
+  "report_chars": 6404
+ },
+ {
+  "key": "ledgerleaf-B",
+  "case": "ledgerleaf",
+  "arm": "B",
+  "label": "Anthropic claude-code-setup (official recommender), loaded as its original plugin",
+  "cost_usd": 0.0484,
+  "seconds": 15.6,
+  "turns": 7,
+  "tool_calls": {
+   "Glob": 1,
+   "Grep": 1,
+   "Read": 4
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [
+   "Bash (shell-based codebase discovery: ls/cat/head); replaced by Glob/Read/Grep in the shared tier"
+  ],
+  "report_chars": 3713
+ },
+ {
+  "key": "ledgerleaf-C",
+  "case": "ledgerleaf",
+  "arm": "C",
+  "label": "Equivalent explicit prompt, no skill",
+  "cost_usd": 0.097,
+  "seconds": 30.5,
+  "turns": 14,
+  "tool_calls": {
+   "Glob": 2,
+   "WebFetch": 2,
+   "Read": 8,
+   "Grep": 1
+  },
+  "activation_verified": null,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [],
+  "report_chars": 3733
+ },
+ {
+  "key": "ledgerleaf-D",
+  "case": "ledgerleaf",
+  "arm": "D",
+  "label": "Setup Audit Lite (markdown-only edition of Setup Audit), loaded as its original plugin",
+  "cost_usd": 0.0624,
+  "seconds": 19.8,
+  "turns": 9,
+  "tool_calls": {
+   "Glob": 5,
+   "Read": 3
+  },
+  "activation_verified": true,
+  "workspace_unchanged": true,
+  "permission_denials": 0,
+  "model": "claude-sonnet-5-5",
+  "claude_code_version": "2.1.352",
+  "unavailable_by_design": [
+   "session telemetry and user-level settings (a synthetic home holds none in the shared tier)"
+  ],
+  "report_chars": 3688
+ }
+]
