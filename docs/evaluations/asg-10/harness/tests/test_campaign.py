@@ -40,7 +40,7 @@ if prompt.startswith("/") and not ctl.get("no_activate"):
     slash = prompt.split()[0].lstrip("/")
     open(os.path.join(d, "s.jsonl"), "w").write("<command-name>/%s</command-name>\n%s\n" % (slash, ctl.get("marker", "")))
 def out(e): print(json.dumps(e))
-out({{"type": "system", "subtype": "init", "cwd": cwd, "model": "stub", "tools": tools + (["Bash"] if ctl.get("extra_tool") else []), "skills": [], "plugins": []}})
+out({{"type": "system", "subtype": "init", "cwd": cwd, "model": "stub", "tools": tools + (["Bash"] if ctl.get("extra_tool") else []), "skills": [], "plugins": [], "apiKeySource": ctl.get("api_key_source", "none")}})
 out({{"type": "assistant", "message": {{"content": [{{"type": "tool_use", "id": "t1", "name": "Read", "input": {{"file_path": cwd + "/CLAUDE.md"}}}}]}}}})
 out({{"type": "user", "message": {{"content": [{{"type": "tool_result", "tool_use_id": "t1", "content": "tool result text"}}]}}}})
 text = "A short report."

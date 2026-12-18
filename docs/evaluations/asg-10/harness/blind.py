@@ -75,7 +75,58 @@ def build_packet(reports, questions, facts_by_case, out, seed, per_cell=None):
         for row in sorted(rows, key=lambda x: x["report_id"]):
             w.writerow(row)
     json.dump({"seed": seed, "per_cell": per_cell, "key": key}, open(sealed / "key.json", "w"), indent=1)
+    write_pending(out, len(key))
     return key
+
+
+REQUIRED_REVIEWERS = 2
+SHARED_FRACTION = 1 / 3
+
+
+def _status_path(out):
+    return Path(out) / "sealed" / "status.json"
+
+
+def read_status(out):
+    return json.loads(_status_path(out).read_text())
+
+
+def write_pending(out, n_reports):
+    """A freshly built packet is PENDING: no reviewer has participated, and nothing may be reported as a human result."""
+    st = {"status": "pending", "reviewers": {}, "required_reviewers": REQUIRED_REVIEWERS, "reports": n_reports,
+          "min_shared_reports_each": max(1, round(n_reports * SHARED_FRACTION)),
+          "note": "No reviewer has participated. The key stays sealed and no human-review result exists."}
+    _status_path(out).write_text(json.dumps(st, indent=1))
+    (Path(out) / "packet" / "REVIEW-STATUS.md").write_text(
+        "# Review status: PENDING\n\nNo reviewer has participated yet. There are no human-review results. Do not cite this packet as evidence.\n")
+    return st
+
+
+def record_review(out, reviewer, sheet_csv):
+    """Record a submitted sheet. A report counts as reviewed only if the quality rating (1-5) and the act-on yes/no are filled in."""
+    st = read_status(out)
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", reviewer or ""):
+        raise SystemExit("blind: reviewer id must be 1-32 letters, digits, - or _")
+    rows = list(csv.DictReader(open(sheet_csv)))
+    ids = {r["report_id"] for r in csv.DictReader(open(Path(out) / "packet" / "review-sheet.csv"))}
+    done = [r["report_id"] for r in rows if r.get("report_id") in ids and (r.get("recommendation_quality_1to5") or "").strip() in {"1", "2", "3", "4", "5"}
+            and (r.get("would_act_on_top_recommendation_yes_no") or "").strip().lower() in {"yes", "no"}]
+    st["reviewers"][reviewer] = sorted(set(done))
+    complete = [r for r, d in st["reviewers"].items() if len(d) >= st["min_shared_reports_each"]]
+    shared = set.intersection(*[set(st["reviewers"][r]) for r in complete]) if len(complete) >= 2 else set()
+    st["status"] = "complete" if len(complete) >= st["required_reviewers"] and len(shared) >= st["min_shared_reports_each"] else ("in_progress" if st["reviewers"] else "pending")
+    _status_path(out).write_text(json.dumps(st, indent=1))
+    (Path(out) / "packet" / "REVIEW-STATUS.md").write_text(f"# Review status: {st['status'].upper().replace('_', ' ')}\n\nReviewers who have submitted: {len(st['reviewers'])} of {st['required_reviewers']} required.\n")
+    return st
+
+
+def unseal(out):
+    """Release the arm key only when enough independent reviewers have completed overlapping sheets."""
+    st = read_status(out)
+    if st["status"] != "complete":
+        raise SystemExit(f"blind: review is {st['status'].upper()}; the key stays sealed until {st['required_reviewers']} reviewers have completed "
+                         f"at least {st['min_shared_reports_each']} shared reports each")
+    return json.loads((Path(out) / "sealed" / "key.json").read_text())["key"]
 
 
 def cmd_build(a):
@@ -104,6 +155,17 @@ def main():
     b.add_argument("--seed", type=int, required=True)
     b.add_argument("--per-cell", type=int, default=None)
     b.set_defaults(fn=cmd_build)
+    st = sub.add_parser("status")
+    st.add_argument("--out", required=True)
+    st.set_defaults(fn=lambda a: print(json.dumps(read_status(a.out), indent=1)))
+    rr = sub.add_parser("record-review")
+    rr.add_argument("--out", required=True)
+    rr.add_argument("--reviewer", required=True)
+    rr.add_argument("--sheet", required=True)
+    rr.set_defaults(fn=lambda a: print(json.dumps(record_review(a.out, a.reviewer, a.sheet), indent=1)))
+    un = sub.add_parser("unseal")
+    un.add_argument("--out", required=True)
+    un.set_defaults(fn=lambda a: print(json.dumps(unseal(a.out), indent=1)))
     a = ap.parse_args()
     a.fn(a)
 

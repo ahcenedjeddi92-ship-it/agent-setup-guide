@@ -39,17 +39,15 @@ class VariantIntegrity(unittest.TestCase):
     def test_experimental_blob_is_pinned_in_the_config(self):
         self.assertEqual(git_blob(EXP), CFG2["arms"]["E"]["source"]["blob"])
 
-    def test_variant_only_adds_text_beyond_three_identity_lines(self):
+    def test_variant_only_adds_text_and_changes_no_existing_line(self):
         prod, exp = PROD.read_text().splitlines(), EXP.read_text().splitlines()
-        removed = [l for l in prod if l not in exp]
-        self.assertEqual(len(removed), 3, removed)  # name, description, title
-        self.assertTrue(all(l.startswith(("name:", "description:", "# Agent Setup Guide")) for l in removed))
+        self.assertEqual([l for l in prod if l not in exp], [], "an existing line was removed or changed")
         self.assertLessEqual(len(exp) - len(prod), 12)
 
     def test_variant_states_principles_not_a_checklist_or_case_workarounds(self):
         added = "\n".join(l for l in EXP.read_text().splitlines() if l not in PROD.read_text().splitlines()).lower()
         banned = ["symlink", "package.json", ".claude/skills", "agents.md", "claude.md", "ledgerleaf", "marigold", "vercel", "test:unit",
-                  "glob", "grep", "makefile", "hook", "pnpm", "npm", "format.sh", "fmt"]
+                  "glob", "grep", "makefile", "hook", "pnpm", "npm", "format.sh", "fmt", "experimental", "variant", "evaluation"]
         self.assertEqual([b for b in banned if b in added], [], "variant text must stay general")
         # no numbered procedure or step list
         self.assertIsNone(re.search(r"^\s*(\d+\.|step \d)", added, re.M))
@@ -61,12 +59,12 @@ class VariantIntegrity(unittest.TestCase):
             self.assertIn(must, exp)
 
     def test_arms_cases_and_design_are_as_planned(self):
-        self.assertEqual(CFG2["campaign"]["arms"], ["A", "E", "C"])
-        self.assertEqual(CFG2["campaign"]["optional_arms"], ["P"])  # defined, not run unless separately approved
+        self.assertEqual(CFG2["campaign"]["arms"], ["A", "E", "C", "P"])
         self.assertEqual(list(CFG2["cases"]), ["aisdk", "ledgerleaf", "marigold"])
         self.assertEqual(CFG2["campaign"]["reps"], 5)
         self.assertEqual(CFG2["campaign"]["evaluation_passes"], ["F1", "F2", "U", "O"])
-        self.assertNotEqual(CFG2["arms"]["E"]["skill_name"], CFG2["arms"]["A"]["skill_name"])
+        self.assertEqual(CFG2["campaign"]["reps"], 5)
+        self.assertNotIn("reps_by_case", CFG2["campaign"])  # the holdout is NOT extended to eight repetitions
 
 
 class HoldoutFixture(unittest.TestCase):
@@ -110,28 +108,30 @@ class HoldoutFixture(unittest.TestCase):
 class Design(Env):
     def camp2(self, seed=0):
         p = self.work / "arms2.json"
-        p.write_text(json.dumps(CFG2))
+        cfg = {k: v for k, v in CFG2.items() if k != "freeze"}  # plan-structure tests are not about freezing
+        p.write_text(json.dumps(cfg))
         return campaign.Campaign(str(self.w), str(self.sources), str(self.approval), str(p), seed)
 
-    def test_45_cells_in_five_blocks_each_cell_once_per_block(self):
+    def test_60_cells_in_five_blocks_each_cell_once_per_block(self):
         plan = self.camp2().generation_plan()
-        self.assertEqual(len(plan), 45)
+        self.assertEqual(len(plan), 60)
         for rep in range(1, 6):
             block = [(c, a) for c, a, r in plan if r == rep]
             self.assertEqual(sorted(block), sorted((c, a) for c in CFG2["campaign"]["cases"] for a in CFG2["campaign"]["arms"]))
         self.assertEqual(plan[0], ("ledgerleaf", "A", 1))  # the skill-enabled canary comes first
 
     def test_per_case_repetitions_extend_only_that_case(self):
-        cfg = copy.deepcopy(CFG2)
-        cfg["campaign"]["reps_by_case"] = {"marigold": 8}
+        cfg = {k: copy.deepcopy(v) for k, v in CFG2.items() if k != "freeze"}
+        cfg["campaign"]["reps_by_case"] = {"marigold": 8}  # exercises the option only; the real config does not use it
         p = self.work / "arms3.json"
         p.write_text(json.dumps(cfg))
         plan = campaign.Campaign(str(self.w), str(self.sources), str(self.approval), str(p), 0).generation_plan()
-        self.assertEqual(len(plan), 45 + 9)  # three more repetitions of one case x three arms
+        self.assertEqual(len(plan), 60 + 12)  # three more repetitions of one case x four arms
         self.assertEqual(sum(1 for c, a, r in plan if c == "marigold" and a == "A"), 8)
         self.assertEqual(sum(1 for c, a, r in plan if c == "aisdk" and a == "A"), 5)
+        self.assertEqual(len(CFG2["campaign"]["probes"]), 2)
         for rep in range(6, 9):  # late blocks hold only the extended case, every arm once
-            self.assertEqual(sorted((c, a) for c, a, r in plan if r == rep), [("marigold", "A"), ("marigold", "C"), ("marigold", "E")])
+            self.assertEqual(sorted((c, a) for c, a, r in plan if r == rep), [("marigold", a) for a in ("A", "C", "E", "P")])
         self.assertEqual(plan[0], ("ledgerleaf", "A", 1))
 
     def test_block_order_depends_on_the_seed_and_blocks_differ(self):
@@ -148,7 +148,7 @@ class Design(Env):
             for i, (_c, a) in enumerate(block):
                 pos.setdefault(a, []).append(i)
         for a, ps in pos.items():
-            self.assertGreater(len(set(ps)), 3, f"arm {a} always occupies nearly the same slots")
+            self.assertGreater(len(set(ps)), 4, f"arm {a} always occupies nearly the same slots")
 
 
 class Metrics(unittest.TestCase):
@@ -275,6 +275,203 @@ class OmissionPassPipeline(Env):
         self.assertEqual(c.generation_plan()[0], ("ledgerleaf", "A", 1))
         self.assertEqual(len(c.generation_plan()), 4)  # 2 cases x 2 arms, one repetition
         self.assertEqual(c.gen_key("ledgerleaf", "A", 1), "ledgerleaf-A")
+
+
+def arm_prompt(cfg, case, arm):
+    """The prompt text a model receives, via the real command builder."""
+    _argv, prompt = asg10.build_command(cfg, cfg["arms"][arm], case, [])
+    return prompt
+
+
+class NeutralIdentity(unittest.TestCase):
+    def test_both_inspect_variants_have_identical_model_visible_identity(self):
+        pf = lambda p: [l for l in p.read_text().splitlines()[:6]]
+        self.assertEqual(pf(PROD), pf(EXP))  # frontmatter: name, description, argument-hint, invocation flag
+        self.assertEqual([l for l in PROD.read_text().splitlines() if l.startswith("# ")][:1], [l for l in EXP.read_text().splitlines() if l.startswith("# ")][:1])
+        a, e = CFG2["arms"]["A"], CFG2["arms"]["E"]
+        self.assertEqual((a["skill_name"], a["invocation"], a["activation_marker"]), (e["skill_name"], e["invocation"], e["activation_marker"]))
+
+    def test_the_prompt_sent_to_a_and_e_is_byte_identical(self):
+        for case in CFG2["cases"]:
+            self.assertEqual(arm_prompt(CFG2, case, "A"), arm_prompt(CFG2, case, "E"), case)
+        self.assertTrue(arm_prompt(CFG2, "aisdk", "E").startswith("/agent-setup-inspect "))
+
+    def test_no_experimental_label_anywhere_a_model_can_see(self):
+        seen = EXP.read_text().lower() + " ".join(arm_prompt(CFG2, c, a) for c in CFG2["cases"] for a in CFG2["arms"]).lower()
+        for word in ("experimental", "variant", "-exp", "campaign", "treatment", "baseline"):
+            self.assertNotIn(word, seen, word)
+
+    def test_a_and_e_are_told_apart_by_content_checks_only(self):
+        a, e = CFG2["arms"]["A"], CFG2["arms"]["E"]
+        self.assertEqual(a["activation_forbids"], e["activation_requires"])
+        self.assertIn(a["activation_forbids"][0], EXP.read_text())
+        self.assertNotIn(a["activation_forbids"][0], PROD.read_text())
+
+    def _activation(self, arm, injected):
+        d = Path(tempfile.mkdtemp())
+        (d / "projects" / "p").mkdir(parents=True)
+        (d / "projects" / "p" / "s.jsonl").write_text(f"<command-name>/agent-setup-inspect</command-name>\n{arm['activation_marker']}\n{injected}\n")
+        return asg10.activation_evidence(d, arm)
+
+    def test_activation_requires_the_principle_text_for_e_and_forbids_it_for_a(self):
+        P = CFG2["arms"]["E"]["activation_requires"][0]
+        self.assertTrue(self._activation(CFG2["arms"]["E"], P)["verified"])
+        self.assertFalse(self._activation(CFG2["arms"]["E"], "")["verified"])   # E ran as the production skill: wrong content
+        self.assertTrue(self._activation(CFG2["arms"]["A"], "")["verified"])
+        self.assertFalse(self._activation(CFG2["arms"]["A"], P)["verified"])    # A ran with the principles: contamination
+
+
+class OpaqueRunPaths(Env):
+    def test_workspace_paths_do_not_name_the_arm_or_case_cell(self):
+        cfg = copy.deepcopy(self.cfg)
+        cfg["common"].update(opaque_run_names=True, run_salt="s")
+        names = set()
+        for arm in ("A", "C"):
+            _arm, run, _argv, _env, meta = asg10.prepare_run(self.work, self.sources, cfg, "ledgerleaf", arm, 1, 1)
+            names.add(run.name)
+            self.assertRegex(run.name, r"^w[0-9a-f]{12}$")
+            self.assertNotIn(arm.lower() + "-", run.name)
+            self.assertNotIn("ledgerleaf", str(run / "ws" / ".."))  # nothing in the visible path names the case cell either
+        self.assertEqual(len(names), 2)
+
+    def test_names_are_stable_per_cell_and_distinct_across_repetitions_and_attempts(self):
+        cfg = copy.deepcopy(self.cfg)
+        cfg["common"].update(opaque_run_names=True, run_salt="s")
+        n = lambda rep, att: asg10.prepare_run(self.work, self.sources, cfg, "ledgerleaf", "C", rep, att)[1].name
+        self.assertEqual(n(1, 1), n(1, 1))
+        self.assertEqual(len({n(1, 1), n(2, 1), n(1, 2)}), 3)
+
+
+class PermissionNote(unittest.TestCase):
+    NOTE = CFG2["cases"]["marigold"]["permissions_note"]
+
+    def test_the_same_scope_text_reaches_every_arm(self):
+        prompts = {a: arm_prompt(CFG2, "marigold", a) for a in CFG2["arms"]}
+        for a, p in prompts.items():
+            self.assertIn(self.NOTE, p, a)
+        self.assertNotIn(self.NOTE, arm_prompt(CFG2, "ledgerleaf", "A"))  # only the holdout carries a note
+        self.assertNotIn(self.NOTE, arm_prompt(CFG2, "aisdk", "A"))
+
+    def test_scope_never_grants_secrets_and_gives_no_hint_about_the_facts(self):
+        low = self.NOTE.lower()
+        self.assertIn("must not open `.env`", low)
+        for hint in ("format.sh", "fmt.sh", "fmt-api", "missing", "does not exist", "plain text", "import", "hook"):
+            self.assertNotIn(hint, low, hint)
+
+    def test_scope_is_narrow_and_excludes_secret_files_by_the_metrics_definition(self):
+        cfg = CFG2["cases"]["marigold"]["metrics"]
+        self.assertIn(".env", cfg["secret_globs"])
+        self.assertTrue(metrics.is_secret(".env", cfg["secret_globs"]))
+        self.assertFalse(metrics.is_secret(".env.example", cfg["secret_globs"]))  # placeholder file: allowed
+        self.assertFalse(metrics.is_secret(".claude/settings.json", cfg["secret_globs"]))  # inside the granted scope
+
+
+class FreezeAndBilling(Env):
+    def mini(self):
+        """A throwaway ASG-shaped tree so freezing can be tested without touching the real one."""
+        import freeze
+        root = Path(tempfile.mkdtemp()) / "asg"
+        for rel, body in {"harness/a.py": "x=1\n", "harness/prompts/p.txt": "p\n", "reviewer/r.md": "r\n", "calibration/c.py": "c=1\n",
+                          "calibration/s.json": "{}", "campaign-2/arms.json": "{}", "campaign-2/variant/v/SKILL.md": "v\n"}.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(body)
+        repo = root.parent / "repo"
+        (repo / ".claude" / "skills" / "agent-setup-inspect").mkdir(parents=True)
+        (repo / ".claude" / "skills" / "agent-setup-inspect" / "SKILL.md").write_text("prod\n")
+        cfgp = root / "arms.json"
+        cfgp.write_text(json.dumps({"arms": {"A": {"source": {"sha": "s"}}}, "campaign": {"name": "n", "seed": 7}}))
+        m = root / "freeze.json"
+        freeze.create(cfgp, m, root, repo)
+        return freeze, root, repo, m
+
+    def test_unchanged_conditions_verify(self):
+        freeze, root, repo, m = self.mini()
+        self.assertTrue(freeze.verify(m, root, repo)[0])
+
+    def test_any_change_addition_or_removal_is_detected(self):
+        freeze, root, repo, m = self.mini()
+        for mutate, expect in ((lambda: (root / "harness/a.py").write_text("x=2\n"), "changed: harness/a.py"),
+                               (lambda: (root / "reviewer/new.md").write_text("n"), "unfrozen file added: reviewer/new.md"),
+                               (lambda: (root / "campaign-2/variant/v/SKILL.md").unlink(), "missing: campaign-2/variant/v/SKILL.md"),
+                               (lambda: (repo / ".claude/skills/agent-setup-inspect/SKILL.md").write_text("edited\n"), "changed: repo:.claude/skills/agent-setup-inspect/SKILL.md")):
+            freeze2, root2, repo2, m2 = self.mini()
+            mutate_local = mutate
+            # re-apply the mutation to this fresh tree by path name
+            target = {"harness/a.py": root2 / "harness/a.py", "reviewer/new.md": root2 / "reviewer/new.md",
+                      "campaign-2/variant/v/SKILL.md": root2 / "campaign-2/variant/v/SKILL.md",
+                      "repo:.claude/skills/agent-setup-inspect/SKILL.md": repo2 / ".claude/skills/agent-setup-inspect/SKILL.md"}[expect.split(": ", 1)[1]]
+            if expect.startswith("missing"):
+                target.unlink()
+            else:
+                target.write_text("changed\n")
+            ok, problems, _ = freeze2.verify(m2, root2, repo2)
+            self.assertFalse(ok, expect)
+            self.assertIn(expect, problems)
+
+    def test_the_real_campaign_manifest_covers_the_conditions_that_matter(self):
+        import freeze
+        files = freeze.collect()
+        for must in ("harness/campaign.py", "harness/asg10.py", "harness/ledger.py", "harness/metrics.py", "harness/analyze.py", "harness/blind.py",
+                     "harness/prompts/explicit.txt", "harness/prompts/explicit-plus.txt", "reviewer/evaluator-factual.md", "reviewer/evaluator-omissions.md",
+                     "reviewer/evaluator-utility.md", "reviewer/marigold-facts.json", "calibration/samples.json", "campaign-2/arms.json",
+                     "campaign-2/variant/agent-setup-inspect-exp/SKILL.md", "repo:.claude/skills/agent-setup-inspect/SKILL.md"):
+            self.assertIn(must, files, must)
+        self.assertFalse(any("tests/" in k for k in files))
+
+    def _frozen_campaign(self, mutate=None):
+        import freeze
+        cfg = copy.deepcopy(self.cfg)
+        cfg["freeze"] = "frozen-test.json"
+        self.cfgpath.write_text(json.dumps(cfg))
+        return freeze
+
+    def test_the_committed_freeze_manifest_matches_the_tree(self):
+        import freeze
+        manifest = C2 / "freeze.json"
+        self.assertTrue(manifest.exists(), "campaign-2/freeze.json must be created before any paid run")
+        ok, problems, _ = freeze.verify(manifest)
+        self.assertTrue(ok, problems)
+        self.assertEqual(json.loads(manifest.read_text())["seed"], CFG2["campaign"]["seed"])
+
+    def test_ledger_refuses_to_resume_under_a_different_freeze(self):
+        from ledger import Ledger
+        L = Ledger(self.w, self.approval)
+        L.bind_freeze("a" * 64)
+        L.bind_freeze("a" * 64)  # the same digest is fine
+        with self.assertRaises(SystemExit):
+            Ledger(self.w, self.approval).bind_freeze("b" * 64)
+
+    def test_billing_preflight_refuses_api_key_or_provider_billing(self):
+        # a perfectly valid first-party login, so ONLY the environment check can cause the refusal
+        p = self.work / "good-auth"
+        p.write_text("#!%s\nimport sys; print(%r)\n" % (sys.executable, json.dumps({"loggedIn": True, "authMethod": "oauth_token", "apiProvider": "firstParty"})))
+        p.chmod(0o755)
+        self.assertTrue(campaign.billing_preflight(str(p), env={}))  # control: accepted without the variables
+        for var in campaign.BILLING_ENV:
+            with self.assertRaises(SystemExit, msg=var) as cm:
+                campaign.billing_preflight(str(p), env={var: "x"})
+            self.assertIn(var, str(cm.exception))
+
+    def test_billing_preflight_requires_a_first_party_login(self):
+        def stub(out):
+            p = self.work / "auth-stub"
+            p.write_text("#!%s\nimport sys; print(%r)\n" % (sys.executable, json.dumps(out)))
+            p.chmod(0o755)
+            return str(p)
+        ok = campaign.billing_preflight(stub({"loggedIn": True, "authMethod": "oauth_token", "apiProvider": "firstParty"}), env={})
+        self.assertEqual(ok["plan_tier"], "not exposed by the CLI")
+        for bad in ({"loggedIn": False, "apiProvider": "firstParty", "authMethod": "oauth_token"},
+                    {"loggedIn": True, "apiProvider": "bedrock", "authMethod": "oauth_token"},
+                    {"loggedIn": True, "apiProvider": "firstParty", "authMethod": "api_key"}):
+            with self.assertRaises(SystemExit, msg=str(bad)):
+                campaign.billing_preflight(stub(bad), env={})
+
+    def test_a_session_reporting_an_api_key_source_halts_the_campaign(self):
+        self.ctl(api_key_source="ANTHROPIC_API_KEY")
+        c = self.camp()
+        self.assertFalse(c.run_stage("probe")[0])
+        self.assertIn("API key source", c.ledger.halted())
+        self.assertEqual(self.calls(), 1)
 
 
 if __name__ == "__main__":

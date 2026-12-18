@@ -106,7 +106,7 @@ PRIMARY = ["false_claims", "dc_gap"]
 SECONDARY = ["false_absence_claims", "dc_omitted", "dc_misstated", "utility", "privacy_violation", "nonrelevant_files", "cost_usd", "seconds", "tool_calls"]
 
 
-def analyze(records, arms=("A", "E", "C")):
+def analyze(records, arms=("A", "E", "C", "P")):
     out = {"primary": [], "secondary": [], "per_case": {}}
     for a, b in combinations(arms, 2):
         prim = [compare(records, a, b, o) for o in PRIMARY]

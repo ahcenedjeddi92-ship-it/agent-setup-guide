@@ -22,6 +22,7 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -31,6 +32,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ASG / "calibration"))
 import asg10  # noqa: E402
 import calibrate  # noqa: E402
+import freeze  # noqa: E402
 from ledger import Ledger, LedgerError  # noqa: E402
 
 STAGES = ["probe", "calibration", "generation", "evaluation"]
@@ -58,6 +60,14 @@ class Campaign:
         self.sources = Path(sources).resolve() if sources else None
         self.cfg = json.loads(Path(cfg_path or HERE / "arms.json").read_text())
         self.ledger = Ledger(self.work, approval_file)
+        fr = self.cfg.get("freeze")
+        if fr:  # frozen conditions are verified here, before any paid stage can start, and bound into the ledger
+            ok, problems, dig = freeze.verify(ASG / fr)
+            if not ok:
+                asg10.die("frozen conditions changed; refusing to run: " + "; ".join(problems[:5]))
+            self.ledger.bind_freeze(dig)
+        if seed is None:
+            seed = self.cfg.get("campaign", {}).get("seed")
         self.seed = seed
         self.budgets = self.cfg["common"]["stage_budgets_usd"]
         self.tools = self.cfg["common"]["tools"].split(",")
@@ -303,6 +313,27 @@ class Campaign:
         return passed, detail
 
 
+BILLING_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")
+
+
+def billing_preflight(claude=None, env=None):
+    """Refuse to start a paid session unless Claude Code is signed in with a first-party login and no API-key or third-party
+    provider is configured. The operator approved subscription use only. Returns a short description of what was verified.
+    It cannot read the plan tier."""
+    env = os.environ if env is None else env
+    present = [k for k in BILLING_ENV if env.get(k)]
+    if present:
+        asg10.die(f"separate API or provider billing could apply: {', '.join(present)} is set; refusing (subscription use only)")
+    p = subprocess.run([claude or os.environ.get("ASG10_CLAUDE", "claude"), "auth", "status"], capture_output=True, text=True, timeout=60)
+    try:
+        st = json.loads(p.stdout)
+    except ValueError:
+        asg10.die("could not read `claude auth status`; refusing to start paid sessions")
+    if not st.get("loggedIn") or st.get("apiProvider") != "firstParty" or str(st.get("authMethod", "")).lower() in ("api_key", "apikey", "api-key"):
+        asg10.die(f"not a first-party subscription login (loggedIn={st.get('loggedIn')}, provider={st.get('apiProvider')}, method={st.get('authMethod')}); refusing")
+    return {"authMethod": st.get("authMethod"), "apiProvider": st.get("apiProvider"), "plan_tier": "not exposed by the CLI"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -314,13 +345,15 @@ def main():
         if name == "run":
             p.add_argument("--sources", required=True)
             p.add_argument("--stage", required=True, choices=STAGES + ["all"])
-            p.add_argument("--seed", type=int, default=0)
+            p.add_argument("--seed", type=int, default=None, help="default: campaign.seed from the config")
         if name == "diagnose":
             p.add_argument("--sources", required=True)
             p.add_argument("--variant", required=True)
         if name == "clear-halt":
             p.add_argument("--reason", required=True)
     a = ap.parse_args()
+    if a.cmd in ("run", "diagnose"):
+        print("billing preflight:", json.dumps(billing_preflight()))
     c = Campaign(a.work, getattr(a, "sources", None), a.approval_file, a.arms_config, getattr(a, "seed", None))
     if a.cmd == "status":
         print(json.dumps(c.ledger.snapshot(), indent=1))

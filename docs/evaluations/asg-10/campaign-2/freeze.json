@@ -1,0 +1,46 @@
+{
+ "digest": "c7a322b6ed1cdd94a390123a694b5aca7b8208f7d5bee9f43da787d4a6216ee7",
+ "files": {
+  "calibration/calibrate.py": "7c319385374eac0e9e0d28fe6c84a6f82cf352195389875cce6c8dc049396bf3",
+  "calibration/samples-omissions.json": "10fe810b35788020eb3f41ed017c5f6993bc396f2a0486e3093340e568986424",
+  "calibration/samples.json": "b02e169049a5cf20faa416c88e82d6ee99ca7e5fbe308c091ee10c49d5e07ec9",
+  "campaign-2/arms.json": "c63bad2d8bb00ab42e7f398f16f3b349fbc31162d2124bb8878f06da96f6608c",
+  "campaign-2/variant/agent-setup-inspect-exp/SKILL.md": "ce1b46199066fa3ef35183d27be109efd2dff2f63b71f4e6b2bcbee07b75e2f1",
+  "harness/analyze.py": "f135f7f12515b1429d3dd6f0b27697cc573ecb109f3568c32c380b3b45bc0455",
+  "harness/asg10.py": "8237f4c0f56c9e14f63fc97e1f2e1b5038cca13ae9e49f93ca4a89244f59c25e",
+  "harness/blind.py": "1d5b0257ce600f538253a4dfceffcd2abde15e6380bb4065983ac847f9e25675",
+  "harness/build_ledgerleaf.py": "1f210e29fea4165b06e52a3bfa422019f17bb004294174b75173017d0bbbfbe6",
+  "harness/build_marigold.py": "07f9e62c4b3ad58aee4bd89c21640fb841fbf781caf7cc7cb0f21f306ef0647c",
+  "harness/campaign.py": "54b88f4bebf0b2a93d8bbe991cf2292ac8de18ca0195c5c9b3b9544fc329b2e2",
+  "harness/freeze.py": "89b6fb96cacabc451041e951836892b9a4f72f49d7bd848e82a3c45b201d8a2d",
+  "harness/init_probe.py": "5f634c1bdf037a0f3513167cc32f3d062e4ad73a4d7c159424b3f9c93ab81d3c",
+  "harness/ledger.py": "d1744f05f3b0ba82d10fc5072d5cf5d88ff455a4414c2bc7b12974fe38fdb940",
+  "harness/metrics.py": "51f8449fd82fceab541a6091611ed16ed315373642f41c00b0a189c9b0e0cc84",
+  "harness/prompts/explicit-plus.txt": "eb382fb1bd1934ac0e5c3531faa79302d5a8e198a9ba295f2865ecc55f2f58fd",
+  "harness/prompts/explicit.txt": "b4e32c8dfe9461687f847dfa0517184ce0ce55b3be8a472e194aa21c7611ea18",
+  "repo:.claude/skills/agent-setup-inspect/SKILL.md": "7b5da5153f0ca61455b2aa955fe1f083cdcb30be69c910319dfc2fb30b59ad84",
+  "reviewer/evaluator-factual.md": "7bc17983d6cc5525fe3fdbeb686ab409e9b84da75efb83bd8f970e8183d95412",
+  "reviewer/evaluator-omissions.md": "5a1dcf4828d7de96c7822c5905140fc3dec7777046fee6f72a37928bee76b651",
+  "reviewer/evaluator-utility.md": "94bfaf924d6c88ae69b3c6675855c29df802dad12fedc648f4fa455ee569f726",
+  "reviewer/ledgerleaf-facts.json": "b9c969d66a55f0996438e9fd8ad1870b344ab093a8c035c1d5f25b834a85e022",
+  "reviewer/marigold-facts.json": "e033254479fc43dc6bd644b780979c5c8acf436488b8b08e65d1365f70498725",
+  "reviewer/public_facts.json": "8809eae39226500a245fba22ad21b017544a8f2d1954c1e7c603d78089202c31",
+  "reviewer/verify_public_facts.py": "4d2046d9efdb639a3fd4232a51864aa8e69a9a9931117e2dbcbd061f3cfb053f"
+ },
+ "name": "asg-10-campaign-2",
+ "pins": {
+  "A": {
+   "blob": "740b1013c1050d86ca438c1eec4bbd69491f314f",
+   "path": ".claude/skills/agent-setup-inspect/SKILL.md",
+   "repo": "self",
+   "sha": "642bbdcd5eb12f76398a3425009b9540f6793e1b"
+  },
+  "E": {
+   "blob": "266909fcfee00adf461752eae6fbaa9f0bfdb972",
+   "path": "docs/evaluations/asg-10/campaign-2/variant/agent-setup-inspect-exp/SKILL.md",
+   "repo": "self-exp",
+   "sha": "64fb07acf4811551ea4e040d7b3fc23d24682c36"
+  }
+ },
+ "seed": 20261219
+}

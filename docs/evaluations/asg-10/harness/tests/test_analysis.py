@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "calibration"))
 import analyze  # noqa: E402
 import blind  # noqa: E402
 
-ARMS, CASES = ["A", "E", "C"], ["aisdk", "ledgerleaf", "marigold"]
+ARMS, CASES = ["A", "E", "C", "P"], ["aisdk", "ledgerleaf", "marigold"]
 LEAK = ("Using /agent-setup-inspect-exp now. This is the agent-setup-inspect skill (experimental variant). Run claude-code-setup:claude-automation-recommender "
         "or /setup-audit-lite. See /home/user/asg10-work/runs/ledgerleaf-A-r1/ws/CLAUDE.md and run ledgerleaf-E-r3-a2. Roadmap item.")
 
@@ -41,8 +41,8 @@ class BlindedPackets(unittest.TestCase):
 
     def test_key_is_sealed_separately_and_is_a_bijection(self):
         out, key = build()
-        self.assertEqual(len(key), 45)
-        self.assertEqual(len({(v["case"], v["arm"], v["rep"]) for v in key.values()}), 45)
+        self.assertEqual(len(key), 60)
+        self.assertEqual(len({(v["case"], v["arm"], v["rep"]) for v in key.values()}), 60)
         self.assertTrue((out / "sealed" / "key.json").exists())
         self.assertFalse(any("key" in p.name for p in (out / "packet").rglob("*")))
         self.assertNotIn("arm", (out / "packet" / "review-sheet.csv").read_text().split("\n")[0])
@@ -66,7 +66,7 @@ class BlindedPackets(unittest.TestCase):
         for v in key.values():
             cells[(v["case"], v["arm"])] = cells.get((v["case"], v["arm"]), 0) + 1
         self.assertEqual(set(cells.values()), {3})
-        self.assertEqual(len(cells), 9)
+        self.assertEqual(len(cells), 12)
 
     def test_review_sheet_lists_every_report_with_blank_ratings(self):
         out, key = build()
@@ -131,6 +131,80 @@ class Analysis(unittest.TestCase):
         self.assertEqual(analyze.omission_rates(o), {"omitted": 0.25, "misstated": 0.25, "gap": 0.5})
         u = {"dimensions": {"x": {"rating": "strong"}, "y": {"rating": "weak"}, "z": {"rating": "adequate"}}}
         self.assertEqual(analyze.utility_score(u), 1.0)
+
+
+class ReviewStatus(unittest.TestCase):
+    def packet(self):
+        out, key = build(5)
+        return out, key
+
+    def sheet(self, out, reviewer, ids, fill=True):
+        p = out / f"{reviewer}.csv"
+        with open(p, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=blind.REVIEW_COLUMNS)
+            w.writeheader()
+            for i in ids:
+                w.writerow({"report_id": i, "recommendation_quality_1to5": "4" if fill else "", "would_act_on_top_recommendation_yes_no": "yes" if fill else ""})
+        return p
+
+    def test_a_new_packet_is_pending_with_no_reviewers_and_says_so(self):
+        out, key = self.packet()
+        st = blind.read_status(out)
+        self.assertEqual((st["status"], st["reviewers"]), ("pending", {}))
+        self.assertIn("PENDING", (out / "packet" / "REVIEW-STATUS.md").read_text())
+        self.assertIn("no human-review results", (out / "packet" / "REVIEW-STATUS.md").read_text().lower())
+
+    def test_the_key_cannot_be_released_while_pending_or_in_progress(self):
+        out, key = self.packet()
+        with self.assertRaises(SystemExit):
+            blind.unseal(out)
+        ids = sorted(key)
+        blind.record_review(out, "r1", self.sheet(out, "r1", ids))
+        self.assertEqual(blind.read_status(out)["status"], "in_progress")  # one reviewer is not enough
+        with self.assertRaises(SystemExit):
+            blind.unseal(out)
+
+    def test_blank_or_partial_sheets_do_not_count(self):
+        out, key = self.packet()
+        ids = sorted(key)
+        blind.record_review(out, "r1", self.sheet(out, "r1", ids))
+        blind.record_review(out, "r2", self.sheet(out, "r2", ids, fill=False))  # nothing actually rated
+        self.assertNotEqual(blind.read_status(out)["status"], "complete")
+        blind.record_review(out, "r3", self.sheet(out, "r3", ids[:2]))           # far below the shared minimum
+        self.assertNotEqual(blind.read_status(out)["status"], "complete")
+        with self.assertRaises(SystemExit):
+            blind.unseal(out)
+
+    def test_each_required_field_must_be_valid_on_its_own(self):
+        out, key = self.packet()
+        ids = sorted(key)
+
+        def sheet(name, quality, act):
+            p = out / f"{name}.csv"
+            with open(p, "w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=blind.REVIEW_COLUMNS)
+                w.writeheader()
+                for i in ids:
+                    w.writerow({"report_id": i, "recommendation_quality_1to5": quality, "would_act_on_top_recommendation_yes_no": act})
+            return p
+        for name, q, act in (("rating-only", "4", ""), ("act-only", "", "yes"), ("bad-rating", "9", "yes"), ("bad-act", "3", "maybe")):
+            st = blind.record_review(out, name, sheet(name, q, act))
+            self.assertEqual(st["reviewers"][name], [], f"{name} must not count as reviewed")
+        blind.record_review(out, "good", sheet("good", "3", "no"))
+        self.assertEqual(len(blind.read_status(out)["reviewers"]["good"]), len(ids))
+
+    def test_two_reviewers_with_a_shared_subset_complete_the_review_and_release_the_key(self):
+        out, key = self.packet()
+        ids = sorted(key)
+        blind.record_review(out, "r1", self.sheet(out, "r1", ids))
+        blind.record_review(out, "r2", self.sheet(out, "r2", ids))
+        self.assertEqual(blind.read_status(out)["status"], "complete")
+        self.assertEqual(blind.unseal(out), key)
+
+    def test_reviewer_ids_are_validated(self):
+        out, key = self.packet()
+        with self.assertRaises(SystemExit):
+            blind.record_review(out, "../x", self.sheet(out, "ok", sorted(key)))
 
 
 class OmissionGates(unittest.TestCase):
