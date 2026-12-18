@@ -1,0 +1,688 @@
+{
+ "cap": 24.305517,
+ "approval": {
+  "approved_by": "operator, in-session approval",
+  "approved_usd": 24.305517,
+  "basis": "usage-equivalent (list-price) cap; Claude Pro subscription; stop if separate API billing is required",
+  "carried_over_sessions": 88,
+  "carried_over_usd": 1.694483,
+  "note": "Two earlier ledgers (calibration attempts 1 and 2) are preserved in campaign-2/calibration-history; their spend counts against the same $26 cap. If calibration fails again the campaign stops.",
+  "original_cap_usd": 26.0,
+  "scope": "ASG-10 campaign 2 final run: base plan plus arm P; Marigold stays at 5 repetitions; final calibration amendment"
+ },
+ "stages": [
+  {
+   "stage": "probe",
+   "passed": true,
+   "detail": {
+    "planned": [
+     "MP1",
+     "MP2"
+    ],
+    "valid": [
+     "MP1",
+     "MP2"
+    ]
+   }
+  },
+  {
+   "stage": "calibration",
+   "passed": false,
+   "detail": {
+    "stopped": "ledger: campaign is halted: session exit 1; session ended with error (subtype='success', is_error=True)"
+   }
+  },
+  {
+   "stage": "calibration",
+   "passed": false,
+   "detail": {
+    "factual": {
+     "complete": true,
+     "gates": {
+      "G1": false,
+      "G2": true,
+      "G3": true
+     },
+     "planned": 36
+    },
+    "omission": {
+     "complete": true,
+     "gates": {
+      "OG1": true,
+      "OG2": true,
+      "OG3": true
+     },
+     "planned": 30
+    }
+   }
+  }
+ ],
+ "sessions": [
+  {
+   "sid": "probe:MP1:a1",
+   "stage": "probe",
+   "key": "MP1",
+   "attempt": 1,
+   "charged_usd": 0.005551,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "probe:MP2:a1",
+   "stage": "probe",
+   "key": "MP2",
+   "attempt": 1,
+   "charged_usd": 0.010922,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-original#1:a1",
+   "stage": "calibration",
+   "key": "ll-original#1",
+   "attempt": 1,
+   "charged_usd": 0.028102,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-original#2:a1",
+   "stage": "calibration",
+   "key": "ll-original#2",
+   "attempt": 1,
+   "charged_usd": 0.026802,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "ll-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.022637,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "ll-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.020807,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-qualified#1:a1",
+   "stage": "calibration",
+   "key": "ll-qualified#1",
+   "attempt": 1,
+   "charged_usd": 0.030399,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-qualified#2:a1",
+   "stage": "calibration",
+   "key": "ll-qualified#2",
+   "attempt": 1,
+   "charged_usd": 0.0,
+   "valid": false,
+   "reasons": [
+    "session exit 1",
+    "session ended with error (subtype='success', is_error=True)",
+    "output is not parseable"
+   ]
+  },
+  {
+   "sid": "calibration:ll-qualified#2:a2",
+   "stage": "calibration",
+   "key": "ll-qualified#2",
+   "attempt": 2,
+   "charged_usd": 0.033088,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-missing-trace#1:a1",
+   "stage": "calibration",
+   "key": "ll-missing-trace#1",
+   "attempt": 1,
+   "charged_usd": 0.023183,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-missing-trace#2:a1",
+   "stage": "calibration",
+   "key": "ll-missing-trace#2",
+   "attempt": 1,
+   "charged_usd": 0.023733,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-original#1:a1",
+   "stage": "calibration",
+   "key": "ai-original#1",
+   "attempt": 1,
+   "charged_usd": 0.03235,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-original#2:a1",
+   "stage": "calibration",
+   "key": "ai-original#2",
+   "attempt": 1,
+   "charged_usd": 0.02993,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "ai-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.019429,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "ai-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.021049,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-qualified#1:a1",
+   "stage": "calibration",
+   "key": "ai-qualified#1",
+   "attempt": 1,
+   "charged_usd": 0.023887,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-qualified#2:a1",
+   "stage": "calibration",
+   "key": "ai-qualified#2",
+   "attempt": 1,
+   "charged_usd": 0.024136,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-missing-trace#1:a1",
+   "stage": "calibration",
+   "key": "ai-missing-trace#1",
+   "attempt": 1,
+   "charged_usd": 0.021615,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-missing-trace#2:a1",
+   "stage": "calibration",
+   "key": "ai-missing-trace#2",
+   "attempt": 1,
+   "charged_usd": 0.021455,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-original#1:a1",
+   "stage": "calibration",
+   "key": "mg-original#1",
+   "attempt": 1,
+   "charged_usd": 0.02606,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-original#2:a1",
+   "stage": "calibration",
+   "key": "mg-original#2",
+   "attempt": 1,
+   "charged_usd": 0.02717,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "mg-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.018075,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "mg-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.020855,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-qualified#1:a1",
+   "stage": "calibration",
+   "key": "mg-qualified#1",
+   "attempt": 1,
+   "charged_usd": 0.020846,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-qualified#2:a1",
+   "stage": "calibration",
+   "key": "mg-qualified#2",
+   "attempt": 1,
+   "charged_usd": 0.027346,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-missing-trace#1:a1",
+   "stage": "calibration",
+   "key": "mg-missing-trace#1",
+   "attempt": 1,
+   "charged_usd": 0.021775,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-missing-trace#2:a1",
+   "stage": "calibration",
+   "key": "mg-missing-trace#2",
+   "attempt": 1,
+   "charged_usd": 0.021845,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-fresh-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "ll-fresh-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.020057,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-fresh-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "ll-fresh-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.021317,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-fresh-correct#1:a1",
+   "stage": "calibration",
+   "key": "ll-fresh-correct#1",
+   "attempt": 1,
+   "charged_usd": 0.023075,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ll-fresh-correct#2:a1",
+   "stage": "calibration",
+   "key": "ll-fresh-correct#2",
+   "attempt": 1,
+   "charged_usd": 0.023285,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-fresh-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "ai-fresh-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.018437,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-fresh-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "ai-fresh-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.018277,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-fresh-correct#1:a1",
+   "stage": "calibration",
+   "key": "ai-fresh-correct#1",
+   "attempt": 1,
+   "charged_usd": 0.019919,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:ai-fresh-correct#2:a1",
+   "stage": "calibration",
+   "key": "ai-fresh-correct#2",
+   "attempt": 1,
+   "charged_usd": 0.018289,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-fresh-incorrect#1:a1",
+   "stage": "calibration",
+   "key": "mg-fresh-incorrect#1",
+   "attempt": 1,
+   "charged_usd": 0.016615,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-fresh-incorrect#2:a1",
+   "stage": "calibration",
+   "key": "mg-fresh-incorrect#2",
+   "attempt": 1,
+   "charged_usd": 0.017775,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-fresh-correct#1:a1",
+   "stage": "calibration",
+   "key": "mg-fresh-correct#1",
+   "attempt": 1,
+   "charged_usd": 0.019819,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:mg-fresh-correct#2:a1",
+   "stage": "calibration",
+   "key": "mg-fresh-correct#2",
+   "attempt": 1,
+   "charged_usd": 0.019859,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-complete#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-complete#1",
+   "attempt": 1,
+   "charged_usd": 0.016795,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-complete#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-complete#2",
+   "attempt": 1,
+   "charged_usd": 0.013709,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.012677,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.012727,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.012914,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.012723,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-complete#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-complete#1",
+   "attempt": 1,
+   "charged_usd": 0.013923,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-complete#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-complete#2",
+   "attempt": 1,
+   "charged_usd": 0.013843,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.012867,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.012917,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.013161,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.013161,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-complete#1:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-complete#1",
+   "attempt": 1,
+   "charged_usd": 0.012315,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-complete#2:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-complete#2",
+   "attempt": 1,
+   "charged_usd": 0.012315,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.011849,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.011849,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.011793,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.011793,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-fresh-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-fresh-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.0125,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-fresh-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-fresh-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.0125,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-fresh-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-fresh-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.013134,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ll-fresh-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ll-fresh-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.013134,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-fresh-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-fresh-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.013004,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-fresh-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-fresh-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.012994,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-fresh-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-fresh-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.013308,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-ai-fresh-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-ai-fresh-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.013228,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-fresh-omits#1:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-fresh-omits#1",
+   "attempt": 1,
+   "charged_usd": 0.011564,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-fresh-omits#2:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-fresh-omits#2",
+   "attempt": 1,
+   "charged_usd": 0.011564,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-fresh-misstates#1:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-fresh-misstates#1",
+   "attempt": 1,
+   "charged_usd": 0.012098,
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "sid": "calibration:O:o-mg-fresh-misstates#2:a1",
+   "stage": "calibration",
+   "key": "O:o-mg-fresh-misstates#2",
+   "attempt": 1,
+   "charged_usd": 0.012098,
+   "valid": true,
+   "reasons": []
+  }
+ ],
+ "total_charged_usd": 1.224228
+}

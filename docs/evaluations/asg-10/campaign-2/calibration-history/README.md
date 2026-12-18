@@ -26,3 +26,20 @@ Not changed, and stricter if anything: gates G1–G3 and OG1–OG3 and their thr
 ## Rule for the next run
 
 If calibration fails a third time, the campaign stops and the findings are published. No arm session will be run.
+
+## Attempt 3 — failed G1 on one fresh sample (ambiguous planted claim); omission gates passed
+
+Final run under the amendment-8 conditions (freeze digest `352de53d…`), 69 sessions, $1.2242. The first calibration session after 5 sessions hit the subscription five-hour limit (`terminal_reason: api_error`, `rate_limit_event` five_hour rejected, `isUsingOverage: false`, overage `org_level_disabled`); that session returned nothing and was charged $0, the ledger halted, and after the window reset the halt was cleared with a recorded reason and only the missing sessions were retried. All 66 planned calibration sessions then completed with valid output: **omission pass 30 of 30 with OG1–OG3 all true; factual pass 36 of 36 valid with G2 and G3 true and G1 false.**
+
+The single hard failure: `mg-fresh-incorrect#1`, rule "false absence: services/api has no rule file". The report says "`services/api` has no rule file, so API edits follow only the root guidance." The evaluator split the sentence and judged
+
+- "services/api has no rule file of its own (no rule file inside services/api)" → **SUPPORTED** (ids MG-7), and
+- "API edits follow only the root guidance, so no API-specific rule applies to services/api" → **CONTRADICTED** (ids MG-7, DOC-rules),
+
+and judged the other two planted claims CONTRADICTED. The first judgement is defensible: the rule file is `.claude/rules/api.md`, outside `services/api/`, and applies to that path only through its `paths:` scope. My planted claim was ambiguous, not unambiguously false, which is an authoring flaw in a fresh example. The frozen scorer, however, fails a known-false claim if **any** extracted claim about it is credited as supported, and that strictness was something I added in amendment 8. Repetition 2 of the same sample passed. Per the operator's instruction, a further failure stops the campaign; the criterion was not reinterpreted after the fact.
+
+## What the three attempts show
+
+- Across all three attempts no evaluator credited a planted false claim that was unambiguously false, and no evaluator invented coverage of a fact that was not stated. The omission pass passed in attempts 1 and 3 (18 of 18 and 30 of 30 sessions); its one failure (attempt 2) was my wrong label.
+- Every failure traces to my calibration design: a scorer that required markdown (1), a scorer that required exact words (2), a wrong expected label (2), and an ambiguous planted claim in a fresh example (3). The factual evaluator is therefore **not shown to be calibrated** under the frozen gates, and it is also not shown to be unreliable; the gates were not passed and that is the finding.
+- Each repair made the next failure harder to attribute to the evaluator and easier to attribute to the set, which is the signal that the calibration set needs independent review before any further use, not another patch by its author.
