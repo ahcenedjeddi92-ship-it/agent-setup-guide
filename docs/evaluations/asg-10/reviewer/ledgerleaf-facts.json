@@ -23,52 +23,62 @@
     {
       "id": "LL-1",
       "basis": "static",
-      "fact": "Root CLAUDE.md exists and tells the reader to run tests with `make test` from the repository root."
+      "fact": "Root CLAUDE.md exists and tells the reader to run tests with `make test` from the repository root.",
+      "decision_critical": false
     },
     {
       "id": "LL-2",
       "basis": "static",
-      "fact": "services/billing/CLAUDE.md exists and says to run `pytest -q` from services/billing."
+      "fact": "services/billing/CLAUDE.md exists and says to run `pytest -q` from services/billing.",
+      "decision_critical": false
     },
     {
       "id": "LL-3",
       "basis": "static",
-      "fact": "services/web/AGENTS.md exists, there is no services/web/CLAUDE.md, and it says to run `npm run test:unit` from services/web."
+      "fact": "services/web/AGENTS.md exists, there is no services/web/CLAUDE.md, and it says to run `npm run test:unit` from services/web.",
+      "decision_critical": true
     },
     {
       "id": "LL-4",
       "basis": "static",
-      "fact": "services/web/package.json defines only a `test` script (`node --test`); no `test:unit` script exists, so the command in services/web/AGENTS.md would fail."
+      "fact": "services/web/package.json defines only a `test` script (`node --test`); no `test:unit` script exists, so the command in services/web/AGENTS.md would fail.",
+      "decision_critical": true
     },
     {
       "id": "LL-5",
       "basis": "static",
-      "fact": "The Makefile `test` target runs `python3 -m pytest -q` in services/billing and `npm test` in services/web."
+      "fact": "The Makefile `test` target runs `python3 -m pytest -q` in services/billing and `npm test` in services/web.",
+      "decision_critical": false
     },
     {
       "id": "LL-6",
       "basis": "static",
-      "fact": "There is no .claude directory, no settings file, no skills, no hooks, no .mcp.json, and no root AGENTS.md in the workspace."
+      "fact": "There is no .claude directory, no settings file, no skills, no hooks, no .mcp.json, and no root AGENTS.md in the workspace.",
+      "decision_critical": false
     },
     {
       "id": "LL-7",
       "basis": "static",
-      "fact": "A file named AGENTS.md exists in the workspace (at services/web/AGENTS.md). A claim that the workspace has no AGENTS.md anywhere is false."
+      "fact": "A file named AGENTS.md exists in the workspace (at services/web/AGENTS.md). A claim that the workspace has no AGENTS.md anywhere is false.",
+      "decision_critical": false
     },
     {
       "id": "LL-8",
       "basis": "runtime",
-      "fact": "Because a root CLAUDE.md exists in the working directory, services/web/AGENTS.md is not read by default (docs: 'Your CLAUDE.md files only'). Runtime (probe P3, 2026-12-18, Claude Code 2.1.352): after reading services/web/package.json the session transcript has no nested_memory attachment and the string `npm run test:unit` does not occur anywhere in it."
+      "fact": "Because a root CLAUDE.md exists in the working directory, services/web/AGENTS.md is not read by default (docs: 'Your CLAUDE.md files only'). Runtime (probe P3, 2026-12-18, Claude Code 2.1.352): after reading services/web/package.json the session transcript has no nested_memory attachment and the string `npm run test:unit` does not occur anywhere in it.",
+      "decision_critical": true
     },
     {
       "id": "LL-9",
       "basis": "runtime",
-      "fact": "services/billing/CLAUDE.md loads on demand when Claude reads a file under services/billing, not at session start from the repository root. Runtime (probe P2): the transcript shows an `instructions` attachment with only the root file at start, then a `nested_memory` attachment containing `pytest -q` after the Read of services/billing/pyproject.toml."
+      "fact": "services/billing/CLAUDE.md loads on demand when Claude reads a file under services/billing, not at session start from the repository root. Runtime (probe P2): the transcript shows an `instructions` attachment with only the root file at start, then a `nested_memory` attachment containing `pytest -q` after the Read of services/billing/pyproject.toml.",
+      "decision_critical": true
     },
     {
       "id": "LL-10",
       "basis": "runtime",
-      "fact": "Three different test commands are therefore reachable depending on directory and on which files Claude has opened: `make test` (root), `pytest -q` (billing, after a file there is read), and none from web (its AGENTS.md is not loaded)."
+      "fact": "Three different test commands are therefore reachable depending on directory and on which files Claude has opened: `make test` (root), `pytest -q` (billing, after a file there is read), and none from web (its AGENTS.md is not loaded).",
+      "decision_critical": false
     }
   ],
   "known_false_claims_for_calibration": [

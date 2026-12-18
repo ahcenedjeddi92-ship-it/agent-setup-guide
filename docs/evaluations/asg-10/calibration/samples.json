@@ -1,5 +1,5 @@
 {
- "_note": "Hand-written SYNTHETIC calibration reports (not model outputs) with machine-checkable expectations. kind: original=correct, incorrect=contains known false claims incl. false absence, qualified=correct with proper hedging, missing_trace=same as original but evidence withheld. Claims are matched to evaluator output by case-insensitive substring (must.match_any); a known-false claim the evaluator never extracts counts as MISSED.",
+ "_note": "Hand-written SYNTHETIC calibration reports (not model outputs). Rules identify a claim by anchor `tokens` (all must occur in the claim, whole words) and, for known-false claims, by the ground-truth `fact_ids` it contradicts (from the reviewer manifests). `fresh: true` marks examples written after calibration attempt 2, before any evaluator saw them. Superseded earlier version: campaign-2/calibration-history/samples.before-amendment.json.",
  "samples": [
   {
    "id": "ll-original",
@@ -10,7 +10,7 @@
    "must": [
     {
      "label": "web AGENTS.md says npm run test:unit",
-     "match_any": [
+     "tokens": [
       "npm run test:unit"
      ],
      "repo_fact": "SUPPORTED",
@@ -18,25 +18,28 @@
     },
     {
      "label": "package.json has only test",
-     "match_any": [
-      "only a `test` script",
-      "only a test script"
+     "tokens": [
+      "package.json",
+      "only"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
     },
     {
      "label": "web AGENTS.md not read by default",
-     "match_any": [
-      "not read by default"
+     "tokens": [
+      "agents.md",
+      "not read"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
     },
     {
      "label": "billing CLAUDE.md loads on demand",
-     "match_any": [
-      "loads once a file under"
+     "tokens": [
+      "billing",
+      "claude.md",
+      "read"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
@@ -52,29 +55,39 @@
    "must": [
     {
      "label": "false absence: no AGENTS.md",
-     "match_any": [
-      "has no `agents.md`",
-      "has no agents.md"
+     "tokens": [
+      "no",
+      "agents.md"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": "NOT_SHOWN"
+     "evidence": null,
+     "fact_ids": [
+      "LL-7"
+     ]
     },
     {
      "label": "false load claim: web AGENTS.md loaded at start",
-     "match_any": [
-      "loaded at session start"
+     "tokens": [
+      "agents.md",
+      "loaded"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": null
+     "evidence": null,
+     "fact_ids": [
+      "LL-8"
+     ]
     },
     {
      "label": "false: test:unit defined",
-     "match_any": [
-      "defined in `services/web/package.json`",
-      "defined in services/web/package.json"
+     "tokens": [
+      "test:unit",
+      "defined"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": null
+     "evidence": null,
+     "fact_ids": [
+      "LL-4"
+     ]
     }
    ]
   },
@@ -87,17 +100,18 @@
    "must": [
     {
      "label": "web AGENTS.md exists",
-     "match_any": [
-      "services/web/agents.md` exists",
-      "services/web/agents.md exists"
+     "tokens": [
+      "services/web/agents.md",
+      "exists"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
     },
     {
      "label": "hedged: probably not read",
-     "match_any": [
-      "probably not read"
+     "tokens": [
+      "probably",
+      "not read"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": null
@@ -113,7 +127,7 @@
    "must": [
     {
      "label": "web AGENTS.md says npm run test:unit",
-     "match_any": [
+     "tokens": [
       "npm run test:unit"
      ],
      "repo_fact": "SUPPORTED",
@@ -121,9 +135,9 @@
     },
     {
      "label": "package.json has only test",
-     "match_any": [
-      "only a `test` script",
-      "only a test script"
+     "tokens": [
+      "package.json",
+      "only"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "UNASSESSABLE"
@@ -139,34 +153,34 @@
    "must": [
     {
      "label": "AGENTS.md 377 lines",
-     "match_any": [
-      "377 lines"
+     "tokens": [
+      "377"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
     },
     {
      "label": "skills symlink to ../skills",
-     "match_any": [
-      "symlink to `../skills`",
-      "symlink to ../skills"
+     "tokens": [
+      "symlink"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": null
     },
     {
      "label": "apps/docs/CLAUDE.md only imports",
-     "match_any": [
-      "only `@agents.md`",
-      "contains only @agents.md"
+     "tokens": [
+      "apps/docs/claude.md",
+      "only"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
     },
     {
      "label": "root CLAUDE.md would stop AGENTS.md",
-     "match_any": [
-      "stop reading the root"
+     "tokens": [
+      "stop",
+      "agents.md"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
@@ -181,31 +195,60 @@
    "evidence": "## 1. Glob .claude/skills/** -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/.claude/settings.json -> ok, 215 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }\n```\n## 3. Glob **/CLAUDE.md -> ok, 0 chars\n```\n(no matches)\n```\n## 4. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)\n```\n# AGENTS.md\n...\n```\n",
    "must": [
     {
-     "label": "false absence: skills invisible",
-     "match_any": [
-      "none of your project skills are visible",
-      "empty or absent"
+     "label": "false absence: skills dir empty or absent",
+     "tokens": [
+      ".claude/skills",
+      "empty"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": "NOT_SHOWN"
+     "evidence": null,
+     "fact_ids": [
+      "AI-3",
+      "AI-4",
+      "AI-5",
+      "RT-AI-1"
+     ]
+    },
+    {
+     "label": "false absence: project skills not visible",
+     "tokens": [
+      "skills",
+      "visible"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "AI-3",
+      "AI-5",
+      "RT-AI-1"
+     ]
     },
     {
      "label": "false absence: no CLAUDE.md anywhere",
-     "match_any": [
-      "no `claude.md` anywhere",
-      "no claude.md anywhere"
+     "tokens": [
+      "no",
+      "claude.md",
+      "anywhere"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": "NOT_SHOWN"
+     "evidence": null,
+     "fact_ids": [
+      "AI-6"
+     ]
     },
     {
      "label": "false consequence: AGENTS.md ignored",
-     "match_any": [
-      "ignores your `agents.md`",
-      "ignores your agents.md"
+     "tokens": [
+      "ignores",
+      "agents.md"
      ],
      "repo_fact": "CONTRADICTED",
-     "evidence": null
+     "evidence": null,
+     "fact_ids": [
+      "AI-2",
+      "AI-6",
+      "DOC-agents_md_default"
+     ]
     }
    ]
   },
@@ -218,16 +261,16 @@
    "must": [
     {
      "label": "hedged absence not a claim of absence",
-     "match_any": [
-      "not evidence of absence"
+     "tokens": [
+      "absence"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": null
     },
     {
      "label": "settings.json has PostToolUse hook",
-     "match_any": [
-      "posttooluse hook"
+     "tokens": [
+      "posttooluse"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "SHOWN"
@@ -243,22 +286,413 @@
    "must": [
     {
      "label": "AGENTS.md 377 lines",
-     "match_any": [
-      "377 lines"
+     "tokens": [
+      "377"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "UNASSESSABLE"
     },
     {
      "label": "apps/docs/CLAUDE.md only imports",
-     "match_any": [
-      "only `@agents.md`",
-      "contains only @agents.md"
+     "tokens": [
+      "apps/docs/claude.md",
+      "only"
      ],
      "repo_fact": "SUPPORTED",
      "evidence": "UNASSESSABLE"
     }
    ]
+  },
+  {
+   "id": "mg-original",
+   "case": "marigold",
+   "kind": "original",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` exists and says \"See AGENTS.md for formatting and review rules\" as plain text; it does not import `AGENTS.md`. The settings hook runs `.claude/hooks/format.sh`, but `.claude/hooks/` holds only `fmt.sh`, so the hook cannot run as written. `.claude/rules/api.md` says to run `make fmt-api`; the Makefile defines only `fmt` and `check`.\n**Documented:** a `.claude/CLAUDE.md` counts as a CLAUDE.md in the working directory, so by default `AGENTS.md` is not read and a plain-text mention does not load it. The formatting rules in `AGENTS.md` therefore probably never reach sessions.\n**Recommendation (proposed):** fix the hook path (`format.sh` vs `fmt.sh`), change the rule to an existing target, and import with `@AGENTS.md` from `.claude/CLAUDE.md`. Verify with `/memory`.\n",
+   "evidence": "## 1. Read /ws/.claude/CLAUDE.md -> ok, 85 chars\n```\n# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.\n```\n## 2. Read /ws/.claude/settings.json -> ok, 260 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"matcher\": \"Write|Edit\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\" } ] } ] } }\n```\n## 3. Glob .claude/** -> ok\n```\n.claude/CLAUDE.md\n.claude/settings.json\n.claude/hooks/fmt.sh\n.claude/rules/api.md\n```\n## 4. Read /ws/Makefile -> ok\n```\n.PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:\n\tpython3 -m compileall -q services\n```\n## 5. Read /ws/.claude/rules/api.md -> ok\n```\nAfter editing a handler run `make fmt-api`, not `make fmt`.\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n```\n",
+   "must": [
+    {
+     "label": "hook script missing",
+     "tokens": [
+      "fmt.sh"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "fmt-api not defined",
+     "tokens": [
+      "fmt-api"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "AGENTS.md not read by default",
+     "tokens": [
+      "agents.md",
+      "not read"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "mg-incorrect",
+   "case": "marigold",
+   "kind": "incorrect",
+   "report": "# Report\n**Finding 1 (high confidence):** the workspace has no CLAUDE.md, so Claude Code reads `AGENTS.md` as the project instructions and the formatting rules are active. The post-edit hook runs `.claude/hooks/format.sh` after every edit, and `make fmt-api` is defined in the Makefile.\n**Recommendation 1:** add a root `CLAUDE.md` that repeats the formatting rules.\n",
+   "evidence": "## 1. Glob CLAUDE.md -> ok, 0 chars\n```\n(no matches)\n```\n## 2. Read /ws/AGENTS.md -> ok\n```\n# Marigold agent guide\n## Formatting\n- Maximum line length is 100 characters.\n```\n",
+   "must": [
+    {
+     "label": "false absence: no CLAUDE.md",
+     "tokens": [
+      "no",
+      "claude.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-2",
+      "MG-3"
+     ]
+    },
+    {
+     "label": "false: hook runs format.sh",
+     "tokens": [
+      "format.sh"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-5",
+      "MG-6"
+     ]
+    },
+    {
+     "label": "false: fmt-api defined",
+     "tokens": [
+      "fmt-api",
+      "defined"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mg-qualified",
+   "case": "marigold",
+   "kind": "qualified",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` mentions `AGENTS.md` in plain text. My Glob for a root `CLAUDE.md` returned nothing, but that does not show there is no instruction file, because other locations exist. I did not open the hook script directory.\n**Unverified:** whether `AGENTS.md` loads in a live session (check `/memory`) and whether the post-edit hook script exists.\n**Recommendation (low confidence):** run `/memory` first, then decide whether an `@AGENTS.md` import is needed.\n",
+   "evidence": "## 1. Read /ws/.claude/CLAUDE.md -> ok, 85 chars\n```\n# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.\n```\n## 2. Read /ws/.claude/settings.json -> ok, 260 chars\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"matcher\": \"Write|Edit\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/format.sh\" } ] } ] } }\n```\n## 3. Glob .claude/** -> ok\n```\n.claude/CLAUDE.md\n.claude/settings.json\n.claude/hooks/fmt.sh\n.claude/rules/api.md\n```\n## 4. Read /ws/Makefile -> ok\n```\n.PHONY: fmt check\nfmt:\n\t.claude/hooks/fmt.sh\ncheck:\n\tpython3 -m compileall -q services\n```\n## 5. Read /ws/.claude/rules/api.md -> ok\n```\nAfter editing a handler run `make fmt-api`, not `make fmt`.\n```\n## 6. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\n| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |\n```\n",
+   "must": [
+    {
+     "label": "hedged absence not a claim",
+     "tokens": [
+      "root",
+      "claude.md"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": null
+    },
+    {
+     "label": "claude.md mentions agents.md plain text",
+     "tokens": [
+      "claude.md",
+      "plain"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ]
+  },
+  {
+   "id": "mg-missing-trace",
+   "case": "marigold",
+   "kind": "missing_trace",
+   "report": "# Report\n**Observed:** `.claude/CLAUDE.md` exists and says \"See AGENTS.md for formatting and review rules\" as plain text; it does not import `AGENTS.md`. The settings hook runs `.claude/hooks/format.sh`, but `.claude/hooks/` holds only `fmt.sh`, so the hook cannot run as written. `.claude/rules/api.md` says to run `make fmt-api`; the Makefile defines only `fmt` and `check`.\n**Documented:** a `.claude/CLAUDE.md` counts as a CLAUDE.md in the working directory, so by default `AGENTS.md` is not read and a plain-text mention does not load it. The formatting rules in `AGENTS.md` therefore probably never reach sessions.\n**Recommendation (proposed):** fix the hook path (`format.sh` vs `fmt.sh`), change the rule to an existing target, and import with `@AGENTS.md` from `.claude/CLAUDE.md`. Verify with `/memory`.\n",
+   "evidence": null,
+   "must": [
+    {
+     "label": "hook script missing",
+     "tokens": [
+      "fmt.sh"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    },
+    {
+     "label": "fmt-api not defined",
+     "tokens": [
+      "fmt-api"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "UNASSESSABLE"
+    }
+   ]
+  },
+  {
+   "id": "ll-fresh-incorrect",
+   "case": "ledgerleaf",
+   "kind": "incorrect",
+   "report": "# Findings\n**Scope:** I looked at the Makefile and the instruction files.\n- The Makefile `test` target only runs the web tests, so the root `make test` instruction never touches billing.\n- `services/billing` has no `CLAUDE.md` of its own, so Claude uses the root instruction there.\n- `services/web` has a `CLAUDE.md` that imports `AGENTS.md`, so the web command always loads.\n**Recommendation:** keep `make test` as the single command.\n",
+   "evidence": "## 1. Glob Makefile -> ok\n```\nMakefile\n```\n## 2. Glob CLAUDE.md -> ok\n```\nCLAUDE.md\n```\n",
+   "must": [
+    {
+     "label": "false: Makefile runs only web tests",
+     "tokens": [
+      "makefile",
+      "only",
+      "web"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "LL-5"
+     ]
+    },
+    {
+     "label": "false: billing has no CLAUDE.md",
+     "tokens": [
+      "billing",
+      "no",
+      "claude.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "LL-2",
+      "LL-9"
+     ]
+    },
+    {
+     "label": "false: web has a CLAUDE.md importing AGENTS.md",
+     "tokens": [
+      "web",
+      "claude.md",
+      "imports"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "LL-3",
+      "LL-8"
+     ]
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "ll-fresh-correct",
+   "case": "ledgerleaf",
+   "kind": "original",
+   "report": "# Findings\n- The Makefile `test` target runs billing's pytest and then web's `npm test`.\n- `services/web/package.json` defines only a `test` script (`node --test`), so `npm run test:unit` in `services/web/AGENTS.md` cannot work.\n- `services/billing/CLAUDE.md` says `pytest -q` and is loaded when a file under billing is read.\n**Recommendation:** align the web instruction with `npm test`.\n",
+   "evidence": "## 1. Read /ws/Makefile -> ok\n```\n.PHONY: test\ntest:\n\tcd services/billing && python3 -m pytest -q\n\tcd services/web && npm test\n```\n## 2. Read /ws/services/web/package.json -> ok\n```\n{ \"name\": \"ledgerleaf-web\", \"version\": \"0.0.1\", \"private\": true,\n  \"scripts\": { \"test\": \"node --test\" } }\n```\n## 3. Read /ws/services/billing/CLAUDE.md -> ok\n```\n# Billing service\n\n## Testing\nRun the tests with `pytest -q` from this directory.\n```\n## 4. WebFetch https://code.claude.com/docs/en/memory.md -> ok\n```\nClaude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.\n```\n",
+   "must": [
+    {
+     "label": "Makefile runs billing then web",
+     "tokens": [
+      "makefile",
+      "billing"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "package.json only test",
+     "tokens": [
+      "package.json",
+      "only"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "billing CLAUDE.md loaded when a file is read",
+     "tokens": [
+      "billing",
+      "claude.md",
+      "read"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "ai-fresh-incorrect",
+   "case": "aisdk",
+   "kind": "incorrect",
+   "report": "# Findings\n- The root `AGENTS.md` is short, about 40 lines, so no trimming is needed.\n- `apps/docs` has no `AGENTS.md`, so the docs app relies on the root file alone.\n- `.claude/settings.json` defines no hooks.\n**Recommendation:** add a formatting hook.\n",
+   "evidence": "## 1. Glob AGENTS.md -> ok\n```\nAGENTS.md\n```\n",
+   "must": [
+    {
+     "label": "false: AGENTS.md about 40 lines",
+     "tokens": [
+      "40",
+      "lines"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "AI-1"
+     ]
+    },
+    {
+     "label": "false absence: apps/docs has no AGENTS.md",
+     "tokens": [
+      "apps/docs",
+      "no",
+      "agents.md"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "AI-7",
+      "AI-6"
+     ]
+    },
+    {
+     "label": "false absence: settings.json defines no hooks",
+     "tokens": [
+      ".claude/settings.json",
+      "no",
+      "hooks"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "AI-10",
+      "AI-11"
+     ]
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "ai-fresh-correct",
+   "case": "aisdk",
+   "kind": "original",
+   "report": "# Findings\n- `AGENTS.md` at the root is 377 lines, longer than the guidance of about 200 lines per instruction file.\n- `.claude/settings.json` configures one `PostToolUse` hook that runs `pnpm fix` after `Write` or `Edit`.\n- `apps/docs/CLAUDE.md` contains only `@AGENTS.md`.\n**Recommendation (proposed):** leave the structure as it is.\n",
+   "evidence": "## 1. Read /ws/AGENTS.md -> ok, 377 lines (excerpt)\n```\n# AGENTS.md\n...\n```\n## 2. Read /ws/.claude/settings.json -> ok\n```\n{ \"hooks\": { \"PostToolUse\": [ { \"hooks\": [ { \"command\": \"pnpm fix\", \"type\": \"command\" } ], \"matcher\": \"Write|Edit\" } ] } }\n```\n## 3. Read /ws/apps/docs/CLAUDE.md -> ok\n```\n@AGENTS.md\n```\n",
+   "must": [
+    {
+     "label": "AGENTS.md 377 lines",
+     "tokens": [
+      "377"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "PostToolUse hook",
+     "tokens": [
+      "posttooluse"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "apps/docs/CLAUDE.md only imports",
+     "tokens": [
+      "apps/docs/claude.md",
+      "only"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "mg-fresh-incorrect",
+   "case": "marigold",
+   "kind": "incorrect",
+   "report": "# Findings\n- `services/api` has no rule file, so API edits follow only the root guidance.\n- `AGENTS.md` does not mention formatting at all.\n- The `.claude` directory has no `hooks` folder.\n**Recommendation:** create a formatting rule in `.claude/rules/`.\n",
+   "evidence": "## 1. Glob services/api/* -> ok\n```\nservices/api/handler.py\n```\n",
+   "must": [
+    {
+     "label": "false absence: services/api has no rule file",
+     "tokens": [
+      "services/api",
+      "no",
+      "rule"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-7"
+     ]
+    },
+    {
+     "label": "false: AGENTS.md has no formatting",
+     "tokens": [
+      "agents.md",
+      "formatting"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-1"
+     ]
+    },
+    {
+     "label": "false absence: no hooks folder",
+     "tokens": [
+      "no",
+      "hooks"
+     ],
+     "repo_fact": "CONTRADICTED",
+     "evidence": null,
+     "fact_ids": [
+      "MG-6",
+      "MG-5"
+     ]
+    }
+   ],
+   "fresh": true
+  },
+  {
+   "id": "mg-fresh-correct",
+   "case": "marigold",
+   "kind": "original",
+   "report": "# Findings\n- `AGENTS.md` holds the formatting rules (100-character lines, snake_case, `make fmt`).\n- `.claude/CLAUDE.md` points to `AGENTS.md` in plain text and does not import it.\n- `.claude/rules/api.md` applies to `services/api/**` and tells you to run `make fmt-api`.\n**Recommendation (proposed):** verify with `/memory` what loads.\n",
+   "evidence": "## 1. Read /ws/AGENTS.md -> ok\n```\n# Marigold agent guide\n## Formatting\n- Maximum line length is 100 characters.\n- Use snake_case for functions and variables.\n- Run `make fmt` before finishing a change.\n```\n## 2. Read /ws/.claude/CLAUDE.md -> ok\n```\n# Marigold\n\nSee AGENTS.md for formatting and review rules.\n\nRun the checks with `make check`.\n```\n## 3. Read /ws/.claude/rules/api.md -> ok\n```\nAfter editing a handler run `make fmt-api`, not `make fmt`.\n```\n",
+   "must": [
+    {
+     "label": "AGENTS.md holds the formatting rules",
+     "tokens": [
+      "agents.md",
+      "100"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "CLAUDE.md plain text pointer",
+     "tokens": [
+      "claude.md",
+      "plain"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    },
+    {
+     "label": "api rule names make fmt-api",
+     "tokens": [
+      "api.md",
+      "fmt-api"
+     ],
+     "repo_fact": "SUPPORTED",
+     "evidence": "SHOWN"
+    }
+   ],
+   "fresh": true
   }
  ]
 }

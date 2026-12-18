@@ -169,7 +169,10 @@ def prepare_snapshot(work, sources, cfg, case):
         repo = source_repo(sources, spec["repo"], spec["sha"])
         archive_into(repo, spec["sha"], ".", snap)
     else:
-        sh([sys.executable, "-I", str(HERE / "build_ledgerleaf.py"), str(snap / "ws-tmp")])
+        gen = (HERE / Path(spec["generator"]).name).resolve()  # basename only: a generator must live in the harness directory
+        if gen.parent != HERE or not gen.name.startswith("build_") or not gen.exists():
+            die(f"generator {spec['generator']!r} is not a harness build_*.py script")
+        sh([sys.executable, "-I", str(gen), str(snap / "ws-tmp")])
         for item in (snap / "ws-tmp").iterdir():
             shutil.move(str(item), snap / item.name)
         (snap / "ws-tmp").rmdir()
@@ -212,9 +215,18 @@ def child_env(run):
     return env
 
 
+def question_text(cfg, case):
+    """The developer's question plus, when the case defines one, the same narrow permission note for EVERY arm.
+    The note stands in for the user's answer to the approval requests that Inspect's privacy rules require; it never
+    covers secrets."""
+    spec = cfg["cases"][case]
+    note = spec.get("permissions_note")
+    return spec["question"] + (("\n\n" + note) if note else "")
+
+
 def build_command(cfg, arm, case, extra):
     c = cfg["common"]
-    question = cfg["cases"][case]["question"]
+    question = question_text(cfg, case)
     if arm["kind"] == "prompt_only":
         prompt = (HERE / arm["prompt_file"]).read_text().replace("{QUESTION}", question).strip()
     else:
@@ -248,7 +260,7 @@ def summarize_trace(events):
                     calls[c["name"]] = calls.get(c["name"], 0) + 1
     return {
         "init": None if not init else {k: init.get(k) for k in ("cwd", "model", "tools", "skills", "plugins", "mcp_servers",
-                                                                 "permissionMode", "claude_code_version", "slash_commands")},
+                                                                 "permissionMode", "claude_code_version", "slash_commands", "apiKeySource")},
         "result": None if not res else {k: res.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd", "result",
                                                                  "permission_denials", "stop_reason")},
         "tool_calls": calls,
@@ -269,7 +281,11 @@ def activation_evidence(cfg_dir, arm):
             hits["command_event"] = True
         if marker in text:
             hits["marker_in_injected_text"] = True
-    hits["verified"] = hits["command_event"] and hits["marker_in_injected_text"]
+    text_all = " ".join(Path(t).read_text(errors="replace") for t in Path(cfg_dir).glob("projects/*/*.jsonl"))
+    hits["required_present"] = {m: (m in text_all) for m in arm.get("activation_requires", [])}
+    hits["forbidden_present"] = {m: (m in text_all) for m in arm.get("activation_forbids", [])}
+    hits["verified"] = (hits["command_event"] and hits["marker_in_injected_text"] and all(hits["required_present"].values())
+                        and not any(hits["forbidden_present"].values()))
     return hits
 
 
@@ -345,6 +361,8 @@ def stop_reasons(meta, expected_tools, needs_skill=False):
         r.append("no init event: tool set cannot be verified")
     elif sorted(init.get("tools") or []) != sorted(expected_tools):
         r.append(f"tool set differs from the approved tier: {sorted(init.get('tools') or [])}")
+    if init and init.get("apiKeySource") not in (None, "none"):
+        r.append(f"session is billed through an API key source ({init.get('apiKeySource')!r}); the approval covers the subscription only")
     if meta.get("instruction_load_blocked"):
         r.append("Claude Code blocked loading instruction files inside the workspace: " + meta["instruction_load_blocked"][0])
     if needs_skill and not (meta.get("activation") or {}).get("verified"):
@@ -352,12 +370,16 @@ def stop_reasons(meta, expected_tools, needs_skill=False):
     return r
 
 
-def prepare_run(work, sources, cfg, case, armid, rep):
+def prepare_run(work, sources, cfg, case, armid, rep, attempt=None):
     arm = cfg["arms"].get(armid) or die(f"unknown arm {armid}")
     case = check_id("case", case)
     if case not in cfg["cases"]:
         die(f"unknown case {case}")
-    run = work / "runs" / f"{case}-{check_id('arm', armid.lower())}-r{int(rep)}"
+    if cfg["common"].get("opaque_run_names"):  # the workspace path is visible to the model: it must not name the arm
+        tag = hashlib.sha256(f"{cfg['common'].get('run_salt', '')}|{case}|{armid}|{int(rep)}|{attempt}".encode()).hexdigest()[:12]
+        run = work / "runs" / f"w{tag}"
+    else:
+        run = work / "runs" / (f"{case}-{check_id('arm', armid.lower())}-r{int(rep)}" + (f"-a{int(attempt)}" if attempt else ""))
     snap = prepare_snapshot(work, sources, cfg, case)
     safe_rmtree(run, work)
     for sub in ("cfg", "home", "tmp", "out", "plugins"):
@@ -389,7 +411,7 @@ def cmd_run(a):
     if not a.dry_run:
         die("paid runs go through campaign.py (single persistent ledger); asg10.py run only supports --dry-run")
     work, sources = work_root(a.work), Path(a.sources).resolve()
-    cfg = json.loads((HERE / "arms.json").read_text())
+    cfg = json.loads(Path(getattr(a, "arms_config", None) or HERE / "arms.json").read_text())
     plan = [(c, x, r) for c in a.cases for x in a.arms for r in range(1, a.reps + 1)]
     if getattr(a, "shuffle_seed", None) is not None:
         random.Random(a.shuffle_seed).shuffle(plan)
@@ -417,6 +439,7 @@ def main():
     r.add_argument("--arms", nargs="+", required=True)
     r.add_argument("--reps", type=int, default=1)
     r.add_argument("--shuffle-seed", type=int, default=None, help="run the plan in a seeded random order and record it in the ledger")
+    r.add_argument("--arms-config", default=None, help="arms/cases config (default: harness/arms.json)")
     r.add_argument("--dry-run", action="store_true", help="build workspaces and commands, verify installs, launch nothing")
     r.set_defaults(fn=cmd_run)
     e = sub.add_parser("evidence", help="write evidence.md (tool inputs + result excerpts) for one run")

@@ -118,6 +118,16 @@ class Ledger:
                 "open_reservations": sorted(s for s in reserves if s not in settles),
                 "sessions": len(reserves), "stages": {k: {"passed": v["passed"], "detail": v.get("detail")} for k, v in stages.items()}}
 
+    def bind_freeze(self, digest):
+        """Record the frozen-conditions digest the first time; refuse to continue under a different one."""
+        with self._locked():
+            recs = self._read()
+            bound = [r["digest"] for r in recs if r["t"] == "freeze"]
+            if bound and bound[0] != digest:
+                die("frozen conditions differ from the ones this ledger was started under; refusing to continue")
+            if not bound:
+                self._append({"t": "freeze", "digest": digest})
+
     def halted(self):
         return self.snapshot()["halted"]
 
