@@ -49,6 +49,10 @@ Campaign 2 used **157 sessions and $2.92** (list-price equivalents) of the $26 c
 2. **Run the campaign with the factual evaluator marked "calibration not passed"** and human adjudication of every claim it credits or contradicts. This lowers the bar the operator set and is not recommended without an explicit decision.
 3. **Stop here** and treat the pilot's two observations as hypotheses for a smaller, human-judged study.
 
+## Update: option 1 is being prepared (no runs)
+
+At the operator's request, preparation of option 1 is in [`calibration-v2/`](calibration-v2/README.md): a redesigned, **not yet reviewed or activated** calibration set built from atomic claims with stable ids, exact report locations, fact ids, verbatim fact clauses and justifications, with a review packet for an independent reviewer. It is outside the frozen conditions; no paid session has been run for it, and none will be without a clean independent review, a new freeze and the operator's approval.
+
 ## Verify
 
 `python3 -I docs/evaluations/asg-10/harness/freeze.py verify --manifest docs/evaluations/asg-10/campaign-2/freeze.json` (conditions unchanged since the freeze); `python3 -I -m unittest discover -s docs/evaluations/asg-10/harness/tests` (126 tests); the three `calibration-history/attempt-*-sessions.json` files reconcile to $2.9187 over 157 sessions.
