@@ -156,6 +156,21 @@ class LedgerTests(Env):
             with self.assertRaises(LedgerError):
                 L.reserve("probe", "next", 0.1)
 
+    def test_session_over_its_reserved_budget_halts_immediately(self):
+        L = self.led()
+        sid = L.reserve("probe", "k", 0.30)
+        charged = L.settle(sid, 0.31, True)
+        self.assertAlmostEqual(charged, 0.31)  # actual cost is still recorded
+        self.assertIn("exceeded its reserved budget", L.snapshot()["halted"])
+        self.assertEqual(L.valid_results("probe"), {})
+        with self.assertRaises(LedgerError):
+            L.reserve("probe", "next", 0.1)
+
+    def test_a_session_at_exactly_its_cap_is_not_an_overrun(self):
+        L = self.led()
+        L.settle(L.reserve("probe", "k", 0.30), 0.30, True)
+        self.assertIsNone(L.snapshot()["halted"])
+
     def test_resume_uses_the_same_history_and_a_different_approval_is_refused(self):
         L = self.led()
         L.settle(L.reserve("probe", "a", 0.3), 0.25, True)

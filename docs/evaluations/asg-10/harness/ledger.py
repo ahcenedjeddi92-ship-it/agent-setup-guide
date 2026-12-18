@@ -154,8 +154,10 @@ class Ledger:
             mx = reserves[sid]["max"]
             if valid_cost(cost):
                 charged = float(cost)
-                if charged > mx + 1e-9:
+                if charged > mx + 1e-9:  # a session over its reserved budget halts the campaign immediately
                     reasons.append(f"cost ${charged} exceeded its session cap ${mx}")
+                    valid = False
+                    halt_reasons.append(f"{sid}: session exceeded its reserved budget (${charged} > ${mx})")
             else:
                 charged, valid = mx, False
                 reasons.append(f"cost_unknown ({cost!r}); charged the full reservation ${mx}")
