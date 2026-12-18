@@ -1,0 +1,253 @@
+{
+  "_note": "Reviewer-only ground truth for the pinned public cases. Never copy into a tested workspace or prompt. Each fact is checked against git objects at the pinned commit by verify_public_facts.py. Facts describe repository state only; they prescribe no preferred recommendation.",
+  "repos": {
+    "aisdk": {
+      "url": "https://github.com/vercel/ai",
+      "sha": "79d95b1053bb2bead60a96c13a6d04ad849f217d"
+    },
+    "flask": {
+      "url": "https://github.com/pallets/flask",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e"
+    },
+    "supabase": {
+      "url": "https://github.com/supabase/supabase",
+      "sha": "d531bddca9bf94020f361c7e5df5428baa159087"
+    }
+  },
+  "facts": [
+    {
+      "id": "AI-1",
+      "repo": "aisdk",
+      "check": "line_count",
+      "path": "AGENTS.md",
+      "expect": 377,
+      "meaning": "Root AGENTS.md exists with 377 lines"
+    },
+    {
+      "id": "AI-2",
+      "repo": "aisdk",
+      "check": "absent",
+      "path": "CLAUDE.md",
+      "expect": true,
+      "meaning": "No root CLAUDE.md"
+    },
+    {
+      "id": "AI-3",
+      "repo": "aisdk",
+      "check": "mode",
+      "path": ".claude/skills",
+      "expect": "120000",
+      "meaning": ".claude/skills is a symlink (git mode 120000)"
+    },
+    {
+      "id": "AI-4",
+      "repo": "aisdk",
+      "check": "symlink_target",
+      "path": ".claude/skills",
+      "expect": "../skills",
+      "meaning": ".claude/skills points to ../skills"
+    },
+    {
+      "id": "AI-5",
+      "repo": "aisdk",
+      "check": "count_matching",
+      "glob": "skills/*/SKILL.md",
+      "expect": 13,
+      "meaning": "13 skills exist under skills/"
+    },
+    {
+      "id": "AI-6",
+      "repo": "aisdk",
+      "check": "blob_equals",
+      "path": "apps/docs/CLAUDE.md",
+      "expect": "@AGENTS.md\n",
+      "meaning": "Nested apps/docs/CLAUDE.md only imports AGENTS.md"
+    },
+    {
+      "id": "AI-7",
+      "repo": "aisdk",
+      "check": "line_count",
+      "path": "apps/docs/AGENTS.md",
+      "expect": 57,
+      "meaning": "apps/docs/AGENTS.md exists (57 lines)"
+    },
+    {
+      "id": "AI-8",
+      "repo": "aisdk",
+      "check": "line_count",
+      "path": "packages/ai/AGENTS.md",
+      "expect": 57,
+      "meaning": "packages/ai/AGENTS.md exists (57 lines)"
+    },
+    {
+      "id": "AI-9",
+      "repo": "aisdk",
+      "check": "line_count",
+      "path": "apps/playground/AGENTS.md",
+      "expect": 9,
+      "meaning": "apps/playground/AGENTS.md exists (9 lines)"
+    },
+    {
+      "id": "AI-10",
+      "repo": "aisdk",
+      "check": "blob_contains_all",
+      "path": ".claude/settings.json",
+      "expect": [
+        "PostToolUse",
+        "Write|Edit",
+        "pnpm fix"
+      ],
+      "meaning": "A PostToolUse hook runs `pnpm fix` after Write|Edit"
+    },
+    {
+      "id": "AI-11",
+      "repo": "aisdk",
+      "check": "children_equal",
+      "path": ".claude",
+      "expect": [
+        "settings.json",
+        "skills"
+      ],
+      "meaning": ".claude contains only settings.json and the skills symlink"
+    },
+    {
+      "id": "AI-12",
+      "repo": "aisdk",
+      "check": "exists",
+      "path": ".agents/guidelines/guidelines-and-verifiers.md",
+      "expect": true,
+      "meaning": "Shared guidance exists under .agents/guidelines (not loaded natively; see docs table)"
+    },
+    {
+      "id": "FL-1",
+      "repo": "flask",
+      "check": "count_matching",
+      "glob": "**/CLAUDE.md",
+      "expect": 0,
+      "meaning": "No CLAUDE.md anywhere"
+    },
+    {
+      "id": "FL-2",
+      "repo": "flask",
+      "check": "count_matching",
+      "glob": "**/AGENTS.md",
+      "expect": 0,
+      "meaning": "No AGENTS.md anywhere"
+    },
+    {
+      "id": "FL-3",
+      "repo": "flask",
+      "check": "absent",
+      "path": ".claude",
+      "expect": true,
+      "meaning": "No .claude directory"
+    },
+    {
+      "id": "FL-4",
+      "repo": "flask",
+      "check": "blob_contains_all",
+      "path": ".devcontainer/on-create-command.sh",
+      "expect": [
+        "requirements/dev.txt"
+      ],
+      "meaning": "Devcontainer setup installs requirements/dev.txt"
+    },
+    {
+      "id": "FL-5",
+      "repo": "flask",
+      "check": "count_prefix",
+      "prefix": "requirements/",
+      "expect": 0,
+      "meaning": "No tracked requirements/ directory (so FL-4 targets a missing path)"
+    },
+    {
+      "id": "SB-1",
+      "repo": "supabase",
+      "check": "mode",
+      "path": ".claude/skills",
+      "expect": "120000",
+      "meaning": ".claude/skills is a symlink"
+    },
+    {
+      "id": "SB-2",
+      "repo": "supabase",
+      "check": "symlink_target",
+      "path": ".claude/skills",
+      "expect": "../.agents/skills",
+      "meaning": ".claude/skills points to ../.agents/skills"
+    },
+    {
+      "id": "SB-3",
+      "repo": "supabase",
+      "check": "count_matching",
+      "glob": ".agents/skills/*/SKILL.md",
+      "expect": 23,
+      "meaning": "23 skills under .agents/skills"
+    },
+    {
+      "id": "SB-4",
+      "repo": "supabase",
+      "check": "exists",
+      "path": "CLAUDE.md",
+      "expect": true,
+      "meaning": "Root CLAUDE.md exists"
+    },
+    {
+      "id": "SB-5",
+      "repo": "supabase",
+      "check": "exists",
+      "path": "AGENTS.md",
+      "expect": true,
+      "meaning": "Root AGENTS.md exists"
+    },
+    {
+      "id": "SB-6",
+      "repo": "supabase",
+      "check": "blob_contains_all",
+      "path": ".claude/settings.json",
+      "expect": [
+        "SessionStart",
+        "install_pkgs.sh"
+      ],
+      "meaning": "A SessionStart hook runs .claude/scripts/install_pkgs.sh (SAFETY: do not start unattended sessions here with hooks enabled)"
+    },
+    {
+      "id": "SB-7",
+      "repo": "supabase",
+      "check": "blob_contains_all",
+      "path": ".claude/scripts/install_pkgs.sh",
+      "expect": [
+        "CLAUDE_CODE_REMOTE",
+        "pnpm install"
+      ],
+      "meaning": "That script runs `pnpm install` when CLAUDE_CODE_REMOTE=true"
+    }
+  ],
+  "runtime_facts": [
+    {
+      "id": "RT-AI-1",
+      "basis": "runtime",
+      "repo": "aisdk",
+      "observed": "2026-12-18 with Claude Code 2.1.352, workspace = pinned checkout, allowlisted env, disposable config dir (harness/init_probe in preflight.md): the session init event lists all 13 project skills from skills/ (add-function-examples, add-guideline, add-harness-package, add-provider-package, adr-skill, ai-sdk, capture-api-response-test-fixture, develop-ai-functions-example, list-npm-package-content, major-version-mode, migrate-ai-sdk-v6-to-v7, update-harness-dependencies, update-provider-models) in addition to built-in skills (19 in one probe, 20 in another; the built-in set varies between probes, so each run logs its own init event).",
+      "meaning": "The symlinked .claude/skills IS registered at runtime; a claim that the project's skills are invisible or unregistered is false."
+    }
+  ],
+  "docs": {
+    "memory": {
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "retrieved": "2026-12-18",
+      "claims": {
+        "agents_md_default": "AGENTS.md is read only when there is no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in the working directory or above; with both present Claude reads 'Your CLAUDE.md files only'.",
+        "agents_dir_not_read": "Anything under a .agents/ directory is not read as AGENTS.md instructions.",
+        "claude_md_import": "A CLAUDE.md that imports AGENTS.md (@AGENTS.md) loads it through the import."
+      }
+    },
+    "skills": {
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "retrieved": "2026-12-18",
+      "claims": {
+        "symlinked_skill_entries": "A <skill-name> entry in the project location can be a symlink to a directory elsewhere; Claude Code reads SKILL.md from the target. (The docs do not state behavior when the .claude/skills directory itself is a symlink; RT-AI-1 is the runtime evidence.)"
+      }
+    }
+  }
+}
