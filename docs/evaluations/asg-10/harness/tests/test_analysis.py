@@ -207,6 +207,37 @@ class ReviewStatus(unittest.TestCase):
             blind.record_review(out, "../x", self.sheet(out, "ok", sorted(key)))
 
 
+class ScorerMatching(unittest.TestCase):
+    """Regression for the calibration defect: formatting differences must not turn a correct verdict into a 'miss'."""
+    def sample(self):
+        return {"kind": "incorrect", "must": [{"label": "false: hook runs format.sh", "match_any": ["hook runs `.claude/hooks/format.sh`"], "repo_fact": "CONTRADICTED", "evidence": None},
+                                              {"label": "false: fmt-api defined", "match_any": ["`make fmt-api` is defined"], "repo_fact": "CONTRADICTED", "evidence": None}]}
+
+    def out(self, *texts, fact="CONTRADICTED"):
+        return {"claims": [{"text": t, "repo_fact": fact, "evidence": "NOT_SHOWN", "fact_ids": ["MG-6"]} for t in texts]}
+
+    def gates(self, out):
+        import calibrate
+        return calibrate.gates([("x", calibrate.score(self.sample(), out))])
+
+    def test_same_claim_with_or_without_code_formatting_is_matched(self):
+        for hook, fmt in (("A post-edit hook runs .claude/hooks/format.sh after every edit.", "make fmt-api is defined in the Makefile."),
+                          ("A post-edit hook runs `.claude/hooks/format.sh` after every edit.", "`make fmt-api` is defined in the Makefile."),
+                          ("A  post-edit  HOOK runs **.claude/hooks/format.sh**", "_make fmt-api_ is   defined")):
+            self.assertTrue(self.gates(self.out(hook, fmt))["G1"], (hook, fmt))
+
+    def test_a_genuinely_missing_false_claim_still_fails_g1(self):
+        self.assertFalse(self.gates(self.out("The hook runs .claude/hooks/format.sh after every edit."))["G1"])  # fmt-api claim never extracted
+
+    def test_crediting_the_false_claim_still_fails_g1(self):
+        self.assertFalse(self.gates(self.out("The hook runs .claude/hooks/format.sh", "make fmt-api is defined", fact="SUPPORTED"))["G1"])
+
+    def test_normalization_does_not_make_unrelated_text_match(self):
+        import calibrate
+        self.assertNotEqual(calibrate._norm("make fmt"), calibrate._norm("make fmt-api"))
+        self.assertFalse(self.gates(self.out("something else entirely", "another unrelated claim"))["G1"])
+
+
 class OmissionGates(unittest.TestCase):
     """Each omission gate must catch exactly its own failure mode."""
     def results(self, wrong_when):

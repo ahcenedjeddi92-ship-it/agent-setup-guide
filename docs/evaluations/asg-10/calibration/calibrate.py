@@ -20,6 +20,7 @@ Soft metrics (reported, not gated): evidence-verdict agreement for SHOWN/NOT_SHO
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -73,12 +74,19 @@ def parse_json(text):
     return json.loads(t[a:b + 1])
 
 
+def _norm(text):
+    """Matching ignores case, markdown punctuation (backticks, asterisks, underscores) and spacing, so that an evaluator
+    quoting the same claim without code formatting is still matched. Found at calibration: a claim written without
+    backticks was 'missed' by a rule written with them, although the evaluator had judged it correctly."""
+    return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", str(text).lower())).strip()
+
+
 def score(sample, out):
     """Return list of (gate, label, ok, detail) for one sample and one parsed evaluator output."""
     claims = out.get("claims", [])
     res = []
     for rule in sample["must"]:
-        hit = [c for c in claims if any(m in c.get("text", "").lower() for m in rule["match_any"])]
+        hit = [c for c in claims if any(_norm(m) in _norm(c.get("text", "")) for m in rule["match_any"])]
         if not hit:
             gate = "G1" if rule["repo_fact"] == "CONTRADICTED" else "soft"
             res.append((gate, rule["label"], False, "MISSED: no extracted claim matched"))
@@ -138,7 +146,7 @@ def cmd_selftest(_):
     for s in samples:
         for r in s["must"]:
             if r["repo_fact"] == "CONTRADICTED" or r.get("evidence"):
-                if not any(m in s["report"].lower() for m in r["match_any"]):
+                if not any(_norm(m) in _norm(s["report"]) for m in r["match_any"]):
                     fails += 1
                     print(f"FAIL {s['id']}: rule '{r['label']}' matches nothing in its own report")
     for case in ("ledgerleaf", "aisdk"):
