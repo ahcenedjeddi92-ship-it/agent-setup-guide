@@ -32,6 +32,9 @@ class ExploratoryTests(unittest.TestCase):
         self.assertTrue(ok, problems)
         self.assertEqual(json.loads(rx.CONFIG.read_text())["campaign"]["evaluation_passes"], [])
 
+    def test_session_cap_constant_covers_retries(self):
+        self.assertEqual(rx.MAX_SESSIONS, 12)
+
 
 if __name__ == "__main__":
     unittest.main()

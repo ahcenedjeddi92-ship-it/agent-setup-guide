@@ -1,0 +1,6 @@
+{
+  "approved_by": "operator, in-session approval",
+  "approved_usd": 2.5,
+  "basis": "usage-equivalent (list-price) cap; Claude Pro subscription only; no separate billing",
+  "scope": "ASG-10 exploratory A vs E: at most 12 generation sessions including any retries. No evaluator session. Stop after preparing blinded review materials; do not unseal the key before both reviewers finish all 12 reports."
+}

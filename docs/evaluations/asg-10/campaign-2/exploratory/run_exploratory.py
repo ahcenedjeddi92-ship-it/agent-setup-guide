@@ -25,6 +25,7 @@ from ledger import LedgerError, load_approval  # noqa: E402
 CONFIG = HERE / "arms.json"
 FROZEN = ASG / "campaign-2" / "arms.json"
 MAX_APPROVED_USD = 2.5
+MAX_SESSIONS = 12
 PER_RUN = {"A": (0.095, 0.116, 0.165), "E": (0.105, 0.128, 0.180)}   # low / expected / high USD per generation run (protocol.md)
 
 
@@ -60,6 +61,9 @@ def main():
         print("billing preflight:", json.dumps(campaign.billing_preflight()))
     camp = campaign.Campaign(a.work, getattr(a, "sources", None), a.approval_file, str(CONFIG))
     if a.cmd == "generation":
+        used = sum(1 for line in (Path(camp.work) / "ledger.jsonl").read_text().splitlines() if '"t": "reserve"' in line)
+        if used >= MAX_SESSIONS:  # the approval allows 12 sessions in total INCLUDING retries
+            asg10.die(f"{used} sessions already reserved; the approval allows at most {MAX_SESSIONS} including retries; refusing")
         try:
             passed, detail = camp.stage_generation()
         except LedgerError as e:
