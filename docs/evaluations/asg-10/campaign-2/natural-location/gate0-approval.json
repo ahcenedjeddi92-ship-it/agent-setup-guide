@@ -1,0 +1,6 @@
+{
+  "approved_by": "operator, in-session approval",
+  "approved_usd": 2.0,
+  "basis": "usage-equivalent (list-price) cap; Claude Pro subscription only; stop if separate API billing is required",
+  "scope": "ASG-10 amendment 10 gate0: 16 pass-F sessions (F1, F2) on the 8 existing pilot reports with passage markers. No generation, evaluation or comparative session."
+}

@@ -1,0 +1,322 @@
+{
+ "ambiguous_claims": [
+  {
+   "binding": 0.667,
+   "claim": "C5",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P007",
+   "run": "aisdk-A",
+   "unique": false
+  },
+  {
+   "binding": 0.8,
+   "claim": "C13",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P011",
+   "run": "aisdk-A",
+   "unique": false
+  },
+  {
+   "binding": 0.25,
+   "claim": "C20",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P037",
+   "run": "aisdk-A",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C2",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P010",
+   "run": "aisdk-A",
+   "unique": false
+  },
+  {
+   "binding": 0.4,
+   "claim": "C15",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P022",
+   "run": "aisdk-A",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C4",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P027",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.0,
+   "claim": "C6",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P030",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.385,
+   "claim": "C13",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P003",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C7",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P027",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.0,
+   "claim": "C9",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P030",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.0,
+   "claim": "C10",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P030",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.571,
+   "claim": "C11",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P027",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.444,
+   "claim": "C17",
+   "margin": 0.111,
+   "pass": "F2",
+   "passage": "P002",
+   "run": "aisdk-B",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C20",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P023",
+   "run": "aisdk-C",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C2",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P025",
+   "run": "aisdk-C",
+   "unique": false
+  },
+  {
+   "binding": 0.4,
+   "claim": "C7",
+   "margin": 0.2,
+   "pass": "F2",
+   "passage": "P005",
+   "run": "aisdk-C",
+   "unique": false
+  },
+  {
+   "binding": 0.429,
+   "claim": "C21",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P024",
+   "run": "aisdk-C",
+   "unique": false
+  },
+  {
+   "binding": 0.417,
+   "claim": "C28",
+   "margin": 0.333,
+   "pass": "F2",
+   "passage": "P026",
+   "run": "aisdk-C",
+   "unique": false
+  },
+  {
+   "binding": 0.375,
+   "claim": "C12",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P041",
+   "run": "ledgerleaf-A",
+   "unique": false
+  },
+  {
+   "binding": 0.333,
+   "claim": "C15",
+   "margin": 0.167,
+   "pass": "F1",
+   "passage": "P023",
+   "run": "ledgerleaf-A",
+   "unique": false
+  },
+  {
+   "binding": 0.375,
+   "claim": "C22",
+   "margin": 0.125,
+   "pass": "F1",
+   "passage": "P009",
+   "run": "ledgerleaf-A",
+   "unique": false
+  },
+  {
+   "binding": 0.333,
+   "claim": "C15",
+   "margin": 0.167,
+   "pass": "F2",
+   "passage": "P023",
+   "run": "ledgerleaf-A",
+   "unique": false
+  },
+  {
+   "binding": 0.571,
+   "claim": "C19",
+   "margin": 0.071,
+   "pass": "F2",
+   "passage": "P014",
+   "run": "ledgerleaf-A",
+   "unique": false
+  },
+  {
+   "binding": 0.429,
+   "claim": "C14",
+   "margin": 0.286,
+   "pass": "F1",
+   "passage": "P010",
+   "run": "ledgerleaf-B",
+   "unique": false
+  },
+  {
+   "binding": 0.333,
+   "claim": "C6",
+   "margin": 0.167,
+   "pass": "F1",
+   "passage": "P015",
+   "run": "ledgerleaf-C",
+   "unique": false
+  },
+  {
+   "binding": 0.231,
+   "claim": "C18",
+   "margin": 0.077,
+   "pass": "F2",
+   "passage": "P010",
+   "run": "ledgerleaf-C",
+   "unique": false
+  },
+  {
+   "binding": 0.625,
+   "claim": "C4",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P009",
+   "run": "ledgerleaf-D",
+   "unique": false
+  },
+  {
+   "binding": 0.667,
+   "claim": "C5",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P009",
+   "run": "ledgerleaf-D",
+   "unique": false
+  },
+  {
+   "binding": 0.714,
+   "claim": "C6",
+   "margin": 0.0,
+   "pass": "F1",
+   "passage": "P009",
+   "run": "ledgerleaf-D",
+   "unique": false
+  },
+  {
+   "binding": 0.625,
+   "claim": "C4",
+   "margin": 0.0,
+   "pass": "F2",
+   "passage": "P009",
+   "run": "ledgerleaf-D",
+   "unique": false
+  },
+  {
+   "binding": 0.5,
+   "claim": "C13",
+   "margin": 0.1,
+   "pass": "F2",
+   "passage": "P017",
+   "run": "ledgerleaf-D",
+   "unique": false
+  }
+ ],
+ "claims_mapped": 277,
+ "claims_on_zero_label_passages": [
+  "aisdk-C/P019:F2",
+  "aisdk-D/P007:F1",
+  "aisdk-D/P007:F2",
+  "ledgerleaf-D/P017:F2"
+ ],
+ "covered": {
+  "F1": 28,
+  "F2": 27
+ },
+ "criteria": {
+  "C1 segmentation round-trips and ids are stable for all 8 reports": true,
+  "C2 >= 90% of the stored F claims map uniquely to one passage": false,
+  "C3 blind-labelled claim passages: F1 and F2 each cover >= 85%": false,
+  "C4 blind-labelled claim passages missed by BOTH F1 and F2 <= 5%": false,
+  "C5 passage-level F1/F2 agreement (Jaccard of claim-bearing passages) >= 0.70": true
+ },
+ "f1_f2_jaccard": 0.76,
+ "labelled_claim_passages": 32,
+ "missed_by_F1": [
+  "aisdk-B/P012",
+  "aisdk-B/P015",
+  "aisdk-C/P017",
+  "ledgerleaf-B/P017"
+ ],
+ "missed_by_F2": [
+  "aisdk-A/P037",
+  "aisdk-B/P008",
+  "aisdk-B/P015",
+  "aisdk-C/P013",
+  "aisdk-C/P017"
+ ],
+ "missed_by_both": [
+  "aisdk-B/P015",
+  "aisdk-C/P017"
+ ],
+ "passed": false,
+ "unique_fraction": 0.888
+}

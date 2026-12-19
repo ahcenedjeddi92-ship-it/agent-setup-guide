@@ -1,0 +1,7 @@
+{
+  "approved_by": "operator, in-session approval",
+  "approved_usd": 2.0,
+  "basis": "usage-equivalent (list-price) cap; Claude Pro subscription only; stop if separate API billing is required",
+  "scope": "ASG-10 campaign 2 amendment 9: calibration-only run of the independently reviewed 44-claim location-based set, 6 reports x 2 repetitions = 12 sessions. No generation, evaluation or comparison session.",
+  "note": "Additional to, and separate from, the $26 campaign cap of which $2.92 was spent. New ledger."
+}

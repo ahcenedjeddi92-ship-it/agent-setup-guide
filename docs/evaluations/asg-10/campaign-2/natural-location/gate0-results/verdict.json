@@ -1,0 +1,32 @@
+{
+ "coverage": {
+  "F1": 0.90625,
+  "F2": 0.9375
+ },
+ "criteria": {
+  "G0-1 all 16 sessions valid, every passage accounted for": true,
+  "G0-2 >= 90% of claims share >= 50% of their content words with their own passage": true,
+  "G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": true,
+  "G0-4 passages missed by both <= 5%": false,
+  "G0-5 F1/F2 agreement (Jaccard) >= 0.70": true
+ },
+ "jaccard": 0.924,
+ "missed_by_both": 0.0625,
+ "passed": false,
+ "primary_missed_by_both": [
+  "aisdk-B/P015",
+  "ledgerleaf-B/P017"
+ ],
+ "sensitivity_second_reader": {
+  "coverage": {
+   "F1": 0.9354838709677419,
+   "F2": 0.967741935483871
+  },
+  "missed_by_both": 0.03225806451612903,
+  "passages_missed_by_both": [
+   "aisdk-B/P015"
+  ],
+  "would_pass_G0-3": true,
+  "would_pass_G0-4": true
+ }
+}
