@@ -1,0 +1,49 @@
+{
+ "note": "POST HOC, descriptive only, NOT a verdict: same bars' metrics on the 7 reports whose sessions were valid (aisdk-B excluded because both its sessions were invalid).",
+ "sets": {
+  "heldout": {
+   "n": 24,
+   "coverage": {
+    "F1": 0.875,
+    "F2": 0.875
+   },
+   "missed_by_both": [
+    "aisdk-C/P014",
+    "aisdk-C/P026",
+    "ledgerleaf-C/P001"
+   ],
+   "missed_frac": 0.125
+  },
+  "heldout2": {
+   "n": 24,
+   "coverage": {
+    "F1": 0.875,
+    "F2": 0.875
+   },
+   "missed_by_both": [
+    "aisdk-C/P014",
+    "aisdk-C/P026",
+    "ledgerleaf-C/P001"
+   ],
+   "missed_frac": 0.125
+  },
+  "orig": {
+   "n": 27,
+   "coverage": {
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "missed_by_both": [],
+   "missed_frac": 0.0
+  },
+  "orig2": {
+   "n": 26,
+   "coverage": {
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "missed_by_both": [],
+   "missed_frac": 0.0
+  }
+ }
+}

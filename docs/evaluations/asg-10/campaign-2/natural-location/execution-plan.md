@@ -1,5 +1,7 @@
 # Final execution plan — 60 comparative runs (PREPARED, NOT LAUNCHED)
 
+> **Status update 2:** gate 0 round 2 (amendment 10b) also **did not pass**; see [gate0-round2-results.md](gate0-round2-results.md). The 60 runs stay blocked.
+>
 > **Status update:** gate 0 was run under its approval and **did not pass** (G0-4: 6.25% of labelled claim passages missed by both passes vs a 5% bar; passes under the independent labels). See [gate0-results.md](gate0-results.md). The 60 runs are **blocked** until the operator decides among the options there. The text below is the plan as prepared.
 
 Nothing in this plan has been executed or approved. It needs a fresh operator approval, scoped as below. Design of record: [plan.md](../plan.md) (hypotheses, arms, metrics, analysis and decision rule are unchanged); conditions frozen in [freeze.json](../freeze.json). The 60 runs are 3 cases (aisdk, ledgerleaf, marigold) x 4 arms (A current Inspect, E experimental variant, C explicit prompt, P explicit prompt plus principles) x 5 repetitions, then F1, F2, U and O on each: 240 evaluation sessions.

@@ -1,0 +1,96 @@
+{
+ "criteria": {
+  "G0-1 all 16 sessions valid, every passage accounted for": false,
+  "G0-2 >= 90% of claims share >= 50% of their content words with their own passage": true,
+  "G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": false,
+  "G0-4 passages missed by both <= 5%": false,
+  "G0-5 F1/F2 agreement (Jaccard) >= 0.70": true,
+  "regression G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": false,
+  "regression G0-4 passages missed by both <= 5%": false
+ },
+ "heldout": {
+  "coverage": {
+   "F1": 0.7241379310344828,
+   "F2": 0.7241379310344828
+  },
+  "criteria": {
+   "G0-1 all 16 sessions valid, every passage accounted for": false,
+   "G0-2 >= 90% of claims share >= 50% of their content words with their own passage": true,
+   "G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": false,
+   "G0-4 passages missed by both <= 5%": false,
+   "G0-5 F1/F2 agreement (Jaccard) >= 0.70": true
+  },
+  "jaccard": 0.947,
+  "missed_by_both": 0.27586206896551724,
+  "passed": false,
+  "primary_missed_by_both": [
+   "aisdk-B/P002",
+   "aisdk-B/P003",
+   "aisdk-B/P005",
+   "aisdk-B/P013",
+   "aisdk-B/P016",
+   "aisdk-C/P014",
+   "aisdk-C/P026",
+   "ledgerleaf-C/P001"
+  ],
+  "sensitivity_second_reader": {
+   "coverage": {
+    "F1": 0.7241379310344828,
+    "F2": 0.7241379310344828
+   },
+   "missed_by_both": 0.27586206896551724,
+   "passages_missed_by_both": [
+    "aisdk-B/P002",
+    "aisdk-B/P003",
+    "aisdk-B/P005",
+    "aisdk-B/P013",
+    "aisdk-B/P016",
+    "aisdk-C/P014",
+    "aisdk-C/P026",
+    "ledgerleaf-C/P001"
+   ],
+   "would_pass_G0-3": false,
+   "would_pass_G0-4": false
+  }
+ },
+ "original": {
+  "coverage": {
+   "F1": 0.84375,
+   "F2": 0.84375
+  },
+  "criteria": {
+   "G0-1 all 16 sessions valid, every passage accounted for": false,
+   "G0-2 >= 90% of claims share >= 50% of their content words with their own passage": true,
+   "G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": false,
+   "G0-4 passages missed by both <= 5%": false,
+   "G0-5 F1/F2 agreement (Jaccard) >= 0.70": true
+  },
+  "jaccard": 0.947,
+  "missed_by_both": 0.15625,
+  "passed": false,
+  "primary_missed_by_both": [
+   "aisdk-B/P001",
+   "aisdk-B/P006",
+   "aisdk-B/P008",
+   "aisdk-B/P012",
+   "aisdk-B/P015"
+  ],
+  "sensitivity_second_reader": {
+   "coverage": {
+    "F1": 0.8387096774193549,
+    "F2": 0.8387096774193549
+   },
+   "missed_by_both": 0.16129032258064516,
+   "passages_missed_by_both": [
+    "aisdk-B/P001",
+    "aisdk-B/P006",
+    "aisdk-B/P008",
+    "aisdk-B/P012",
+    "aisdk-B/P015"
+   ],
+   "would_pass_G0-3": false,
+   "would_pass_G0-4": false
+  }
+ },
+ "passed": false
+}
