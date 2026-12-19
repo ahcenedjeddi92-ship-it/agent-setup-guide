@@ -63,6 +63,11 @@ def require_scoped_approval(path):
 class NaturalLocationCampaign(campaign.Campaign):
     def stage_evaluation(self):
         gens = self.ledger.valid_results("generation")
+        planned_gen = [self.gen_key(*cell) for cell in self.generation_plan()]
+        missing_gen = [k for k in planned_gen if k not in gens]
+        if missing_gen:  # never evaluate (or declare complete) on a partial generation set
+            return False, {"stopped": "generation set incomplete; no evaluation session may start", "planned_generation": len(planned_gen),
+                           "valid_generation": len(planned_gen) - len(missing_gen), "missing_generation": missing_gen}
         read = lambda n: (ASG / "reviewer" / n).read_text() + "\n\nEvaluate the files in the working directory now."
         prompts = {"F": natural_prompt(), "U": read("evaluator-utility.md"), "O": read("evaluator-omissions.md")}
         passes = self.camp.get("evaluation_passes", ["F1", "F2", "U", "O"])
@@ -87,7 +92,7 @@ class NaturalLocationCampaign(campaign.Campaign):
                     validator = make_validator(g["report"])
                 self.aux_session("evaluation", key, files, prompts[kind[0]], ["Read"], calibrate.parse_json, validator)
         done = self.ledger.valid_results("evaluation")
-        planned = [f"{k}-{x}" for k in sorted(gens) for x in passes]
+        planned = [f"{k}-{x}" for k in sorted(planned_gen) for x in passes]
         missing = [k for k in planned if k not in done]
         return (not missing and bool(planned)), {"planned": len(planned), "valid": len(planned) - len(missing), "missing": missing}
 
@@ -96,7 +101,7 @@ GATE0_RUNS = ["aisdk-A", "aisdk-B", "aisdk-C", "aisdk-D", "ledgerleaf-A", "ledge
 RES = ASG / "results"
 
 
-def gate0_score(outputs, labels):
+def gate0_score(outputs, labels, second_labels=None):
     """Pre-declared live check (execution-plan.md, gate 0) on the 8 pilot reports. outputs: {(run, 'F1'|'F2'): parsed output}.
     Same bars as the retrospective extraction check, but claims now carry real locations, so no word-overlap mapping is needed."""
     reports = {r: (RES / "reports" / f"{r}.md").read_text(encoding="utf-8") for r in GATE0_RUNS}
@@ -115,7 +120,16 @@ def gate0_score(outputs, labels):
             "G0-3 F1 and F2 each cover >= 85% of blind-labelled claim passages": all(v >= 0.85 for v in cov.values()),
             "G0-4 passages missed by both <= 5%": both_missed <= 0.05,
             "G0-5 F1/F2 agreement (Jaccard) >= 0.70": jac >= 0.70}
-    return {"criteria": crit, "passed": all(crit.values()), "coverage": cov, "missed_by_both": both_missed, "jaccard": round(jac, 3)}
+    out = {"criteria": crit, "passed": all(crit.values()), "coverage": cov, "missed_by_both": both_missed, "jaccard": round(jac, 3)}
+    if second_labels:  # sensitivity only: same bars, other labeller; never changes "passed"
+        want2 = [(k.split("/")[0], k.split("/")[1]) for k, n in second_labels.items() if n > 0]
+        cov2 = {f: sum(p in at.get((r, f), set()) for r, p in want2) / len(want2) for f in ("F1", "F2")}
+        bm2 = sum(all(p not in at.get((r, f), set()) for f in ("F1", "F2")) for r, p in want2) / len(want2)
+        out["sensitivity_second_reader"] = {"coverage": cov2, "missed_by_both": bm2, "would_pass_G0-3": all(v >= 0.85 for v in cov2.values()),
+                                            "would_pass_G0-4": bm2 <= 0.05,
+                                            "passages_missed_by_both": [f"{r}/{p}" for r, p in want2 if all(p not in at.get((r, f), set()) for f in ("F1", "F2"))]}
+    out["primary_missed_by_both"] = [f"{r}/{p}" for r, p in want if all(p not in at.get((r, f), set()) for f in ("F1", "F2"))]
+    return out
 
 
 def estimate(cfg):
@@ -137,7 +151,7 @@ def main():
     for name in ("gate0", "generation", "evaluation"):
         p = sub.add_parser(name)
         p.add_argument("--work", required=True)
-        p.add_argument("--sources", required=True)
+        p.add_argument("--sources", required=(name != "gate0"))
         p.add_argument("--approval-file", required=True)
     a = ap.parse_args()
     cfg = json.loads(FROZEN_CONFIG.read_text())
@@ -166,7 +180,8 @@ def main():
                     camp.aux_session("diagnostic", key, files, natural_prompt(), ["Read"], calibrate.parse_json, make_validator(report))
         done = camp.ledger.valid_results("diagnostic")
         outs = {(r, f): done[f"gate0-{r}-{f}"] for r in GATE0_RUNS for f in ("F1", "F2") if f"gate0-{r}-{f}" in done}
-        v = gate0_score(outs, labels)
+        second = json.loads((HERE / "extraction-labels-second-reader.json").read_text())["labels"]
+        v = gate0_score(outs, labels, second)
         print(json.dumps(v, indent=1))
         sys.exit(0 if v["passed"] else 1)
     try:

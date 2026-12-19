@@ -49,11 +49,29 @@ class ComparativeTests(unittest.TestCase):
         bad2 = json.loads(json.dumps(good)); bad2["claims"][0]["repo_fact"] = "MAYBE"
         self.assertTrue(v(bad2))
 
+    def test_evaluation_refuses_a_partial_generation_set(self):
+        work = tempfile.mkdtemp(dir=self.tmp.name)
+        camp = rcmp.NaturalLocationCampaign.__new__(rcmp.NaturalLocationCampaign)
+        camp.work, camp.seed = Path(work), 20261219
+        camp.cfg = json.loads(rcmp.FROZEN_CONFIG.read_text())
+        camp.camp = camp.cfg["campaign"]
+        camp.ledger = Ledger(work, approval(self.tmp.name, scope="comparative", amendment_10_accepted=True))
+        key = camp.gen_key(*camp.generation_plan()[0])
+        sid = camp.ledger.reserve("generation", key, 0.75)
+        camp.ledger.settle(sid, 0.1, True, data={"report": "- x\n", "run": "r", "arm": "A", "case": "ledgerleaf", "rep": 1})
+        launched = []
+        camp.aux_session = lambda *a, **k: launched.append(a)
+        passed, detail = camp.stage_evaluation()
+        self.assertFalse(passed)
+        self.assertEqual((launched, detail["valid_generation"], len(detail["missing_generation"])), ([], 1, 59))
+
     def test_only_pass_f_receives_markers(self):
         work = tempfile.mkdtemp(dir=self.tmp.name)
         camp = rcmp.NaturalLocationCampaign.__new__(rcmp.NaturalLocationCampaign)
-        camp.work, camp.camp = Path(work), {}
+        camp.work = Path(work)
         camp.cfg = json.loads(rcmp.FROZEN_CONFIG.read_text())
+        camp.camp = dict(camp.cfg["campaign"], cases=["ledgerleaf"], arms=["A"], reps=1)
+        camp.seed = 20261219
         camp.ledger = Ledger(work, approval(self.tmp.name, scope="comparative", amendment_10_accepted=True))
         report = "# T\n- one\n- two\n"
         sid = camp.ledger.reserve("generation", "ledgerleaf-A-r1", 0.75)
