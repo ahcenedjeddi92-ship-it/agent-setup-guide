@@ -106,5 +106,22 @@ class Gate0Tests(unittest.TestCase):
         self.assertFalse(rcmp.gate0_score(incomplete, labels)["criteria"]["G0-1 all 16 sessions valid, every passage accounted for"])
 
 
+class Round2Tests(unittest.TestCase):
+    def test_round2_needs_both_sets_to_pass_and_v2_prompt_differs(self):
+        orig = json.loads((rcmp.HERE / "extraction-labels.json").read_text())["labels"]
+        held = json.loads((rcmp.HERE / "extraction-labels-heldout.json").read_text())["labels"]
+        self.assertEqual(len(held), 56)
+        self.assertFalse(set(held) & set(orig))                      # disjoint from the 64 seen passages
+        g = Gate0Tests()
+        both = {**orig, **held}
+        outs = {(r, f): g.perfect(r, both) for r in rcmp.GATE0_RUNS for f in ("F1", "F2")}
+        self.assertTrue(rcmp.gate0_round2(outs, held, orig)["passed"])
+        p1, p2 = rcmp.natural_prompt("v1"), rcmp.natural_prompt("v2")
+        self.assertNotEqual(p1, p2)
+        self.assertIn("still yields a claim for the factual part", p2)
+        self.assertNotIn("may not be on PATH", p2)                    # the wording does not echo the missed passages
+        self.assertNotIn("already in X", p2)
+
+
 if __name__ == "__main__":
     unittest.main()

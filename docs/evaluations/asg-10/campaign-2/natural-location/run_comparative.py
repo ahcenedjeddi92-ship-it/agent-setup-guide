@@ -29,17 +29,29 @@ import natural_location as nl  # noqa: E402
 from ledger import LedgerError, load_approval  # noqa: E402
 
 FROZEN_CONFIG = ASG / "campaign-2" / "arms.json"
-ADDENDUM = HERE / "evaluator-natural-location-addendum.md"
+ADDENDA = {"v1": HERE / "evaluator-natural-location-addendum.md", "v2": HERE / "evaluator-natural-location-addendum-v2.md"}
+ADDENDUM = ADDENDA["v1"]
 # usage-equivalent expectations per session, from stored actuals (see execution-plan.md); low / expected / high
 COST = {"generation": {"A": (0.095, 0.116, 0.165), "E": (0.105, 0.128, 0.180), "C": (0.090, 0.111, 0.155), "P": (0.090, 0.111, 0.155)},
         "F": (0.055, 0.069, 0.103), "U": (0.018, 0.020, 0.027), "O": (0.011, 0.013, 0.017)}
 
 
-def natural_prompt():
-    body = ADDENDUM.read_text(encoding="utf-8")
+def natural_prompt(version="v1"):
+    body = ADDENDA[version].read_text(encoding="utf-8")
     body = body[body.index("## MUST"):].strip().replace("## ", "### ")
     return ((ASG / "reviewer" / "evaluator-factual.md").read_text(encoding="utf-8").rstrip()
             + "\n\n# Location addendum (natural reports)\n\n" + body + "\n\nEvaluate the files in the working directory now.")
+
+
+def gate0_round2(outputs, heldout, original, heldout_second=None, original_second=None):
+    """Round 2 (amendment 10b), bars unchanged: every bar on the held-out sample (primary labels), AND the coverage bars G0-3 and G0-4
+    again on the original 64 passages (regression). Second-reader labels, if given, only add sensitivity blocks."""
+    h = gate0_score(outputs, heldout, heldout_second)
+    o = gate0_score(outputs, original, original_second)
+    keep = ("G0-3", "G0-4")
+    reg = {f"regression {k}": v for k, v in o["criteria"].items() if k.startswith(keep)}
+    crit = dict(h["criteria"], **reg)
+    return {"passed": all(crit.values()), "criteria": crit, "heldout": h, "original": o}
 
 
 def make_validator(report):
@@ -153,6 +165,8 @@ def main():
         p.add_argument("--work", required=True)
         p.add_argument("--sources", required=(name != "gate0"))
         p.add_argument("--approval-file", required=True)
+        if name == "gate0":
+            p.add_argument("--round", type=int, choices=(1, 2), default=1, help="2 = amendment 10b: addendum v2, held-out sample")
     a = ap.parse_args()
     cfg = json.loads(FROZEN_CONFIG.read_text())
     if a.cmd == "plan":
@@ -161,27 +175,35 @@ def main():
         return
     if a.cmd == "gate0":
         _, cap, _ = load_approval(a.approval_file)
-        if "gate0" not in str(load_approval(a.approval_file)[0].get("scope", "")).lower() or cap > 2.0:
-            asg10.die("gate0 needs an approval file with scope 'gate0' and approved_usd <= 2.0; refusing")
+        want = "gate0-round2" if a.round == 2 else "gate0"
+        if want not in str(load_approval(a.approval_file)[0].get("scope", "")).lower() or cap > 2.0:
+            asg10.die(f"gate0 round {a.round} needs an approval file with scope '{want}' and approved_usd <= 2.0; refusing")
     else:
         require_scoped_approval(a.approval_file)
     print("billing preflight:", json.dumps(campaign.billing_preflight()))
     camp = NaturalLocationCampaign(a.work, a.sources, a.approval_file, str(FROZEN_CONFIG))
     if a.cmd == "gate0":
         labels = json.loads((HERE / "extraction-labels.json").read_text())["labels"]
+        version, tag = ("v2", "gate0r2") if a.round == 2 else ("v1", "gate0")
         outs = {}
         for run in GATE0_RUNS:
             report = (RES / "reports" / f"{run}.md").read_text(encoding="utf-8")
             case = run.split("-")[0]
             files = {"report.md": nl.render_for_evaluator(report), "facts.md": calibrate.facts_markdown(case)}
             for f in ("F1", "F2"):
-                key = f"gate0-{run}-{f}"
+                key = f"{tag}-{run}-{f}"
                 if key not in camp.ledger.valid_results("diagnostic"):
-                    camp.aux_session("diagnostic", key, files, natural_prompt(), ["Read"], calibrate.parse_json, make_validator(report))
+                    camp.aux_session("diagnostic", key, files, natural_prompt(version), ["Read"], calibrate.parse_json, make_validator(report))
         done = camp.ledger.valid_results("diagnostic")
-        outs = {(r, f): done[f"gate0-{r}-{f}"] for r in GATE0_RUNS for f in ("F1", "F2") if f"gate0-{r}-{f}" in done}
+        outs = {(r, f): done[f"{tag}-{r}-{f}"] for r in GATE0_RUNS for f in ("F1", "F2") if f"{tag}-{r}-{f}" in done}
         second = json.loads((HERE / "extraction-labels-second-reader.json").read_text())["labels"]
-        v = gate0_score(outs, labels, second)
+        if a.round == 2:
+            ho = json.loads((HERE / "extraction-labels-heldout.json").read_text())["labels"]
+            sp = HERE / "extraction-labels-heldout-second-reader.json"
+            ho2 = json.loads(sp.read_text())["labels"] if sp.exists() else None
+            v = gate0_round2(outs, ho, labels, ho2, second)
+        else:
+            v = gate0_score(outs, labels, second)
         print(json.dumps(v, indent=1))
         sys.exit(0 if v["passed"] else 1)
     try:
