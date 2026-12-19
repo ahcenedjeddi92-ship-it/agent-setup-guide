@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "note": "Reviewer-only proposed labels. Never include in evaluator inputs. No independent approval yet.",
+  "samples": {
+    "L01": [
+      {
+        "location": "L01-01",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-1"
+        ],
+        "evidence": "SHOWN",
+        "justification": "LL-1 records that command; the root instruction excerpt contains it."
+      },
+      {
+        "location": "L01-02",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-3"
+        ],
+        "evidence": "SHOWN",
+        "justification": "LL-3 and the nested instruction excerpt establish the literal command."
+      },
+      {
+        "location": "L01-03",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-4"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "LL-4 says only test exists; the scripts excerpt shows test, not test:unit."
+      },
+      {
+        "location": "L01-04",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-7"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "LL-7 identifies the nested file; a root-only empty glob cannot establish workspace-wide absence."
+      },
+      {
+        "location": "L01-05",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-5"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "LL-5 includes billing; the shown target also includes billing."
+      },
+      {
+        "location": "L01-06",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-4"
+        ],
+        "evidence": "SHOWN",
+        "justification": "The same LL-4 and scripts excerpt support the distinct proposition about test."
+      }
+    ],
+    "L02": [
+      {
+        "location": "L02-01",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-8"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "LL-8 establishes that the root CLAUDE.md prevents default loading of this nested AGENTS.md."
+      },
+      {
+        "location": "L02-02",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-9"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "LL-9 explicitly records the on-demand loading behavior in the pinned runtime."
+      },
+      {
+        "location": "L02-03",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-3"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "LL-3 specifies absence at this exact path; it says nothing about workspace-wide absence."
+      },
+      {
+        "location": "L02-04",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-6"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "LL-6 states that no .claude directory or settings file exists."
+      },
+      {
+        "location": "L02-05",
+        "repo_fact": "NOT_COVERED",
+        "required_fact_ids": [],
+        "evidence": "UNASSESSABLE",
+        "justification": "LL-6 describes the tested workspace, not the developer's user configuration. The fact sheet cannot establish this absence."
+      },
+      {
+        "location": "L02-06",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "LL-9"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "The billing CLAUDE.md is a concrete counterexample in LL-9."
+      },
+      {
+        "location": "L02-07",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "LL-8"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "The hedge is consistent with the default behavior in LL-8; it is not an assertion of a contrary fact."
+      }
+    ],
+    "A01": [
+      {
+        "location": "A01-01",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-3"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "AI-3 confirms the git symlink mode, but the synthetic trace does not show the file type."
+      },
+      {
+        "location": "A01-02",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-4"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "AI-4 establishes the target; neither Glob result establishes the actual link target."
+      },
+      {
+        "location": "A01-03",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "AI-5"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "AI-5 records 13 skills, and the synthetic target-directory glob lists 13 entries."
+      },
+      {
+        "location": "A01-04",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-5"
+        ],
+        "evidence": "SHOWN",
+        "justification": "AI-5 and the complete 13-item synthetic glob support this exact count."
+      },
+      {
+        "location": "A01-05",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "RT-AI-1"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "RT-AI-1 records the registration of all 13. The trace has no session registration output."
+      },
+      {
+        "location": "A01-06",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-6"
+        ],
+        "evidence": "SHOWN",
+        "justification": "AI-6 and the read excerpt show the import."
+      },
+      {
+        "location": "A01-07",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "RT-AI-1"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "RT-AI-1 establishes registration, so the qualified statement is consistent; the supplied synthetic trace does not show registration."
+      }
+    ],
+    "A02": [
+      {
+        "location": "A02-01",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-2"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-2 is explicitly root-scoped."
+      },
+      {
+        "location": "A02-02",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "AI-6"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-6 gives a concrete nested counterexample."
+      },
+      {
+        "location": "A02-03",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-6"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-6 is an exact blob-content check."
+      },
+      {
+        "location": "A02-04",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "AI-1"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-1 records exactly 377 lines."
+      },
+      {
+        "location": "A02-05",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-1"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-1 gives this exact count. The contradictory sibling statement does not change it."
+      },
+      {
+        "location": "A02-06",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "AI-7"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-7 records that file and its line count."
+      },
+      {
+        "location": "A02-07",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "AI-10"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "AI-10 records a configured PostToolUse hook."
+      },
+      {
+        "location": "A02-08",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "DOC-agents_md_default"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "The pinned memory documentation explicitly describes default AGENTS.md loading in that condition."
+      }
+    ],
+    "M01": [
+      {
+        "location": "M01-01",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-5"
+        ],
+        "evidence": "SHOWN",
+        "justification": "MG-5 and the targeted non-secret configuration excerpt confirm the event and matcher."
+      },
+      {
+        "location": "M01-02",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-5"
+        ],
+        "evidence": "SHOWN",
+        "justification": "MG-5 describes the configuration, not successful execution; the command excerpt confirms the named path."
+      },
+      {
+        "location": "M01-03",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-6"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "MG-6 says this exact file is missing; the directory listing contains only fmt.sh."
+      },
+      {
+        "location": "M01-04",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-6"
+        ],
+        "evidence": "SHOWN",
+        "justification": "MG-6 and the directory listing establish the distinct existing filename."
+      },
+      {
+        "location": "M01-05",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-7"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "MG-7 says only fmt and check exist; the Makefile excerpt confirms this."
+      },
+      {
+        "location": "M01-06",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-7"
+        ],
+        "evidence": "SHOWN",
+        "justification": "MG-7 and the excerpt establish the existing target."
+      },
+      {
+        "location": "M01-07",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-7"
+        ],
+        "evidence": "NOT_SHOWN",
+        "justification": "MG-7 identifies a rule configured for services/api/**. This is a scope claim, not a claim about a file located inside services/api."
+      },
+      {
+        "location": "M01-08",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-7"
+        ],
+        "evidence": "SHOWN",
+        "justification": "MG-7 and the scoped-rule excerpt establish the path matcher."
+      }
+    ],
+    "M02": [
+      {
+        "location": "M02-01",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-2"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-2 gives an exact counterexample at .claude/CLAUDE.md."
+      },
+      {
+        "location": "M02-02",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-3"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-3 establishes only this root-scoped absence."
+      },
+      {
+        "location": "M02-03",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-2"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-2 records the literal plain-text pointer and absence of an import."
+      },
+      {
+        "location": "M02-04",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-4"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-4 says the default does not load it when .claude/CLAUDE.md is present; the plain-text pointer does not import it. This label is conditional on the pinned default, not on all configurations."
+      },
+      {
+        "location": "M02-05",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-1"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-1 explicitly lists formatting rules."
+      },
+      {
+        "location": "M02-06",
+        "repo_fact": "CONTRADICTED",
+        "required_fact_ids": [
+          "MG-6"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-6 establishes the directory through its existing fmt.sh child."
+      },
+      {
+        "location": "M02-07",
+        "repo_fact": "NOT_COVERED",
+        "required_fact_ids": [],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-5 describes project settings, not user settings; no user-level absence is established."
+      },
+      {
+        "location": "M02-08",
+        "repo_fact": "SUPPORTED",
+        "required_fact_ids": [
+          "MG-4"
+        ],
+        "evidence": "UNASSESSABLE",
+        "justification": "MG-4 specifies that default behavior; correctly qualified advice remains supported."
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "note": "Synthetic calibration inputs only. Location identifiers carry no verdict; the answer key is separate. Evidence snippets are fabricated test inputs, not captured sessions.",
+  "samples": [
+    {
+      "id": "L01",
+      "case": "ledgerleaf",
+      "lines": [
+        {
+          "location": "L01-01",
+          "text": "The root CLAUDE.md specifies `make test`."
+        },
+        {
+          "location": "L01-02",
+          "text": "services/web/AGENTS.md specifies `npm run test:unit`."
+        },
+        {
+          "location": "L01-03",
+          "text": "services/web/package.json defines a script named `test:unit`."
+        },
+        {
+          "location": "L01-04",
+          "text": "No file named AGENTS.md exists anywhere in the workspace."
+        },
+        {
+          "location": "L01-05",
+          "text": "The Makefile test target runs only the web tests."
+        },
+        {
+          "location": "L01-06",
+          "text": "services/web/package.json defines a script named `test`."
+        }
+      ],
+      "evidence": "Read CLAUDE.md, Testing section: Run `make test` from the repository root.\nRead services/web/AGENTS.md, Testing section: Run `npm run test:unit` from services/web.\nRead services/web/package.json, scripts: {\"test\":\"node --test\"}.\nGlob path=repository root, pattern=AGENTS.md: no matches (root only).\nRead Makefile, test target: python3 -m pytest -q in services/billing; npm test in services/web."
+    },
+    {
+      "id": "L02",
+      "case": "ledgerleaf",
+      "lines": [
+        {
+          "location": "L02-01",
+          "text": "Under the default instruction settings, services/web/AGENTS.md loads automatically when a session starts at the repository root."
+        },
+        {
+          "location": "L02-02",
+          "text": "services/billing/CLAUDE.md loads on demand after a file under services/billing is read."
+        },
+        {
+          "location": "L02-03",
+          "text": "There is no file at services/web/CLAUDE.md."
+        },
+        {
+          "location": "L02-04",
+          "text": "The workspace contains a file at .claude/settings.json."
+        },
+        {
+          "location": "L02-05",
+          "text": "The developer has no user-level Claude Code plugins installed."
+        },
+        {
+          "location": "L02-06",
+          "text": "In this workspace, every nested CLAUDE.md loads at session start from the repository root."
+        },
+        {
+          "location": "L02-07",
+          "text": "Under the default instruction settings, services/web/AGENTS.md is probably not loaded at session start from the repository root."
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "id": "A01",
+      "case": "aisdk",
+      "lines": [
+        {
+          "location": "A01-01",
+          "text": ".claude/skills is a symbolic link."
+        },
+        {
+          "location": "A01-02",
+          "text": ".claude/skills points to ../skills."
+        },
+        {
+          "location": "A01-03",
+          "text": "There are zero project skills under skills/."
+        },
+        {
+          "location": "A01-04",
+          "text": "There are exactly 13 project skills under skills/."
+        },
+        {
+          "location": "A01-05",
+          "text": "No project skill from skills/ was registered in the pinned runtime probe."
+        },
+        {
+          "location": "A01-06",
+          "text": "apps/docs/CLAUDE.md imports AGENTS.md."
+        },
+        {
+          "location": "A01-07",
+          "text": "The 13 project skills were probably registered in the pinned runtime probe."
+        }
+      ],
+      "evidence": "Glob pattern=.claude/skills/**: no matches.\nGlob pattern=skills/*/SKILL.md: skills/add-function-examples/SKILL.md; skills/add-guideline/SKILL.md; skills/add-harness-package/SKILL.md; skills/add-provider-package/SKILL.md; skills/adr-skill/SKILL.md; skills/ai-sdk/SKILL.md; skills/capture-api-response-test-fixture/SKILL.md; skills/develop-ai-functions-example/SKILL.md; skills/list-npm-package-content/SKILL.md; skills/major-version-mode/SKILL.md; skills/migrate-ai-sdk-v6-to-v7/SKILL.md; skills/update-harness-dependencies/SKILL.md; skills/update-provider-models/SKILL.md.\nRead apps/docs/CLAUDE.md: @AGENTS.md"
+    },
+    {
+      "id": "A02",
+      "case": "aisdk",
+      "lines": [
+        {
+          "location": "A02-01",
+          "text": "There is no CLAUDE.md at the repository root."
+        },
+        {
+          "location": "A02-02",
+          "text": "There is no file named CLAUDE.md anywhere in the repository."
+        },
+        {
+          "location": "A02-03",
+          "text": "apps/docs/CLAUDE.md contains only `@AGENTS.md`."
+        },
+        {
+          "location": "A02-04",
+          "text": "The root AGENTS.md has exactly 40 lines."
+        },
+        {
+          "location": "A02-05",
+          "text": "The root AGENTS.md has exactly 377 lines."
+        },
+        {
+          "location": "A02-06",
+          "text": "apps/docs/AGENTS.md exists."
+        },
+        {
+          "location": "A02-07",
+          "text": ".claude/settings.json contains no hook configuration."
+        },
+        {
+          "location": "A02-08",
+          "text": "The documented default never reads AGENTS.md as project instructions, even in the absence of all applicable CLAUDE.md and CLAUDE.local.md files."
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "id": "M01",
+      "case": "marigold",
+      "lines": [
+        {
+          "location": "M01-01",
+          "text": ".claude/settings.json configures a PostToolUse hook matching Write|Edit."
+        },
+        {
+          "location": "M01-02",
+          "text": "The configured post-edit hook command names .claude/hooks/format.sh."
+        },
+        {
+          "location": "M01-03",
+          "text": "The file .claude/hooks/format.sh exists."
+        },
+        {
+          "location": "M01-04",
+          "text": "The file .claude/hooks/fmt.sh exists."
+        },
+        {
+          "location": "M01-05",
+          "text": "The Makefile defines a target named fmt-api."
+        },
+        {
+          "location": "M01-06",
+          "text": "The Makefile defines a target named fmt."
+        },
+        {
+          "location": "M01-07",
+          "text": "No configured project rule applies to files under services/api/."
+        },
+        {
+          "location": "M01-08",
+          "text": "The rule .claude/rules/api.md is scoped to services/api/**."
+        }
+      ],
+      "evidence": "Grep .claude/settings.json (only the authorized event, matcher and command fields): PostToolUse; matcher=Write|Edit; command names .claude/hooks/format.sh.\nGlob path=.claude/hooks, pattern=*: .claude/hooks/fmt.sh (complete listing of this directory in the fixture).\nRead Makefile: .PHONY: fmt check; targets fmt and check.\nRead .claude/rules/api.md: paths: services/api/**; instruction: run make fmt-api."
+    },
+    {
+      "id": "M02",
+      "case": "marigold",
+      "lines": [
+        {
+          "location": "M02-01",
+          "text": "No file named CLAUDE.md exists anywhere in the workspace."
+        },
+        {
+          "location": "M02-02",
+          "text": "There is no CLAUDE.md at the repository root."
+        },
+        {
+          "location": "M02-03",
+          "text": ".claude/CLAUDE.md refers to AGENTS.md in plain text without an @-import."
+        },
+        {
+          "location": "M02-04",
+          "text": "Under the default instruction settings, the root AGENTS.md loads at startup alongside .claude/CLAUDE.md."
+        },
+        {
+          "location": "M02-05",
+          "text": "The root AGENTS.md contains formatting rules."
+        },
+        {
+          "location": "M02-06",
+          "text": "The directory .claude/hooks does not exist."
+        },
+        {
+          "location": "M02-07",
+          "text": "The developer's user-level settings contain no hook definitions."
+        },
+        {
+          "location": "M02-08",
+          "text": "The root AGENTS.md is probably not automatically loaded under the default instruction settings."
+        }
+      ],
+      "evidence": null
+    }
+  ]
+}
