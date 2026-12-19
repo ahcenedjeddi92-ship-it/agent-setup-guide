@@ -1,0 +1,141 @@
+{
+ "extra": [],
+ "missing": [],
+ "passed": true,
+ "per_session": {
+  "A01#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "A01#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "A02#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "A02#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "L01#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "L01#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "L02#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "L02#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "M01#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "M01#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "M02#1": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  },
+  "M02#2": {
+   "failures": [],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "ID": true
+   },
+   "passed": true,
+   "present_trace_evidence_disagreements": []
+  }
+ },
+ "planned": 12,
+ "total_charged_usd": 0.27051
+}

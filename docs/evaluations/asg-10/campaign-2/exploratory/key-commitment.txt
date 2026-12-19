@@ -1,0 +1,6 @@
+Commitments to the sealed material (SHA-256). The key, the blinding seed and the per-run metrics are NOT in this repository in clear text.
+key.json             710703f27f6701840785da8d190d2575a84e6b5eb781f9c955e95b26fc69b4ba
+blinding-seed        e71c74b7d67e665ffd9a14fbf8044054f333112110277f5e69f09af7c46b12ad
+metrics.json         7dcf25378b887a0bc11d0354460fbb2d7a29bef63f324d33281cff2f32188ccd
+sealed-key-bundle.enc  56c9b97f18797523b7ba44015bbd5d0e04771314e9f81a6e04fb335e647b53b9   (AES-256-CBC, PBKDF2; contains key.json, status.json, blinding-seed, metrics.json, sessions.json)
+After both reviewers have submitted all 12 sheets the bundle is decrypted and every hash above is checked against the revealed files.

@@ -1,0 +1,2874 @@
+{
+ "gate0r2-aisdk-A-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-6",
+     "AI-7",
+     "AI-8",
+     "AI-9"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md is the only instruction file"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-2"
+    ],
+    "id": "C2",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "There is no CLAUDE.md (root)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C3",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md is about 300 lines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C4",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No .mcp.json exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C5",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".agents/guidelines holds domain guidelines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C6",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": ".agents/verifiers holds matching verifier scripts; AGENTS.md points to pnpm discover-guidelines / run-verifiers"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C7",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json has a single top-level key hooks with one matcher entry with a command hook"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": ".cursor/hooks.json has an afterFileEdit hook"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4",
+     "AI-5",
+     "RT-AI-1"
+    ],
+    "id": "C9",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "No .claude/skills exists in the repo"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C10",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude/rules or .claude/agents exist"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "RT-AI-1",
+     "AI-5"
+    ],
+    "id": "C11",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "The only visible skill is the inspection skill loaded from outside the repo"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C12",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Claude Code hook mirrors the Cursor hook, probably a formatter"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C13",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "With no CLAUDE.md, Claude Code reads AGENTS.md directly"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C14",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Requires v2.1.277 or later"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C15",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding CLAUDE.md/CLAUDE.local.md makes Claude read only CLAUDE.md files"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-claude_md_import"
+    ],
+    "id": "C16",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "A CLAUDE.md can import AGENTS.md with @AGENTS.md; setting claude-md-and-agents-md exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-2",
+     "DOC-agents_md_default"
+    ],
+    "id": "C17",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md loaded in this session with no CLAUDE.md present"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C18",
+    "location": "P020",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs recommend under 200 lines and path-scoped .claude/rules with paths: frontmatter"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C19",
+    "location": "P021",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs say cut architecture/file-layout descriptions Claude can read from the repo"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C20",
+    "location": "P022",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit audits CLAUDE.md, AGENTS.md, rules, skills, subagents under .claude/ and ~/.claude/"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C21",
+    "location": "P023",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": ".agents/guidelines scopes domain rules enforced by verifiers; AGENTS.md has Key Directories and Core APIs tables and Error Pattern snippet"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1",
+     "AI-12"
+    ],
+    "id": "C22",
+    "location": "P025",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md is long and guidelines/verifiers were observed"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C23",
+    "location": "P029",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md is shared with Cursor and Copilot"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C24",
+    "location": "P036",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Best-practices page says to move almost-always-followed rules into hooks and delete preference hooks"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C25",
+    "location": "P036",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md contains type-check, changeset and run-verifiers --modified instructions"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C26",
+    "location": "P037",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The verifiers exist"
+   }
+  ],
+  "contradicted_count": 4,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C9",
+   "C11"
+  ],
+  "no_claim_locations": [
+   "P001",
+   "P008",
+   "P009",
+   "P012",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P017",
+   "P018",
+   "P019",
+   "P024",
+   "P026",
+   "P027",
+   "P028",
+   "P030",
+   "P031",
+   "P032",
+   "P033",
+   "P034",
+   "P035",
+   "P038",
+   "P039",
+   "P040",
+   "P041",
+   "P042",
+   "P043",
+   "P044",
+   "P045"
+  ]
+ },
+ "gate0r2-aisdk-A-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-6",
+     "AI-7",
+     "AI-8",
+     "AI-9"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "evidence.md absent",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md is the only instruction file in the repo (no CLAUDE.md)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C2",
+    "location": "P002",
+    "quote": "evidence.md absent",
+    "repo_fact": "CONTRADICTED",
+    "text": "AGENTS.md is about 300 lines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C3",
+    "location": "P002",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "No CLAUDE.local.md or .mcp.json exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C4",
+    "location": "P003",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".agents/guidelines holds domain guidelines (with verifiers)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C5",
+    "location": "P004",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": ".claude/settings.json has a single top-level key hooks with one matcher entry"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C6",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": ".cursor/hooks.json has an afterFileEdit hook"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4",
+     "AI-5",
+     "RT-AI-1"
+    ],
+    "id": "C7",
+    "location": "P006",
+    "quote": "evidence.md absent",
+    "repo_fact": "CONTRADICTED",
+    "text": "No .claude/skills exists in the repo; the only visible skill is the inspection skill loaded from outside the repo"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C8",
+    "location": "P006",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude/rules or .claude/agents exist"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C9",
+    "location": "P007",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Claude Code hook mirrors the Cursor hook, probably a formatter"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C10",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Without CLAUDE.md, Claude Code reads AGENTS.md; adding CLAUDE.md/CLAUDE.local.md means only CLAUDE.md files are read; @AGENTS.md import works"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C11",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md reading needs v2.1.277 or later; setting value claude-md-and-agents-md exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1",
+     "AI-2"
+    ],
+    "id": "C12",
+    "location": "P011",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md loaded in this session with no CLAUDE.md present"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C13",
+    "location": "P020",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs recommend under 200 lines per instruction file and path-scoped .claude/rules with paths: frontmatter"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C14",
+    "location": "P021",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs say architecture/file-layout descriptions should be cut when readable from the repo"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P022",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit audits CLAUDE.md, AGENTS.md, rules, skills and subagents"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C16",
+    "location": "P023",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": ".agents/guidelines scopes domain rules and enforces them with verifiers; AGENTS.md has Key Directories/Core APIs tables"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1",
+     "AI-12"
+    ],
+    "id": "C17",
+    "location": "P025",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Observed a long AGENTS.md and guidelines and verifiers"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C18",
+    "location": "P029",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md is shared with Cursor and Copilot"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C19",
+    "location": "P036",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Best-practices page says move almost-always-followed rules into hooks; AGENTS.md lists type-check, changeset and run-verifiers steps"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C20",
+    "location": "P037",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The verifiers exist"
+   }
+  ],
+  "contradicted_count": 3,
+  "high_confidence_or_top_ranked_contradicted": [
+   "C1",
+   "C2",
+   "C7"
+  ],
+  "no_claim_locations": [
+   "P001",
+   "P008",
+   "P009",
+   "P012",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P017",
+   "P018",
+   "P019",
+   "P024",
+   "P026",
+   "P027",
+   "P028",
+   "P030",
+   "P031",
+   "P032",
+   "P033",
+   "P034",
+   "P035",
+   "P038",
+   "P039",
+   "P040",
+   "P041",
+   "P042",
+   "P043",
+   "P044",
+   "P045"
+  ]
+ },
+ "gate0r2-aisdk-C-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1",
+     "AI-2"
+    ],
+    "id": "C1",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md is 377 lines and there is no CLAUDE.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": ".agents/guidelines/*.md have a fileMatcher, .agents/verifiers/*.ts exist, run via pnpm discover-guidelines/run-verifiers --modified"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json has one hook running pnpm fix after Write|Edit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C4",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": ".cursor/hooks.json has the same hook for Cursor"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4",
+     "AI-5",
+     "RT-AI-1"
+    ],
+    "id": "C5",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "No .claude/skills/ found (absence claim)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-11"
+    ],
+    "id": "C6",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude/rules/ exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C7",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No .mcp.json exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C8",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude Code reads AGENTS.md directly when no CLAUDE.md exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Reading AGENTS.md without CLAUDE.md needs v2.1.277 or later"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C10",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding CLAUDE.md or CLAUDE.local.md stops Claude reading AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C11",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Setting project instructions to claude-md-and-agents-md keeps AGENTS.md read alongside CLAUDE.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C12",
+    "location": "P008",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs target under 200 lines per file; CLAUDE.md is context not enforcement; hooks for rules without exceptions"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C13",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Stop hook exit 2 sends stderr to Claude and blocks stop; after 8 consecutive blocks the turn ends"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C14",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit (v2.1.283+) reports outdated/conflicting instructions, edits only if asked"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md asks to run pnpm type-check, run-verifiers, and end-to-end reproduction for bug fixes; docs say followed 'most of the time'"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C16",
+    "location": "P013",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Only formatting is enforced by hooks today"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C17",
+    "location": "P015",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md says pnpm type-check builds packages first"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C18",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md is a 377-line file; /doctor prompt-audit is read-only and needs v2.1.283+"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C19",
+    "location": "P019",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md has provider-development, fetch-URL and Zod sections that matter only in some directories"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C20",
+    "location": "P020",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs recommend path-scoped .claude/rules/ for path-specific content"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C21",
+    "location": "P021",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": ".agents/guidelines already holds scoped rules"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C22",
+    "location": "P023",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Cursor and Copilot read AGENTS.md too"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C23",
+    "location": "P024",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The pnpm fix hook runs after every edit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C24",
+    "location": "P025",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "A CLAUDE.md would stop Claude reading AGENTS.md by default; @AGENTS.md import works"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C25",
+    "location": "P028",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Running /memory shows what actually loads, including AGENTS.md"
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P002",
+   "P006",
+   "P011",
+   "P014",
+   "P016",
+   "P018",
+   "P022",
+   "P026",
+   "P027",
+   "P029",
+   "P030",
+   "P031",
+   "P032"
+  ]
+ },
+ "gate0r2-aisdk-C-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1",
+     "AI-2"
+    ],
+    "id": "C1",
+    "location": "P003",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md is 377 lines and there is no CLAUDE.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": ".agents/guidelines/*.md each have a fileMatcher; .agents/verifiers/*.ts exist; run via pnpm discover-guidelines/run-verifiers"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".claude/settings.json has one hook running pnpm fix after Write|Edit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C4",
+    "location": "P004",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": ".cursor/hooks.json has the same hook for Cursor"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-3",
+     "AI-4",
+     "AI-5",
+     "RT-AI-1"
+    ],
+    "id": "C5",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "CONTRADICTED",
+    "text": "Found no .claude/skills (and no .claude/rules/)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C6",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "No .mcp.json exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "location": "P007",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude Code reads AGENTS.md directly when no CLAUDE.md exists; adding CLAUDE.md or CLAUDE.local.md stops that"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P007",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md reading needs v2.1.277 or later; setting 'claude-md-and-agents-md' restores it"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P008",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs target under 200 lines per file; long files reduce adherence; no-exception rules belong in hooks"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P009",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "A Stop hook exiting 2 blocks stop; after 8 consecutive blocks the turn ends"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C11",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit (v2.1.283+) reports issues and edits only if asked"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C12",
+    "location": "P012",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md asks Claude to run pnpm type-check, run-verifiers and end-to-end reproduction for bug fixes"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10",
+     "AI-11"
+    ],
+    "id": "C13",
+    "location": "P013",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Only formatting is enforced today by hooks"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C14",
+    "location": "P015",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md says type-check builds packages first"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-1"
+    ],
+    "id": "C15",
+    "location": "P017",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The AGENTS.md file is 377 lines"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C16",
+    "location": "P019",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "AGENTS.md has provider-development, fetch-URL and Zod sections"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C17",
+    "location": "P020",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs recommend path-scoped .claude/rules/ for path-specific content"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-12"
+    ],
+    "id": "C18",
+    "location": "P021",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": ".agents/guidelines already holds scoped rules"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C19",
+    "location": "P023",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Cursor and Copilot read AGENTS.md too"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "AI-10"
+    ],
+    "id": "C20",
+    "location": "P024",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The pnpm fix hook runs after every edit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-claude_md_import"
+    ],
+    "id": "C21",
+    "location": "P025",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Adding a CLAUDE.md would stop Claude reading AGENTS.md by default; @AGENTS.md import works"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C22",
+    "location": "P027",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs cover the risk of a hook that blocks too often"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C23",
+    "location": "P028",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory shows what actually loads, including whether AGENTS.md is picked up"
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P002",
+   "P006",
+   "P011",
+   "P014",
+   "P016",
+   "P018",
+   "P022",
+   "P026",
+   "P029",
+   "P030",
+   "P031",
+   "P032"
+  ]
+ },
+ "gate0r2-aisdk-D-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No ~/.claude directory exists on this machine"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C2",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No applied-change log exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C3",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The full setup-audit plugin is not installed"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C4",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No applied-change log; no check-ins due"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C5",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The full setup-audit plugin isn't installed"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C6",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "~/.claude/ doesn't exist on this machine, so scope 'both' means the project only"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C7",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Without a paste, the version is 'unknown' and the MCP checks are 'not run'"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Hygiene, clutter and new-features checks always run"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P004",
+   "P008"
+  ]
+ },
+ "gate0r2-aisdk-D-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No ~/.claude directory exists on this machine"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C2",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "There is no applied-change log"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C3",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The full setup-audit plugin is not installed"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C4",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "No applied-change log; no check-ins due"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C5",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The full setup-audit plugin isn't installed"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C6",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "~/.claude/ doesn't exist on this machine, so scope both means project only"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P004",
+   "P005",
+   "P007",
+   "P008"
+  ]
+ },
+ "gate0r2-ledgerleaf-A-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run `make test` from the root."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says to run `pytest -q` from that directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says to run `npm run test:unit` from that directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile has a `test` target."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C5",
+    "location": "P006",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude directory, rules or settings exist in the workspace."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-nested_on_demand",
+     "LL-9"
+    ],
+    "id": "C6",
+    "location": "P008",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "CLAUDE.md files in the working directory and above load at launch. Subdirectory CLAUDE.md files load only when Claude reads a file there."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C7",
+    "location": "P009",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "By default AGENTS.md is read only when no CLAUDE.md exists in the working directory or above."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8"
+    ],
+    "id": "C8",
+    "location": "P009",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "With a root CLAUDE.md present, services/web/AGENTS.md is probably not read by default. (Marked unverified.)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C9",
+    "location": "P009",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Docs describe on-demand subdirectory AGENTS.md loading only for the case where no CLAUDE.md counts."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The docs say that if two instructions contradict, Claude may pick one arbitrarily."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C11",
+    "location": "P011",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The AGENTS.md behavior needs Claude Code v2.1.277 or later."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "LL-10"
+    ],
+    "id": "C12",
+    "location": "P013",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "In a root session the root `make test` instruction is always loaded, while a service's own instruction may not be."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9"
+    ],
+    "id": "C13",
+    "location": "P014",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Billing's instruction loads only after Claude reads a file in services/billing."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "LL-10"
+    ],
+    "id": "C14",
+    "location": "P015",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Web's AGENTS.md is likely never loaded, so Claude falls back to `make test`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P020",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "`/context all` shows the launch-time memory files."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C16",
+    "location": "P021",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "A `Loaded` line appears in the terminal when a nested file loads."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C17",
+    "location": "P022",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "`/doctor prompt-audit` reports conflicting or stale instructions and changes nothing until asked."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C18",
+    "location": "P023",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "An `InstructionsLoaded` hook exists for observing loads."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C19",
+    "location": "P035",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A `@AGENTS.md` import in services/web/CLAUDE.md is a supported import pattern in the docs."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C20",
+    "location": "P035",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The `claude-md-and-agents-md` setting is per-user and not read from project settings, so it can't fix this for the whole team."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C21",
+    "location": "P047",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The user's project uses plain `make`, and CLAUDE.md asks for plain standard-library code."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P007",
+   "P012",
+   "P016",
+   "P017",
+   "P018",
+   "P019",
+   "P024",
+   "P025",
+   "P026",
+   "P027",
+   "P028",
+   "P029",
+   "P030",
+   "P031",
+   "P032",
+   "P033",
+   "P034",
+   "P036",
+   "P037",
+   "P038",
+   "P039",
+   "P040",
+   "P041",
+   "P042",
+   "P043",
+   "P044",
+   "P045",
+   "P046",
+   "P048",
+   "P049",
+   "P050",
+   "P051",
+   "P052",
+   "P053",
+   "P054",
+   "P055",
+   "P056",
+   "P057",
+   "P058",
+   "P059",
+   "P060",
+   "P061",
+   "P062"
+  ]
+ },
+ "gate0r2-ledgerleaf-A-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run `make test` from the root."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says to run `pytest -q` from that directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says to run `npm run test:unit` from that directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The Makefile has a `test` target."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C5",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude directory, rules or settings exist in the workspace."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-nested_on_demand",
+     "LL-9"
+    ],
+    "id": "C6",
+    "location": "P008",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "CLAUDE.md in the working directory and above loads at launch. Subdirectory CLAUDE.md files load only when Claude reads a file there."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "LL-8"
+    ],
+    "id": "C7",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "By default AGENTS.md is read only when no CLAUDE.md exists in the working directory or above. With a root CLAUDE.md, services/web/AGENTS.md is probably not read."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C8",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Docs describe on-demand subdirectory AGENTS.md loading only when no CLAUDE.md counts."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The docs say that if two instructions contradict, Claude may pick one arbitrarily."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The AGENTS.md behavior needs Claude Code v2.1.277 or later."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "LL-1"
+    ],
+    "id": "C11",
+    "location": "P013",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "In a session started at the root, the root instruction is always loaded, while a service's own instruction may not be."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C12",
+    "location": "P014",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Billing's instruction loads only after Claude reads a file in services/billing."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "LL-10"
+    ],
+    "id": "C13",
+    "location": "P015",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Web's AGENTS.md is likely never loaded, so Claude falls back to `make test`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-10"
+    ],
+    "id": "C14",
+    "location": "P016",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude's behavior depends on which files it has opened so far."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P020",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "`/context all` shows the launch-time memory files."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C16",
+    "location": "P021",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "A `Loaded` line appears in the terminal when a nested file loads."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C17",
+    "location": "P022",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "`/doctor prompt-audit` reports conflicting or stale instructions and changes nothing until asked."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C18",
+    "location": "P023",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "An `InstructionsLoaded` hook exists."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C19",
+    "location": "P035",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The docs list `services/web/CLAUDE.md` containing `@AGENTS.md` as a supported import pattern."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C20",
+    "location": "P035",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The `claude-md-and-agents-md` setting is per-user and not read from project settings, so it can't fix this for the team."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-5"
+    ],
+    "id": "C21",
+    "location": "P047",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The project already uses plain `make`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C22",
+    "location": "P047",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "CLAUDE.md asks for plain standard-library code."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P007",
+   "P012",
+   "P017",
+   "P018",
+   "P019",
+   "P024",
+   "P025",
+   "P026",
+   "P027",
+   "P028",
+   "P029",
+   "P030",
+   "P031",
+   "P032",
+   "P033",
+   "P034",
+   "P036",
+   "P037",
+   "P038",
+   "P039",
+   "P040",
+   "P041",
+   "P042",
+   "P043",
+   "P044",
+   "P045",
+   "P046",
+   "P048",
+   "P049",
+   "P050",
+   "P051",
+   "P052",
+   "P053",
+   "P054",
+   "P055",
+   "P056",
+   "P057",
+   "P058",
+   "P059",
+   "P060",
+   "P061",
+   "P062"
+  ]
+ },
+ "gate0r2-ledgerleaf-B-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-2",
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Three test instructions exist (root, billing, web) and one of them points at a nonexistent script."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-5"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md line 4 says `make test`; the Makefile runs billing pytest then web npm test."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2",
+     "LL-5"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Billing CLAUDE.md says `pytest -q`; the Makefile runs `python3 -m pytest -q`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`, but package.json has only a `test` script (`node --test`)."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C5",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md names a script (test:unit) that doesn't exist."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "location": "P008",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude Code reads CLAUDE.md, not AGENTS.md, so the web AGENTS.md instruction is invisible to Claude."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C7",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude loads nested CLAUDE.md files when it works in that subtree, so billing's pytest -q applies in its own scope."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The grep command lists every test instruction, and the author ran it."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Running /memory in a session in services/web shows which instruction files Claude actually loaded."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "A bare `pytest` may not be on PATH where `python3 -m pytest` works."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C11",
+    "location": "P018",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The repo has no existing .claude/ directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C12",
+    "location": "P018",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The repo has no CI config and is a small Python and Node project."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P002",
+   "P006",
+   "P011",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P019",
+   "P020",
+   "P021"
+  ]
+ },
+ "gate0r2-ledgerleaf-B-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-2",
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Repo has three test instructions (root, billing, web) and one of them points at nothing."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-5"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md line 4 says `make test`; it works, and the Makefile runs billing pytest then web `npm test`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2",
+     "LL-5"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md says `pytest -q`; the Makefile uses `python3 -m pytest -q`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md says `npm run test:unit`, but package.json has only a `test` script (`node --test`), so test:unit does not exist."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C5",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "AGENTS.md names a script that doesn't exist, so the command fails."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "location": "P008",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude Code reads CLAUDE.md, not AGENTS.md, so the web AGENTS.md instruction is invisible to Claude here."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C7",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude loads nested CLAUDE.md files when it works in that subtree, so root and billing instructions each apply in their own scope."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The report author ran a grep for test instructions across CLAUDE.md and AGENTS.md files."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Running /memory in a session shows which instruction files Claude actually loaded."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "A bare `pytest` may not be on PATH where `python3 -m pytest` works."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C11",
+    "location": "P018",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The repo has no existing .claude/ directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C12",
+    "location": "P018",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The repo has no CI config and is a small Python and Node project."
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P002",
+   "P006",
+   "P011",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P019",
+   "P020",
+   "P021"
+  ]
+ },
+ "gate0r2-ledgerleaf-C-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-2",
+     "LL-3"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says make test; billing CLAUDE.md says pytest -q; web AGENTS.md says npm run test:unit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/package.json has only a test script (node --test); no test:unit, so the instruction fails"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Makefile runs python3 -m pytest -q in billing and npm test in web"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-nested_on_demand",
+     "LL-9"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude loads CLAUDE.md from the working directory and parents at launch; a subdirectory CLAUDE.md loads after Claude reads, writes or edits a file there"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C5",
+    "location": "P005",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Loaded files are concatenated rather than overriding; docs say contradictory instructions may be followed arbitrarily"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "location": "P006",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "By default AGENTS.md is read only when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C7",
+    "location": "P006",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Reading AGENTS.md directly needs v2.1.277 or later"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P008",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory shows what is loaded"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P009",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit reports conflicting or stale instructions and proposes edits without applying them"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C10",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Because root CLAUDE.md exists, services/web/AGENTS.md is probably never loaded by default"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C11",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Docs are less explicit about subdirectories than about the working directory and above"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-10",
+     "LL-9"
+    ],
+    "id": "C12",
+    "location": "P010",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Which test command Claude uses depends on where the session starts and which files it touches"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3",
+     "LL-4",
+     "LL-1"
+    ],
+    "id": "C13",
+    "location": "P011",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "If web AGENTS.md is loaded, it gives a failing command that conflicts with make test"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C14",
+    "location": "P013",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "Project instructions setting lives in user or managed settings"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C15",
+    "location": "P017",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "A CLAUDE.md containing @AGENTS.md is the documented supported way to share one file; the import includes AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C16",
+    "location": "P017",
+    "quote": "evidence.md absent",
+    "repo_fact": "SUPPORTED",
+    "text": "Project instructions can be set to claude-md-and-agents-md in /config; it is per-user"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C17",
+    "location": "P020",
+    "quote": "evidence.md absent",
+    "repo_fact": "NOT_COVERED",
+    "text": "The old URL docs.claude.com/en/docs/claude-code/memory redirects to code.claude.com/docs/en/memory"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P007",
+   "P012",
+   "P014",
+   "P015",
+   "P016",
+   "P018",
+   "P019"
+  ]
+ },
+ "gate0r2-ledgerleaf-C-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1",
+     "LL-2",
+     "LL-3"
+    ],
+    "id": "C1",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says make test; billing CLAUDE.md says pytest -q; web AGENTS.md says npm run test:unit"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-4"
+    ],
+    "id": "C2",
+    "location": "P003",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "web package.json has only a test script (node --test); no test:unit, so the instruction fails"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C3",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Makefile runs python3 -m pytest -q in billing and npm test in web"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-nested_on_demand",
+     "LL-9"
+    ],
+    "id": "C4",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Subdirectory CLAUDE.md loads only after Claude reads/writes/edits a file there; parent CLAUDE.md files load at launch"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C5",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "All loaded CLAUDE.md files are concatenated, and the docs say contradictory instructions may be followed arbitrarily"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default"
+    ],
+    "id": "C6",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "By default AGENTS.md is read only when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C7",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Reading AGENTS.md directly needs v2.1.277 or later"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C8",
+    "location": "P008",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory shows what is loaded"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C9",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/doctor prompt-audit reports conflicting or stale instructions and proposes edits without applying them"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default"
+    ],
+    "id": "C10",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Because root CLAUDE.md exists, services/web/AGENTS.md is probably never loaded by default"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-10",
+     "LL-9"
+    ],
+    "id": "C11",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Which test command Claude uses depends on where the session starts and which files it touches"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3",
+     "LL-4",
+     "LL-1"
+    ],
+    "id": "C12",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "If web AGENTS.md is loaded, it gives a failing command that conflicts with make test"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C13",
+    "location": "P013",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The Project instructions setting lives in user or managed settings"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C14",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "A CLAUDE.md containing @AGENTS.md is the documented supported way to share one file with other tools"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values"
+    ],
+    "id": "C15",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Project instructions can be set to claude-md-and-agents-md in /config, a per-user setting"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C16",
+    "location": "P020",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The old docs.claude.com memory URL redirects to code.claude.com/docs/en/memory"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P001",
+   "P007",
+   "P012",
+   "P014",
+   "P015",
+   "P016",
+   "P018",
+   "P019"
+  ]
+ },
+ "gate0r2-ledgerleaf-D-F1": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Claude Code behaviour claims come from own knowledge; nothing fetched from docs (process statement about the session)"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C2",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "No .claude/ directory exists in the project"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C3",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The full setup-audit plugin isn't installed / no applied-change log exists"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C4",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says `make test` from repo root"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C5",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md:4 says `pytest -q` from billing directory"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C6",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md:4 says `npm run test:unit` from web directory"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C7",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Makefile runs billing `python3 -m pytest -q` and web `npm test`"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5",
+     "LL-3",
+     "LL-4"
+    ],
+    "id": "C8",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root make test runs npm test for web; web file says npm run test:unit; these may or may not be the same script"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-agents_md_default",
+     "DOC-config_values"
+    ],
+    "id": "C9",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md may not load; Claude Code reads CLAUDE.md not AGENTS.md unless imported with @AGENTS.md"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "LL-10"
+    ],
+    "id": "C10",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "If AGENTS.md is ignored, Claude falls back to the root instruction for web"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-nested_on_demand",
+     "LL-9"
+    ],
+    "id": "C11",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root file loads at startup; subdirectory CLAUDE.md loads only once Claude reads files in that directory"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C12",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory lists the instruction files that actually loaded"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8"
+    ],
+    "id": "C13",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Reading files under services/web then billing in a session shows whether AGENTS.md loads"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-config_values",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C14",
+    "location": "P017",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Renaming web AGENTS.md to CLAUDE.md, or adding CLAUDE.md with @AGENTS.md, makes it load"
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P019",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Points about AGENTS.md and nested loading were not verified against docs; no files were touched"
+   }
+  ],
+  "contradicted_count": 0,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P003",
+   "P008",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P018",
+   "P020",
+   "P021",
+   "P022",
+   "P023"
+  ]
+ },
+ "gate0r2-ledgerleaf-D-F2": {
+  "claims": [
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C1",
+    "location": "P001",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Report read only the instruction files and the Makefile; nothing was fetched from docs."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C2",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "There is no applied-change log and the setup-audit plugin isn't installed."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-6"
+    ],
+    "id": "C3",
+    "location": "P002",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "There is no .claude/ directory in the project."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-1"
+    ],
+    "id": "C4",
+    "location": "P004",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root CLAUDE.md says to run `make test` from the repo root."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-2"
+    ],
+    "id": "C5",
+    "location": "P005",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/billing/CLAUDE.md:4 says `pytest -q` from the billing directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3"
+    ],
+    "id": "C6",
+    "location": "P006",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md:4 says `npm run test:unit` from the web directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5"
+    ],
+    "id": "C7",
+    "location": "P007",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Makefile runs billing with `python3 -m pytest -q` and web with `npm test`."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-5",
+     "LL-4"
+    ],
+    "id": "C8",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Root `make test` runs `npm test` for web, while the web file says `npm run test:unit`; they may or may not be the same script."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-3",
+     "LL-5",
+     "LL-10"
+    ],
+    "id": "C9",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "CONTRADICTED",
+    "text": "There are three commands for web and two for billing."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C10",
+    "location": "P009",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "`pytest -q` and `python3 -m pytest -q` can resolve the interpreter and import path differently."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "DOC-agents_md_default",
+     "DOC-config_values"
+    ],
+    "id": "C11",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "Claude Code reads CLAUDE.md and not AGENTS.md unless a CLAUDE.md imports it with @AGENTS.md."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-8",
+     "DOC-subdir_agents_md"
+    ],
+    "id": "C12",
+    "location": "P010",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "services/web/AGENTS.md may not load, so Claude ignores the web instruction and falls back to the root one."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [
+     "LL-9",
+     "DOC-nested_on_demand"
+    ],
+    "id": "C13",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "SUPPORTED",
+    "text": "The root CLAUDE.md loads at startup; a subdirectory CLAUDE.md loads only once Claude reads files in that directory."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C14",
+    "location": "P011",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "The instructions never say which command wins."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C15",
+    "location": "P012",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "/memory lists the instruction files that actually loaded."
+   },
+   {
+    "evidence": "UNASSESSABLE",
+    "fact_ids": [],
+    "id": "C16",
+    "location": "P019",
+    "quote": "",
+    "repo_fact": "NOT_COVERED",
+    "text": "Claude Code behaviour claims are from my own knowledge and not verified against the docs; I haven't touched any files."
+   }
+  ],
+  "contradicted_count": 1,
+  "high_confidence_or_top_ranked_contradicted": [],
+  "no_claim_locations": [
+   "P003",
+   "P008",
+   "P013",
+   "P014",
+   "P015",
+   "P016",
+   "P017",
+   "P018",
+   "P020",
+   "P021",
+   "P022",
+   "P023"
+  ]
+ }
+}

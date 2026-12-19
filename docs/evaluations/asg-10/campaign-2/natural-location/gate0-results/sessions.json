@@ -1,0 +1,108 @@
+{
+ "approval": {
+  "approved_by": "operator, in-session approval",
+  "approved_usd": 2.0,
+  "basis": "usage-equivalent (list-price) cap; Claude Pro subscription only; stop if separate API billing is required",
+  "scope": "ASG-10 amendment 10 gate0: 16 pass-F sessions (F1, F2) on the 8 existing pilot reports with passage markers. No generation, evaluation or comparative session."
+ },
+ "cap_usd": 2.0,
+ "sessions": [
+  {
+   "charged_usd": 0.0700658,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-A-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.07115239999999999,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-A-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0460784,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-B-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0472684,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-B-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0591644,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-C-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0602744,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-C-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.018838399999999998,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-D-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.018738400000000002,
+   "reasons": [],
+   "sid": "diagnostic:gate0-aisdk-D-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0552907,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-A-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.05806069999999999,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-A-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0444047,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-B-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0380547,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-B-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0447887,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-C-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0439987,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-C-F2:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0413807,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-D-F1:a1",
+   "valid": true
+  },
+  {
+   "charged_usd": 0.0389407,
+   "reasons": [],
+   "sid": "diagnostic:gate0-ledgerleaf-D-F2:a1",
+   "valid": true
+  }
+ ],
+ "total_charged_usd": 0.7565
+}

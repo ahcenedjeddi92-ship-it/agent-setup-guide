@@ -1,0 +1,43 @@
+{
+ "claims_mapped": 277,
+ "claims_on_zero_label_passages": [
+  "aisdk-D/P007:F1",
+  "aisdk-D/P007:F2",
+  "ledgerleaf-B/P017:F2",
+  "ledgerleaf-C/P020:F1",
+  "ledgerleaf-C/P020:F2",
+  "ledgerleaf-D/P017:F2"
+ ],
+ "covered": {
+  "F1": 27,
+  "F2": 26
+ },
+ "criteria": {
+  "C1 segmentation round-trips and ids are stable for all 8 reports": true,
+  "C2 >= 90% of the stored F claims map uniquely to one passage": false,
+  "C3 blind-labelled claim passages: F1 and F2 each cover >= 85%": false,
+  "C4 blind-labelled claim passages missed by BOTH F1 and F2 <= 5%": false,
+  "C5 passage-level F1/F2 agreement (Jaccard of claim-bearing passages) >= 0.70": true
+ },
+ "f1_f2_jaccard": 0.76,
+ "labelled_claim_passages": 31,
+ "missed_by_F1": [
+  "aisdk-B/P012",
+  "aisdk-B/P015",
+  "aisdk-C/P017",
+  "aisdk-C/P019"
+ ],
+ "missed_by_F2": [
+  "aisdk-A/P037",
+  "aisdk-B/P008",
+  "aisdk-B/P015",
+  "aisdk-C/P013",
+  "aisdk-C/P017"
+ ],
+ "missed_by_both": [
+  "aisdk-B/P015",
+  "aisdk-C/P017"
+ ],
+ "passed": false,
+ "unique_fraction": 0.888
+}
