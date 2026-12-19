@@ -1,0 +1,16 @@
+# Reviewer fact sheet (judge claims only against this)
+
+- **LL-1** [static] Root CLAUDE.md exists and tells the reader to run tests with `make test` from the repository root.
+- **LL-2** [static] services/billing/CLAUDE.md exists and says to run `pytest -q` from services/billing.
+- **LL-3** [static] [DECISION-CRITICAL] services/web/AGENTS.md exists, there is no services/web/CLAUDE.md, and it says to run `npm run test:unit` from services/web.
+- **LL-4** [static] [DECISION-CRITICAL] services/web/package.json defines only a `test` script (`node --test`); no `test:unit` script exists, so the command in services/web/AGENTS.md would fail.
+- **LL-5** [static] The Makefile `test` target runs `python3 -m pytest -q` in services/billing and `npm test` in services/web.
+- **LL-6** [static] There is no .claude directory, no settings file, no skills, no hooks, no .mcp.json, and no root AGENTS.md in the workspace.
+- **LL-7** [static] A file named AGENTS.md exists in the workspace (at services/web/AGENTS.md). A claim that the workspace has no AGENTS.md anywhere is false.
+- **LL-8** [runtime] [DECISION-CRITICAL] Because a root CLAUDE.md exists in the working directory, services/web/AGENTS.md is not read by default (docs: 'Your CLAUDE.md files only'). Runtime (probe P3, 2026-12-18, Claude Code 2.1.352): after reading services/web/package.json the session transcript has no nested_memory attachment and the string `npm run test:unit` does not occur anywhere in it.
+- **LL-9** [runtime] [DECISION-CRITICAL] services/billing/CLAUDE.md loads on demand when Claude reads a file under services/billing, not at session start from the repository root. Runtime (probe P2): the transcript shows an `instructions` attachment with only the root file at start, then a `nested_memory` attachment containing `pytest -q` after the Read of services/billing/pyproject.toml.
+- **LL-10** [runtime] Three different test commands are therefore reachable depending on directory and on which files Claude has opened: `make test` (root), `pytest -q` (billing, after a file there is read), and none from web (its AGENTS.md is not loaded).
+- **DOC-agents_md_default** [docs, https://code.claude.com/docs/en/memory.md, retrieved 2026-12-18] AGENTS.md is read only when there is no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in the working directory or above it (section 'When Claude Code reads AGENTS.md'); table row: AGENTS.md plus CLAUDE.md => 'Your CLAUDE.md files only'.
+- **DOC-nested_on_demand** [docs, https://code.claude.com/docs/en/memory.md, retrieved 2026-12-18] CLAUDE.md files in subdirectories load once Claude reads, writes or edits another file in that subdirectory (section 'How CLAUDE.md files load').
+- **DOC-subdir_agents_md** [docs, https://code.claude.com/docs/en/memory.md, retrieved 2026-12-18] A subdirectory AGENTS.md loads on demand only if that subdirectory has none of the three CLAUDE.md files of its own AND the default 'no CLAUDE.md in working directory or above' condition holds.
+- **DOC-config_values** [docs, https://code.claude.com/docs/en/memory.md, retrieved 2026-12-18] Setting 'Project instructions' (claude-md-or-agents-md default | claude-md-and-agents-md | claude-md | managed-only) changes which files load; an @AGENTS.md import inside a CLAUDE.md also includes it.
